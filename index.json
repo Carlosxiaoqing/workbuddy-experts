@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T22:18:23+08:00",
+  "updated_at": "2026-12-12T22:44:13+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -30,15 +30,15 @@
     {
       "slug": "xhs-tool-promoter",
       "kind": "expert",
-      "display_name_zh": "小工具与 Skill 推广",
-      "profession_zh": "小红书工具种草专家",
-      "version": "1.5.6",
-      "packaged_at": "2026-12-12T22:18:15+08:00",
-      "packaged_at_human": "2026-12-12 22:18",
-      "file": "experts/xhs-tool-promoter/xhs-tool-promoter-1.5.6.zip",
-      "size_bytes": 106452,
-      "size_human": "104.0 KB",
-      "sha256": "a97867182cf0688857a5e347d4475f60b8ac04958ced85042c23b72a0b3ef4c8",
+      "display_name_zh": "Skill 推广",
+      "profession_zh": "小工具种草专家",
+      "version": "1.5.7",
+      "packaged_at": "2026-12-12T22:44:13+08:00",
+      "packaged_at_human": "2026-12-12 22:44",
+      "file": "experts/xhs-tool-promoter/xhs-tool-promoter-1.5.7.zip",
+      "size_bytes": 106743,
+      "size_human": "104.2 KB",
+      "sha256": "5215145b80c16519f08ff8462d233046b497c4e0749ca873769bcc7add0752e7",
       "files_count": 19,
       "status": "待提报",
       "platform": {
