@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T17:08:36+08:00",
+  "updated_at": "2026-12-12T19:31:19+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -10,10 +10,11 @@
   "experts": [
     {
       "slug": "xhs-tool-promoter",
+      "kind": "expert",
       "display_name_zh": "小红书工具种草专家",
       "profession_zh": "工具种草",
       "version": "1.5.5",
-      "packaged_at": "2026-12-12T16:40:00+08:00",
+      "packaged_at": "2026-12-12T16:40:42+08:00",
       "packaged_at_human": "2026-12-12 16:40",
       "file": "experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip",
       "size_bytes": 107814,
@@ -30,5 +31,6 @@
       },
       "notes": "花名与职称分开：displayName=小红书工具种草专家，profession=工具种草（平台要求三字段必填且 profession 唯一）。"
     }
-  ]
+  ],
+  "skills": []
 }
