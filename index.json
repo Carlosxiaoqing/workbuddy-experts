@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T19:31:19+08:00",
+  "updated_at": "2026-12-12T19:31:39+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
