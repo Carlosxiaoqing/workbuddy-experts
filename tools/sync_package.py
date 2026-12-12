@@ -73,7 +73,7 @@ def render_table(items):
     for e in sorted(items, key=lambda x: x["slug"]):
         link = f"[下载]({e['file']})"
         rows.append(
-            f"| {e.get('display_name_zh') or e['slug']} | `{e['slug']}` | {e['version']} | "
+            f"| {e.get('profession_zh') or e.get('display_name_zh') or e['slug']} | `{e['slug']}` | {e['version']} | "
             f"{e.get('packaged_at_human', '')} | {e.get('size_human', '')} | "
             f"{e.get('status', '')} | {link} |"
         )
