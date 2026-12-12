@@ -1,41 +1,83 @@
-# WorkBuddy 专家包版本库
+# WorkBuddy 资产版本库
 
-一个人维护多个专家后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
+一个人维护多个专家和 Skill 之后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
 
-这个仓库只解决一件事：**每个专家永远只有一份「当前版本」**，旧版本交给 git 历史。
+这个仓库只解决一件事：**每个资产永远只有一份「当前版本」**，旧版本交给 git 历史。
 
-## 当前版本
-
-| 专家 | 版本 | 打包时间 | 大小 | 状态 | 文件 |
-|---|---|---|---|---|---|
-| 小红书工具种草专家 | 1.5.5 | 2026-12-12 16:40 | 105.3 KB | 待提报 | [下载](experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip) |
-
-机器可读清单见 [`index.json`](index.json)，包含 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
-
-## 目录约定
+## 目录规范
 
 ```
 .
-├── index.json                         # 全部专家清单（版本、SHA-256、平台类目建议）
-├── README.md                          # 本文件，人看的索引
-├── experts/
-│   └── <slug>/                        # 一个专家一个目录，slug 与 plugin.json 的 name 一致
+├── README.md                          # 人看的索引（本文件，脚本自动生成）
+├── index.json                         # 机器可读清单（版本、SHA-256、平台类目建议）
+├── experts/                           # 资产大类一：专家包
+│   └── <slug>/                        # 一个专家一个目录
+│       └── <slug>-<version>.zip       # 只放当前版本
+├── skills/                            # 资产大类二：Skill 包
+│   └── <slug>/                        # 一个 Skill 一个目录
 │       └── <slug>-<version>.zip       # 只放当前版本
 └── tools/
-    └── sync_package.py                # 打包 → 计算指纹 → 更新索引 → 清理旧文件
+    └── sync_package.py                # 归档 → 算指纹 → 更新索引 → 清理旧文件
 ```
 
-## 为什么只留最新版
+四条硬规则：
 
-- 一个专家同时存在两三个 zip，提报时极容易传错版本。
-- 平台侧真正承认的版本号是 `plugin.json` 里的 `version`，文件名只是给人看的。
-- 旧版本没有删除，只是不在工作区：`git log -- experts/<slug>/` 能看到全部历史，`git show <commit>:<path> > old.zip` 就能取回任意一版。
+1. **顶层只允许 `experts/` 和 `skills/` 两个资产大类**，专家与 Skill 不混放。
+2. **每个资产独占一个子目录**，目录名 = 包内 `plugin.json` 的 `name`（slug），**不随版本变化**。
+3. **子目录内只放当前版本的 zip**，旧版本交给 git 历史，不在工作区堆叠。
+4. **根目录禁止直接放 zip**。所有包都必须落在 `experts/<slug>/` 或 `skills/<slug>/` 下。
 
-## 新增一个专家
+这样任何人都能靠路径直接判断一个文件是什么、属于谁、哪一版：`experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip` 一眼看完。
 
-1. 把专家包解压，确认 `plugin.json` 里 `version` 已更新；
-2. 跑 `python3 tools/sync_package.py --slug <slug> --zip <路径>`，它会重新计算 SHA-256 并改写 `index.json`；
-3. 提交。旧版本的 zip 会被自动移除，索引里只留新的。
+## 提交规范
+
+主分支 `main` 始终是可用的当前状态。**每次只动一个资产**，走短分支：
+
+```sh
+# 1. 从 main 开分支，名字带资产类型、slug 和版本
+git switch -c expert/xhs-tool-promoter-1.5.6
+
+# 2. 用脚本归档（自动删旧版、算 SHA-256、改写 index.json 与 README）
+python3 tools/sync_package.py --kind expert --slug xhs-tool-promoter --zip <新包路径>
+
+# 3. 提交
+git add -A
+git commit -m "feat(xhs-tool-promoter): 1.5.6"
+
+# 4. 合并回 main（--no-ff 保留分支痕迹，便于回溯）
+git switch main
+git merge --no-ff expert/xhs-tool-promoter-1.5.6 -m "merge: xhs-tool-promoter 1.5.6"
+git push
+```
+
+分支命名：`expert/<slug>-<version>` 或 `skill/<slug>-<version>`。改仓库本身（本文件、脚本、目录结构）时不属于任何资产，用 `chore/<简短描述>`，例如 `chore/dir-convention`。
+
+为什么一次只提一个资产：回滚时 `git revert` 只影响那一个包，不会把你同时改的另一个专家一起带走；`git log -- experts/<slug>/` 也能干净地拉出单个资产的完整版本史。
+
+## 当前版本
+
+### 专家包
+
+| 专家 | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
+|---|---|---|---|---|---|---|
+| 小红书工具种草专家 | `xhs-tool-promoter` | 1.5.5 | 2026-12-12 16:40 | 105.3 KB | 待提报 | [下载](experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip) |
+
+### Skill 包
+
+| Skill | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
+|---|---|---|---|---|---|---|
+| （暂无） | | | | |
+
+机器可读清单见 [`index.json`](index.json)，包含每个包的 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
+
+## 取回历史版本
+
+旧版本没有删除，只是不在工作区：
+
+```sh
+git log --oneline -- experts/xhs-tool-promoter/
+git show <commit>:experts/xhs-tool-promoter/xhs-tool-promoter-1.5.4.zip > 1.5.4.zip
+```
 
 ## 校验
 

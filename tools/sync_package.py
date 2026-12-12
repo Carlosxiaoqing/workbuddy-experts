@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""把一个专家 ZIP 同步进版本库：归档 → 算指纹 → 更新 index.json 和 README。
+"""把一个专家包或 Skill 包同步进版本库：归档 → 算指纹 → 更新 index.json 和 README。
 
 用法：
-    python3 tools/sync_package.py --slug xhs-tool-promoter --zip ~/Downloads/xxx.zip
+    python3 tools/sync_package.py --kind expert --slug xhs-tool-promoter --zip <路径>
+    python3 tools/sync_package.py --kind skill  --slug minitool-zip-builder --zip <路径>
     python3 tools/sync_package.py --list
 
 规则：
-    - 每个专家目录只保留当前版本的 zip，旧 zip 自动删除（git 历史仍在）。
-    - 版本号以包内 .codebuddy-plugin/plugin.json 的 version 为准，不信文件名。
-    - 打包时间优先用 --packaged-at，否则用 zip 文件的修改时间。
+    - 顶层只有两个资产大类：experts/ 与 skills/，专家和 Skill 不混放。
+    - 每个资产独占一个子目录，目录名取包内 plugin.json 的 name，不随版本变。
+    - 该子目录只保留当前版本 zip，旧 zip 自动删除（git 历史仍在）。
+    - 版本号以包内 plugin.json 的 version 为准，不信文件名。
+    - 根目录禁止直接放 zip。
 """
 
 import argparse
 import hashlib
 import json
 import os
-import re
 import shutil
 import sys
 import zipfile
@@ -24,7 +26,8 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.json")
 README = os.path.join(ROOT, "README.md")
-EXPERTS = os.path.join(ROOT, "experts")
+
+KINDS = {"expert": "experts", "skill": "skills"}
 
 
 def read_plugin_json(zip_path):
@@ -52,58 +55,114 @@ def fmt_size(n):
 def load_index():
     if os.path.exists(INDEX):
         with open(INDEX, encoding="utf-8") as f:
-            return json.load(f)
-    return {"updated_at": "", "repo_purpose": "", "conventions": {}, "experts": []}
+            idx = json.load(f)
+    else:
+        idx = {}
+    idx.setdefault("updated_at", "")
+    idx.setdefault("repo_purpose", "")
+    idx.setdefault("conventions", {})
+    idx.setdefault("experts", [])
+    idx.setdefault("skills", [])
+    return idx
 
 
-def render_readme(index):
+def render_table(items):
+    if not items:
+        return "| （暂无） | | | | |"
     rows = []
-    for e in sorted(index["experts"], key=lambda x: x["slug"]):
+    for e in sorted(items, key=lambda x: x["slug"]):
         link = f"[下载]({e['file']})"
         rows.append(
-            f"| {e.get('display_name_zh') or e['slug']} | {e['version']} | "
+            f"| {e.get('display_name_zh') or e['slug']} | `{e['slug']}` | {e['version']} | "
             f"{e.get('packaged_at_human', '')} | {e.get('size_human', '')} | "
             f"{e.get('status', '')} | {link} |"
         )
-    table = "\n".join(rows) if rows else "| （暂无） | | | | | |"
-    return f"""# WorkBuddy 专家包版本库
+    return "\n".join(rows)
 
-一个人维护多个专家后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
 
-这个仓库只解决一件事：**每个专家永远只有一份「当前版本」**，旧版本交给 git 历史。
+def render_readme(index):
+    experts_table = render_table(index["experts"])
+    skills_table = render_table(index["skills"])
+    return f"""# WorkBuddy 资产版本库
 
-## 当前版本
+一个人维护多个专家和 Skill 之后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
 
-| 专家 | 版本 | 打包时间 | 大小 | 状态 | 文件 |
-|---|---|---|---|---|---|
-{table}
+这个仓库只解决一件事：**每个资产永远只有一份「当前版本」**，旧版本交给 git 历史。
 
-机器可读清单见 [`index.json`](index.json)，包含 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
-
-## 目录约定
+## 目录规范
 
 ```
 .
-├── index.json                         # 全部专家清单（版本、SHA-256、平台类目建议）
-├── README.md                          # 本文件，人看的索引
-├── experts/
-│   └── <slug>/                        # 一个专家一个目录，slug 与 plugin.json 的 name 一致
+├── README.md                          # 人看的索引（本文件，脚本自动生成）
+├── index.json                         # 机器可读清单（版本、SHA-256、平台类目建议）
+├── experts/                           # 资产大类一：专家包
+│   └── <slug>/                        # 一个专家一个目录
+│       └── <slug>-<version>.zip       # 只放当前版本
+├── skills/                            # 资产大类二：Skill 包
+│   └── <slug>/                        # 一个 Skill 一个目录
 │       └── <slug>-<version>.zip       # 只放当前版本
 └── tools/
-    └── sync_package.py                # 打包 → 计算指纹 → 更新索引 → 清理旧文件
+    └── sync_package.py                # 归档 → 算指纹 → 更新索引 → 清理旧文件
 ```
 
-## 为什么只留最新版
+四条硬规则：
 
-- 一个专家同时存在两三个 zip，提报时极容易传错版本。
-- 平台侧真正承认的版本号是 `plugin.json` 里的 `version`，文件名只是给人看的。
-- 旧版本没有删除，只是不在工作区：`git log -- experts/<slug>/` 能看到全部历史，`git show <commit>:<path> > old.zip` 就能取回任意一版。
+1. **顶层只允许 `experts/` 和 `skills/` 两个资产大类**，专家与 Skill 不混放。
+2. **每个资产独占一个子目录**，目录名 = 包内 `plugin.json` 的 `name`（slug），**不随版本变化**。
+3. **子目录内只放当前版本的 zip**，旧版本交给 git 历史，不在工作区堆叠。
+4. **根目录禁止直接放 zip**。所有包都必须落在 `experts/<slug>/` 或 `skills/<slug>/` 下。
 
-## 新增一个专家
+这样任何人都能靠路径直接判断一个文件是什么、属于谁、哪一版：`experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip` 一眼看完。
 
-1. 把专家包解压，确认 `plugin.json` 里 `version` 已更新；
-2. 跑 `python3 tools/sync_package.py --slug <slug> --zip <路径>`，它会重新计算 SHA-256 并改写 `index.json`；
-3. 提交。旧版本的 zip 会被自动移除，索引里只留新的。
+## 提交规范
+
+主分支 `main` 始终是可用的当前状态。**每次只动一个资产**，走短分支：
+
+```sh
+# 1. 从 main 开分支，名字带资产类型、slug 和版本
+git switch -c expert/xhs-tool-promoter-1.5.6
+
+# 2. 用脚本归档（自动删旧版、算 SHA-256、改写 index.json 与 README）
+python3 tools/sync_package.py --kind expert --slug xhs-tool-promoter --zip <新包路径>
+
+# 3. 提交
+git add -A
+git commit -m "feat(xhs-tool-promoter): 1.5.6"
+
+# 4. 合并回 main（--no-ff 保留分支痕迹，便于回溯）
+git switch main
+git merge --no-ff expert/xhs-tool-promoter-1.5.6 -m "merge: xhs-tool-promoter 1.5.6"
+git push
+```
+
+分支命名：`expert/<slug>-<version>` 或 `skill/<slug>-<version>`。改仓库本身（本文件、脚本、目录结构）时不属于任何资产，用 `chore/<简短描述>`，例如 `chore/dir-convention`。
+
+为什么一次只提一个资产：回滚时 `git revert` 只影响那一个包，不会把你同时改的另一个专家一起带走；`git log -- experts/<slug>/` 也能干净地拉出单个资产的完整版本史。
+
+## 当前版本
+
+### 专家包
+
+| 专家 | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
+|---|---|---|---|---|---|---|
+{experts_table}
+
+### Skill 包
+
+| Skill | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
+|---|---|---|---|---|---|---|
+{skills_table}
+
+机器可读清单见 [`index.json`](index.json)，包含每个包的 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
+
+## 取回历史版本
+
+旧版本没有删除，只是不在工作区：
+
+```sh
+git log --oneline -- experts/xhs-tool-promoter/
+git show <commit>:experts/xhs-tool-promoter/xhs-tool-promoter-1.5.4.zip > 1.5.4.zip
+```
 
 ## 校验
 
@@ -115,11 +174,13 @@ shasum -a 256 experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip
 
 
 def cmd_list(index):
-    if not index["experts"]:
-        print("索引为空。")
-        return
-    for e in index["experts"]:
-        print(f"{e['slug']:<24} {e['version']:<8} {e.get('size_human', ''):<10} {e.get('status', '')}")
+    for kind, bucket in KINDS.items():
+        items = index.get(bucket, [])
+        print(f"[{kind}] {len(items)} 个")
+        for e in sorted(items, key=lambda x: x["slug"]):
+            print(f"  {e['slug']:<26} {e['version']:<8} {e.get('size_human', ''):<10} {e.get('status', '')}")
+        if not items:
+            print("  （空）")
 
 
 def cmd_sync(args, index):
@@ -127,21 +188,26 @@ def cmd_sync(args, index):
     if not os.path.isfile(zip_path):
         sys.exit(f"[x] 文件不存在: {zip_path}")
 
+    bucket = KINDS[args.kind]
     plugin, file_count = read_plugin_json(zip_path)
     slug = args.slug or plugin.get("name")
     version = plugin.get("version")
     if not slug or not version:
         sys.exit("[x] 包里 name / version 缺失，无法归档")
 
-    dst_dir = os.path.join(EXPERTS, slug)
+    dst_dir = os.path.join(ROOT, bucket, slug)
     os.makedirs(dst_dir, exist_ok=True)
 
-    # 清掉这个专家目录下的旧 zip
     removed = []
     for fn in os.listdir(dst_dir):
-        if fn.endswith(".zip") and not fn.startswith("."):
-            os.remove(os.path.join(dst_dir, fn))
-            removed.append(fn)
+        if not fn.endswith(".zip") or fn.startswith("."):
+            continue
+        old_path = os.path.join(dst_dir, fn)
+        # 源文件和目标可能是同一份（在仓库目录内原地重跑），此时不能先删
+        if os.path.realpath(old_path) == os.path.realpath(zip_path):
+            continue
+        os.remove(old_path)
+        removed.append(fn)
 
     dst_name = f"{slug}-{version}.zip"
     dst = os.path.join(dst_dir, dst_name)
@@ -159,25 +225,26 @@ def cmd_sync(args, index):
     size = os.path.getsize(dst)
     entry = {
         "slug": slug,
+        "kind": args.kind,
         "display_name_zh": (plugin.get("displayName") or {}).get("zh", ""),
         "profession_zh": (plugin.get("profession") or {}).get("zh", ""),
         "version": version,
         "packaged_at": packaged_at,
         "packaged_at_human": packaged_human,
-        "file": f"experts/{slug}/{dst_name}",
+        "file": f"{bucket}/{slug}/{dst_name}",
         "size_bytes": size,
         "size_human": fmt_size(size),
         "sha256": sha256_of(dst),
         "files_count": file_count,
         "status": args.status or "待提报",
         "platform": {
-            "target": "WorkBuddy 开放平台 · 专家",
+            "target": "WorkBuddy 开放平台 · 专家" if args.kind == "expert" else "WorkBuddy 开放平台 · Skill",
             "category_id": plugin.get("categoryId", ""),
         },
     }
 
-    # 保留同一 slug 的既有平台建议，避免每次同步被冲掉
-    old = next((e for e in index["experts"] if e["slug"] == slug), None)
+    bucket_items = index.get(bucket, [])
+    old = next((e for e in bucket_items if e["slug"] == slug), None)
     if old and isinstance(old.get("platform"), dict):
         merged = dict(old["platform"])
         merged.update(entry["platform"])
@@ -185,7 +252,7 @@ def cmd_sync(args, index):
     if old and old.get("notes"):
         entry["notes"] = old["notes"]
 
-    index["experts"] = [e for e in index["experts"] if e["slug"] != slug] + [entry]
+    index[bucket] = [e for e in bucket_items if e["slug"] != slug] + [entry]
     index["updated_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
 
     with open(INDEX, "w", encoding="utf-8") as f:
@@ -194,7 +261,8 @@ def cmd_sync(args, index):
     with open(README, "w", encoding="utf-8") as f:
         f.write(render_readme(index))
 
-    print(f"专家   : {entry['display_name_zh'] or slug} ({slug})")
+    print(f"类型   : {args.kind}  →  {bucket}/")
+    print(f"资产   : {entry['display_name_zh'] or slug} ({slug})")
     print(f"版本   : {version}")
     print(f"文件   : {entry['file']}")
     print(f"大小   : {entry['size_human']}  文件数 {file_count}")
@@ -205,8 +273,9 @@ def cmd_sync(args, index):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="同步专家 ZIP 到版本库")
-    ap.add_argument("--slug", help="专家 slug，省略则取包内 plugin.json 的 name")
+    ap = argparse.ArgumentParser(description="同步专家包 / Skill 包到版本库")
+    ap.add_argument("--kind", choices=list(KINDS), default="expert", help="资产类型，默认 expert")
+    ap.add_argument("--slug", help="目录名，省略则取包内 plugin.json 的 name")
     ap.add_argument("--zip", help="待归档的 ZIP 路径")
     ap.add_argument("--status", help="状态，默认 待提报")
     ap.add_argument("--packaged-at", help="打包时间 ISO 8601，默认取 zip 修改时间")
