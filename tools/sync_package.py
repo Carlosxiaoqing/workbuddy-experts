@@ -68,7 +68,7 @@ def load_index():
 
 def render_table(items):
     if not items:
-        return "| （暂无） | | | | |"
+        return "| （暂无） | | | | | |"
     rows = []
     for e in sorted(items, key=lambda x: x["slug"]):
         link = f"[下载]({e['file']})"
