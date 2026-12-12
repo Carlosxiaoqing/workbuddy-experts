@@ -60,6 +60,7 @@ git push
 
 | 专家 | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
 |---|---|---|---|---|---|---|
+| 小游戏制作专家 | `game-production-expert-preview` | 2.1.0 | 2026-12-12 20:24 | 192.9 KB | 待提报 | [下载](experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip) |
 | 小红书工具种草专家 | `xhs-tool-promoter` | 1.5.5 | 2026-12-12 16:40 | 105.3 KB | 待提报 | [下载](experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip) |
 
 ### Skill 包

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T19:31:39+08:00",
+  "updated_at": "2026-12-12T20:37:15+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -30,6 +30,25 @@
         "requires_qualification": false
       },
       "notes": "花名与职称分开：displayName=小红书工具种草专家，profession=工具种草（平台要求三字段必填且 profession 唯一）。"
+    },
+    {
+      "slug": "game-production-expert-preview",
+      "kind": "expert",
+      "display_name_zh": "小游戏制作专家",
+      "profession_zh": "小游戏设计与开发",
+      "version": "2.1.0",
+      "packaged_at": "2026-12-12T20:24:47+08:00",
+      "packaged_at_human": "2026-12-12 20:24",
+      "file": "experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip",
+      "size_bytes": 197503,
+      "size_human": "192.9 KB",
+      "sha256": "bdeba34f881153e486657647701da0525d19134f17b1be08aa0595be7833998e",
+      "files_count": 63,
+      "status": "待提报",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "03-GameSpatial"
+      }
     }
   ],
   "skills": []
