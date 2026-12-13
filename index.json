@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:24:56+08:00",
+  "updated_at": "2026-12-13T14:37:36+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -89,25 +89,6 @@
       }
     },
     {
-      "slug": "requirement-companion",
-      "kind": "expert",
-      "display_name_zh": "需求理解与推进专家",
-      "profession_zh": "需求理解与行动规划",
-      "version": "1.3.0",
-      "packaged_at": "2026-12-13T12:55:06+08:00",
-      "packaged_at_human": "2026-12-13 12:55",
-      "file": "experts/requirement-companion/requirement-companion-1.3.0.zip",
-      "size_bytes": 165908,
-      "size_human": "162.0 KB",
-      "sha256": "9131b7816140538901b9f6642d15bdd8862dc183644f51d3cbfcda8948aeee9b",
-      "files_count": 47,
-      "status": "待提报",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · 专家",
-        "category_id": "10-ProjectQuality"
-      }
-    },
-    {
       "slug": "xhs-review-planner",
       "kind": "expert",
       "display_name_zh": "小红书账号运营官",
@@ -124,6 +105,25 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "05-MarketingGrowth"
+      }
+    },
+    {
+      "slug": "requirement-companion",
+      "kind": "expert",
+      "display_name_zh": "需求梳理与代办助手",
+      "profession_zh": "需求梳理 · 拆解 · 推进 · 代办",
+      "version": "1.4.0",
+      "packaged_at": "2026-12-13T14:37:35+08:00",
+      "packaged_at_human": "2026-12-13 14:37",
+      "file": "experts/requirement-companion/requirement-companion-1.4.0.zip",
+      "size_bytes": 168907,
+      "size_human": "164.9 KB",
+      "sha256": "bb04b1475c7888e9fa6c765ed288e49adf31975e559c87bd93c4f7315710141f",
+      "files_count": 47,
+      "status": "待提报",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
       }
     }
   ],
