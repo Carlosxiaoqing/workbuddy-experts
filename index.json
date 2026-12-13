@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T13:26:00+08:00",
+  "updated_at": "2026-12-13T13:27:26+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -133,13 +133,13 @@
       "kind": "skill",
       "display_name_zh": "",
       "profession_zh": "",
-      "version": "0.2.13",
-      "packaged_at": "2026-12-13T12:58:14+08:00",
-      "packaged_at_human": "2026-12-13 12:58",
-      "file": "skills/learning-buddy/learning-buddy-0.2.13.zip",
-      "size_bytes": 118716,
-      "size_human": "115.9 KB",
-      "sha256": "2017b08fd23231f9154e6d8e6b45f5b79027e5e2751f00b0a68ca163fbbba14b",
+      "version": "0.2.14",
+      "packaged_at": "2026-12-13T13:27:14+08:00",
+      "packaged_at_human": "2026-12-13 13:27",
+      "file": "skills/learning-buddy/learning-buddy-0.2.14.zip",
+      "size_bytes": 118813,
+      "size_human": "116.0 KB",
+      "sha256": "515a8939c49ab0beddb525307ab233473c979be2eff09e2c1f1c2b70ad248666",
       "files_count": 45,
       "status": "待提报",
       "platform": {
