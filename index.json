@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T13:32:58+08:00",
+  "updated_at": "2026-12-13T13:34:48+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -110,15 +110,15 @@
     {
       "slug": "xhs-review-planner",
       "kind": "expert",
-      "display_name_zh": "小红薯账号运营官",
-      "profession_zh": "账号运营与笔记策划专家",
-      "version": "0.2.0",
-      "packaged_at": "2026-12-13T13:25:46+08:00",
-      "packaged_at_human": "2026-12-13 13:25",
-      "file": "experts/xhs-review-planner/xhs-review-planner-0.2.0.zip",
-      "size_bytes": 74783,
-      "size_human": "73.0 KB",
-      "sha256": "7c0fd8646bd26e3a0f25dcb1414caf51f2f6679cded37a46345e556b2c81095c",
+      "display_name_zh": "小红书账号运营官",
+      "profession_zh": "小红书账号复盘与选题策划",
+      "version": "0.2.1",
+      "packaged_at": "2026-12-13T13:34:42+08:00",
+      "packaged_at_human": "2026-12-13 13:34",
+      "file": "experts/xhs-review-planner/xhs-review-planner-0.2.1.zip",
+      "size_bytes": 74913,
+      "size_human": "73.2 KB",
+      "sha256": "f399e7197e54a177e91fe3812d364abbf63dcd1144663d2ab816eb8be3328b6f",
       "files_count": 13,
       "status": "待提报",
       "platform": {
