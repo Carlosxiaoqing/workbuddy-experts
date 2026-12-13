@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:37:36+08:00",
+  "updated_at": "2026-12-13T14:40:30+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -89,25 +89,6 @@
       }
     },
     {
-      "slug": "xhs-review-planner",
-      "kind": "expert",
-      "display_name_zh": "小红书账号运营官",
-      "profession_zh": "小红书账号复盘与选题策划",
-      "version": "0.3.0",
-      "packaged_at": "2026-12-13T14:24:46+08:00",
-      "packaged_at_human": "2026-12-13 14:24",
-      "file": "experts/xhs-review-planner/xhs-review-planner-0.3.0.zip",
-      "size_bytes": 86258,
-      "size_human": "84.2 KB",
-      "sha256": "083c069e4479ecd7663af39b9523ec50c13f0fcbd8ce1d98eff35902b9adf8e1",
-      "files_count": 15,
-      "status": "待提报",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · 专家",
-        "category_id": "05-MarketingGrowth"
-      }
-    },
-    {
       "slug": "requirement-companion",
       "kind": "expert",
       "display_name_zh": "需求梳理与代办助手",
@@ -124,6 +105,25 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
+      }
+    },
+    {
+      "slug": "xhs-review-planner",
+      "kind": "expert",
+      "display_name_zh": "小红薯账号运营官",
+      "profession_zh": "小红薯账号分析、复盘与选题策划",
+      "version": "0.3.1",
+      "packaged_at": "2026-12-13T14:40:19+08:00",
+      "packaged_at_human": "2026-12-13 14:40",
+      "file": "experts/xhs-review-planner/xhs-review-planner-0.3.1.zip",
+      "size_bytes": 86983,
+      "size_human": "84.9 KB",
+      "sha256": "5d3e7861c91521994c0cc8ff05a6fc9d68f011ab672ab18346232aaea059bc9b",
+      "files_count": 15,
+      "status": "待提报",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "05-MarketingGrowth"
       }
     }
   ],
