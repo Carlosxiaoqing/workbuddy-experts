@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T08:40:29+08:00",
+  "updated_at": "2026-12-13T08:41:19+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -55,13 +55,13 @@
       "kind": "expert",
       "display_name_zh": "盘后复盘官",
       "profession_zh": "A股盘后复盘解读师",
-      "version": "1.1.0",
-      "packaged_at": "2026-12-13T08:40:13+08:00",
-      "packaged_at_human": "2026-12-13 08:40",
-      "file": "experts/ashare-daily-recap/ashare-daily-recap-1.1.0.zip",
-      "size_bytes": 505616,
+      "version": "1.1.1",
+      "packaged_at": "2026-12-13T08:41:16+08:00",
+      "packaged_at_human": "2026-12-13 08:41",
+      "file": "experts/ashare-daily-recap/ashare-daily-recap-1.1.1.zip",
+      "size_bytes": 505623,
       "size_human": "493.8 KB",
-      "sha256": "a6513273b59b99c783545eb247f3d4aaf0fd0f0d7fb6ce5922af5c963d2ced67",
+      "sha256": "22ceb94a07fc2ef8f4416dd3cc2c6ecdea3f4fda8ba784c046a7600c86ffdc64",
       "files_count": 11,
       "status": "待提报",
       "platform": {
