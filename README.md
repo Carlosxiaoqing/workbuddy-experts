@@ -70,7 +70,7 @@ git push
 
 | Skill | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
 |---|---|---|---|---|---|---|
-| （暂无） | | | | | |
+| learning-buddy | `learning-buddy` | 0.2.13 | 2026-12-13 12:58 | 115.9 KB | 待提报 | [下载](skills/learning-buddy/learning-buddy-0.2.13.zip) |
 
 机器可读清单见 [`index.json`](index.json)，包含每个包的 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
 
