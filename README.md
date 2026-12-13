@@ -64,7 +64,7 @@ git push
 | 小游戏设计与开发 | `game-production-expert-preview` | 2.1.0 | 2026-12-12 20:37 | 193.1 KB | 待提报 | [下载](experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip) |
 | 需求理解与行动规划 | `requirement-companion` | 1.3.0 | 2026-12-13 12:55 | 162.0 KB | 待提报 | [下载](experts/requirement-companion/requirement-companion-1.3.0.zip) |
 | 专家 & Skill 自动发布工程师 | `wb-expert-publisher` | 1.0.1 | 2026-12-13 09:29 | 399.0 KB | 待提报 | [下载](experts/wb-expert-publisher/wb-expert-publisher-1.0.1.zip) |
-| 小红书账号复盘与选题策划 | `xhs-review-planner` | 0.2.1 | 2026-12-13 13:34 | 73.2 KB | 待提报 | [下载](experts/xhs-review-planner/xhs-review-planner-0.2.1.zip) |
+| 小红书账号复盘与选题策划 | `xhs-review-planner` | 0.3.0 | 2026-12-13 14:24 | 84.2 KB | 待提报 | [下载](experts/xhs-review-planner/xhs-review-planner-0.3.0.zip) |
 | 小红薯小工具运营专家 | `xhs-tool-promoter` | 1.5.9 | 2026-12-12 23:11 | 104.6 KB | 待提报 | [下载](experts/xhs-tool-promoter/xhs-tool-promoter-1.5.9.zip) |
 
 ### Skill 包
