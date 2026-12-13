@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T23:11:38+08:00",
+  "updated_at": "2026-12-13T08:40:29+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -49,6 +49,25 @@
         "requires_qualification": false
       },
       "notes": "花名与职称分开：displayName=小红书工具种草专家，profession=工具种草（平台要求三字段必填且 profession 唯一）。"
+    },
+    {
+      "slug": "ashare-daily-recap",
+      "kind": "expert",
+      "display_name_zh": "盘后复盘官",
+      "profession_zh": "A股盘后复盘解读师",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-13T08:40:13+08:00",
+      "packaged_at_human": "2026-12-13 08:40",
+      "file": "experts/ashare-daily-recap/ashare-daily-recap-1.1.0.zip",
+      "size_bytes": 505616,
+      "size_human": "493.8 KB",
+      "sha256": "a6513273b59b99c783545eb247f3d4aaf0fd0f0d7fb6ce5922af5c963d2ced67",
+      "files_count": 11,
+      "status": "待提报",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "08-FinanceInvestment"
+      }
     }
   ],
   "skills": []
