@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T08:52:31+08:00",
+  "updated_at": "2026-12-13T09:18:05+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -67,6 +67,25 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "08-FinanceInvestment"
+      }
+    },
+    {
+      "slug": "wb-expert-publisher",
+      "kind": "expert",
+      "display_name_zh": "专家上架发布官",
+      "profession_zh": "发布运维工程师",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-13T09:18:01+08:00",
+      "packaged_at_human": "2026-12-13 09:18",
+      "file": "experts/wb-expert-publisher/wb-expert-publisher-1.0.0.zip",
+      "size_bytes": 408434,
+      "size_human": "398.9 KB",
+      "sha256": "f56301d042b49e8cfad38b2605f6e349f6570e34286bbe262d1a35bb7f0188d6",
+      "files_count": 10,
+      "status": "待提报",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "02-Engineering"
       }
     }
   ],
