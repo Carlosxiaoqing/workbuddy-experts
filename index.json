@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T13:42:27+08:00",
+  "updated_at": "2026-12-13T13:56:16+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -133,13 +133,13 @@
       "kind": "skill",
       "display_name_zh": "",
       "profession_zh": "",
-      "version": "0.2.16",
-      "packaged_at": "2026-12-13T13:42:15+08:00",
-      "packaged_at_human": "2026-12-13 13:42",
-      "file": "skills/course-progress-companion/course-progress-companion-0.2.16.zip",
-      "size_bytes": 120153,
-      "size_human": "117.3 KB",
-      "sha256": "fa4a34fad1dfd00765be501f5b696977dc2d106dae314cd70f9e63a5bae42c42",
+      "version": "0.2.17",
+      "packaged_at": "2026-12-13T13:55:59+08:00",
+      "packaged_at_human": "2026-12-13 13:55",
+      "file": "skills/course-progress-companion/course-progress-companion-0.2.17.zip",
+      "size_bytes": 121264,
+      "size_human": "118.4 KB",
+      "sha256": "f59e37ef3122323a33719ae15a645f96672c555c1d1f1274289ceb1c3be57a5a",
       "files_count": 45,
       "status": "待提报",
       "platform": {
