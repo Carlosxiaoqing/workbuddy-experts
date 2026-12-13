@@ -62,6 +62,7 @@ git push
 |---|---|---|---|---|---|---|
 | A股盘后复盘解读师 | `ashare-daily-recap` | 1.2.0 | 2026-12-13 08:52 | 497.0 KB | 待提报 | [下载](experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip) |
 | 小游戏设计与开发 | `game-production-expert-preview` | 2.1.0 | 2026-12-12 20:37 | 193.1 KB | 待提报 | [下载](experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip) |
+| 发布运维工程师 | `wb-expert-publisher` | 1.0.0 | 2026-12-13 09:18 | 398.9 KB | 待提报 | [下载](experts/wb-expert-publisher/wb-expert-publisher-1.0.0.zip) |
 | 小红薯小工具运营专家 | `xhs-tool-promoter` | 1.5.9 | 2026-12-12 23:11 | 104.6 KB | 待提报 | [下载](experts/xhs-tool-promoter/xhs-tool-promoter-1.5.9.zip) |
 
 ### Skill 包
