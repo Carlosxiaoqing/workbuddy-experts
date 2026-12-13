@@ -60,7 +60,7 @@ git push
 
 | 专家 | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
 |---|---|---|---|---|---|---|
-| A股盘后复盘解读师 | `ashare-daily-recap` | 1.1.1 | 2026-12-13 08:41 | 493.8 KB | 待提报 | [下载](experts/ashare-daily-recap/ashare-daily-recap-1.1.1.zip) |
+| A股盘后复盘解读师 | `ashare-daily-recap` | 1.2.0 | 2026-12-13 08:52 | 497.0 KB | 待提报 | [下载](experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip) |
 | 小游戏设计与开发 | `game-production-expert-preview` | 2.1.0 | 2026-12-12 20:37 | 193.1 KB | 待提报 | [下载](experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip) |
 | 小红薯小工具运营专家 | `xhs-tool-promoter` | 1.5.9 | 2026-12-12 23:11 | 104.6 KB | 待提报 | [下载](experts/xhs-tool-promoter/xhs-tool-promoter-1.5.9.zip) |
 
