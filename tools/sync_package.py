@@ -9,6 +9,8 @@
 规则：
     - 顶层只有两个资产大类：experts/ 与 skills/，专家和 Skill 不混放。
     - 每个资产独占一个子目录，目录名取包内 plugin.json 的 name，不随版本变。
+    - 裸 Skill 包（无 plugin.json，只有 release.json）以 release.json 的 version 为版本真源，
+      目录名必须用 --slug 指定。
     - 该子目录只保留当前版本 zip，旧 zip 自动删除（git 历史仍在）。
     - 版本号以包内 plugin.json 的 version 为准，不信文件名。
     - 根目录禁止直接放 zip。
@@ -31,13 +33,26 @@ KINDS = {"expert": "experts", "skill": "skills"}
 
 
 def read_plugin_json(zip_path):
-    """从包里读 plugin.json，找不到就报错退出——宁可停下也不猜版本。"""
+    """从包里读版本真源，找不到就报错退出——宁可停下也不猜版本。
+
+    两种包：
+    - 插件/专家包：`.codebuddy-plugin/plugin.json`，自带 name + version。
+    - 裸 Skill 包（用户级 Skill 目录直接打包，如 learning-buddy）：
+      没有 plugin.json，以根下的 `release.json` 的 version 为准，slug 必须用 --slug 指定。
+    """
     with zipfile.ZipFile(zip_path) as z:
         names = [n for n in z.namelist() if n.endswith(".codebuddy-plugin/plugin.json")]
-        if not names:
-            sys.exit(f"[x] 包内找不到 .codebuddy-plugin/plugin.json: {zip_path}")
-        raw = z.read(names[0]).decode("utf-8")
-        return json.loads(raw), len([n for n in z.namelist() if not n.endswith("/")])
+        if names:
+            raw = z.read(names[0]).decode("utf-8")
+            return json.loads(raw), len([n for n in z.namelist() if not n.endswith("/")])
+        releases = [n for n in z.namelist() if n.endswith("/release.json")]
+        if len(releases) != 1:
+            sys.exit(
+                f"[x] 包内找不到 .codebuddy-plugin/plugin.json，也没有唯一的 release.json: {zip_path}"
+            )
+        plugin = json.loads(z.read(releases[0]).decode("utf-8"))
+        plugin["__source"] = "release.json"
+        return plugin, len([n for n in z.namelist() if not n.endswith("/")])
 
 
 def sha256_of(path):
@@ -192,6 +207,8 @@ def cmd_sync(args, index):
     plugin, file_count = read_plugin_json(zip_path)
     slug = args.slug or plugin.get("name")
     version = plugin.get("version")
+    if plugin.get("__source") == "release.json" and not args.slug:
+        sys.exit("[x] 这是裸 Skill 包（包内无 plugin.json），必须用 --slug 指定目录名")
     if not slug or not version:
         sys.exit("[x] 包里 name / version 缺失，无法归档")
 
