@@ -87,6 +87,12 @@ def render_table(items):
     rows = []
     for e in sorted(items, key=lambda x: x["slug"]):
         link = f"[下载]({e['file']})"
+        notes = e.get("notes")
+        if isinstance(notes, dict):
+            for key, label in (("guide", "验收"), ("listing", "上架资料")):
+                target = notes.get(key)
+                if isinstance(target, str) and target.startswith("tools/") and ".." not in target.split("/") and os.path.isfile(os.path.join(ROOT, target)):
+                    link += f" · [{label}]({target})"
         rows.append(
             f"| {e.get('profession_zh') or e.get('display_name_zh') or e['slug']} | `{e['slug']}` | {e['version']} | "
             f"{e.get('packaged_at_human', '')} | {e.get('size_human', '')} | "
@@ -98,6 +104,14 @@ def render_table(items):
 def render_readme(index):
     experts_table = render_table(index["experts"])
     skills_table = render_table(index["skills"])
+    listing_path = "tools/listing/README.md"
+    listing_section = ""
+    if os.path.isfile(os.path.join(ROOT, listing_path)):
+        listing_section = (
+            "\n## 上架资料与验收\n\n"
+            f"[D 系列上架资料总表]({listing_path})：可填写的中英文案、适用行业、建议服务类目、权限、素材与验收。"
+            "“未提审/未发布”与“桌面待验收”是两个独立状态。\n"
+        )
     return f"""# WorkBuddy 资产版本库
 
 一个人维护多个专家和 Skill 之后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
@@ -170,6 +184,7 @@ git push
 
 机器可读清单见 [`index.json`](index.json)，包含每个包的 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
 
+{listing_section}
 ## 取回历史版本
 
 旧版本没有删除，只是不在工作区：
