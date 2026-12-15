@@ -13,6 +13,7 @@
 | CSV 导入保真检查 | Skill | 25 项 × 2 版本 | [csv-import-fidelity.md](csv-import-fidelity.md) |
 | 办公文件交付验收官 | 专家 | 22 项 × 2 版本 | [office-handoff-auditor.md](office-handoff-auditor.md) |
 | 报价版本差异核对 | Skill | 24 项 × 2 版本 | [quote-revision-diff.md](quote-revision-diff.md) |
+| 供应商报价复核官 | 专家 | 22 项 × 2 版本 | [supplier-quote-reviewer.md](supplier-quote-reviewer.md) |
 
 ## 两套类目不能混填
 
