@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T07:09:35+08:00",
+  "updated_at": "2026-12-16T07:16:16+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -193,6 +193,30 @@
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/rename-plan-preflight/README.md",
         "offline_qa": "32 项在 macOS Python 3.9.6 / 3.11.9 均通过"
+      }
+    },
+    {
+      "slug": "pptx-handoff-check",
+      "kind": "skill",
+      "display_name_zh": "PPT 发出前检查",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-16T07:16:16+08:00",
+      "packaged_at_human": "2026-12-16 07:16",
+      "file": "skills/pptx-handoff-check/pptx-handoff-check-1.0.0.zip",
+      "size_bytes": 11587,
+      "size_human": "11.3 KB",
+      "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
+      "files_count": 5,
+      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
+        "guide": "tools/qa/pptx-handoff-check/README.md",
+        "offline_qa": "24 项在 macOS Python 3.9.6 / 3.11.9 均通过；通过独立 PPTX 库交叉测试"
       }
     }
   ]

@@ -1,0 +1,47 @@
+{
+  "slides": 2,
+  "findings": [
+    {
+      "kind": "external reference",
+      "label": "有外部关系",
+      "slide": 1,
+      "count": 1,
+      "details": "hyperlink（未输出地址）"
+    },
+    {
+      "kind": "placeholder text",
+      "label": "疑似未替换文案",
+      "slide": 1,
+      "count": 1,
+      "details": "待补标记"
+    },
+    {
+      "kind": "comments",
+      "label": "有批注",
+      "slide": 2,
+      "count": 1,
+      "details": "存在批注部件；未输出批注内容"
+    },
+    {
+      "kind": "hidden slide",
+      "label": "隐藏幻灯片",
+      "slide": 2,
+      "count": 1,
+      "details": ""
+    },
+    {
+      "kind": "notes",
+      "label": "有演讲者备注",
+      "slide": 2,
+      "count": 1,
+      "details": "非空段落数；未输出备注内容"
+    },
+    {
+      "kind": "metadata",
+      "label": "文档属性含个人/备注字段",
+      "slide": null,
+      "count": 1,
+      "details": "作者（未输出值）"
+    }
+  ]
+}
