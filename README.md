@@ -72,6 +72,7 @@ git push
 | Skill | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
 |---|---|---|---|---|---|---|
 | course-progress-companion | `course-progress-companion` | 0.2.17 | 2026-12-13 13:55 | 118.4 KB | 待提报 | [下载](skills/course-progress-companion/course-progress-companion-0.2.17.zip) |
+| CSV 导入保真检查 | `csv-import-fidelity` | 1.0.0 | 2026-12-16 07:25 | 7.8 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip) |
 | 会议催办前核对 | `meeting-action-proof` | 1.0.0 | 2026-12-16 07:18 | 7.9 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/meeting-action-proof/meeting-action-proof-1.0.0.zip) |
 | PPT 发出前检查 | `pptx-handoff-check` | 1.0.0 | 2026-12-16 07:16 | 11.3 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/pptx-handoff-check/pptx-handoff-check-1.0.0.zip) |
 | 采购报价口径核对 | `quote-basis-check` | 1.0.0 | 2026-12-16 01:49 | 11.3 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/quote-basis-check/quote-basis-check-1.0.0.zip) |
