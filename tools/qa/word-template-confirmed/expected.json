@@ -1,0 +1,34 @@
+{
+  "fields": [
+    {
+      "name": "项目名",
+      "occurrences": 2,
+      "positions": [
+        {
+          "part": "word/document.xml",
+          "paragraph": 2
+        },
+        {
+          "part": "word/header1.xml",
+          "paragraph": 1
+        }
+      ],
+      "evidence": "已确认交接清单第 2 行（模拟）"
+    },
+    {
+      "name": "验收日",
+      "occurrences": 1,
+      "positions": [
+        {
+          "part": "word/document.xml",
+          "paragraph": 3
+        }
+      ],
+      "evidence": "使用者确认的模拟日期"
+    }
+  ],
+  "unparsed_markers": [],
+  "missing_values": [],
+  "unused_values": [],
+  "status": "filled"
+}
