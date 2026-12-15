@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T07:29:26+08:00",
+  "updated_at": "2026-12-16T07:32:36+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -139,7 +139,7 @@
       "size_human": "35.2 KB",
       "sha256": "419832dcbac3d4a340a63082a7a736f0b4132b74f9cebe23d90cde75f1cc5f4d",
       "files_count": 15,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -147,7 +147,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/office-handoff-auditor/README.md",
-        "offline_qa": "22 项在 macOS Python 3.9.6 / 3.11.9 均通过；对照官方专家包路径"
+        "offline_qa": "22 项在 macOS Python 3.9.6 / 3.11.9 均通过；对照官方专家包路径",
+        "listing": "tools/listing/office-handoff-auditor.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     }
   ],
@@ -184,7 +197,7 @@
       "size_human": "11.3 KB",
       "sha256": "02e10569d43b98f8e6f22f02aae2644affaf6c319125268a4fd8d0709f8b8a39",
       "files_count": 5,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -192,7 +205,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/quote-basis-check/README.md",
-        "offline_qa": "45 项在 macOS Python 3.9.6 / 3.11.9 均通过"
+        "offline_qa": "45 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "listing": "tools/listing/quote-basis-check.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     },
     {
@@ -208,7 +234,7 @@
       "size_human": "8.6 KB",
       "sha256": "87093025d8864a174a967e5d0e37f2eece6efa1b8004be4b0740b6d7a4233dd6",
       "files_count": 13,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -216,7 +242,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/rename-plan-preflight/README.md",
-        "offline_qa": "32 项在 macOS Python 3.9.6 / 3.11.9 均通过"
+        "offline_qa": "32 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "listing": "tools/listing/rename-plan-preflight.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     },
     {
@@ -232,7 +271,7 @@
       "size_human": "11.3 KB",
       "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
       "files_count": 5,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -240,7 +279,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/pptx-handoff-check/README.md",
-        "offline_qa": "24 项在 macOS Python 3.9.6 / 3.11.9 均通过；通过独立 PPTX 库交叉测试"
+        "offline_qa": "24 项在 macOS Python 3.9.6 / 3.11.9 均通过；通过独立 PPTX 库交叉测试",
+        "listing": "tools/listing/pptx-handoff-check.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     },
     {
@@ -256,7 +308,7 @@
       "size_human": "7.9 KB",
       "sha256": "b6e4289f260330e1b4021c61c23bf0a0f6d1c00094ea10f9c9fb691dbcab3604",
       "files_count": 6,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -264,7 +316,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/meeting-action-proof/README.md",
-        "offline_qa": "28 项在 macOS Python 3.9.6 / 3.11.9 均通过"
+        "offline_qa": "28 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "listing": "tools/listing/meeting-action-proof.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     },
     {
@@ -280,7 +345,7 @@
       "size_human": "10.8 KB",
       "sha256": "d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2",
       "files_count": 6,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -288,7 +353,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/word-template-confirmed/README.md",
-        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过；通过独立 Word 库交叉测试"
+        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过；通过独立 Word 库交叉测试",
+        "listing": "tools/listing/word-template-confirmed.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     },
     {
@@ -304,7 +382,7 @@
       "size_human": "8.0 KB",
       "sha256": "2eee33c306ca687aadc7b5ce7a07619f920f9a529a56d4006e356712251a1d07",
       "files_count": 6,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -312,7 +390,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/zip-delivery-inventory/README.md",
-        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过"
+        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "listing": "tools/listing/zip-delivery-inventory.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     },
     {
@@ -328,7 +419,7 @@
       "size_human": "7.8 KB",
       "sha256": "b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1",
       "files_count": 5,
-      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -336,7 +427,20 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/csv-import-fidelity/README.md",
-        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过"
+        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "listing": "tools/listing/csv-import-fidelity.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "pending_user",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "recommended_service_category": {
+          "level_1": "工具",
+          "level_2": "办公",
+          "level_3": null,
+          "status": "proposed"
+        }
       }
     }
   ]

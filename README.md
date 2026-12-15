@@ -62,7 +62,7 @@ git push
 |---|---|---|---|---|---|---|
 | A股盘后复盘解读师 | `ashare-daily-recap` | 1.2.0 | 2026-12-13 08:52 | 497.0 KB | 待提报 | [下载](experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip) |
 | 小游戏设计与开发 | `game-production-expert-preview` | 2.1.0 | 2026-12-12 20:37 | 193.1 KB | 待提报 | [下载](experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip) |
-| 办公文件交付验收官 | `office-handoff-auditor` | 1.0.0 | 2026-12-16 07:28 | 35.2 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip) |
+| 办公文件交付验收官 | `office-handoff-auditor` | 1.0.0 | 2026-12-16 07:28 | 35.2 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip) · [验收](tools/qa/office-handoff-auditor/README.md) · [上架资料](tools/listing/office-handoff-auditor.md) |
 | 需求梳理 · 拆解 · 推进 · 代办 | `requirement-companion` | 1.4.0 | 2026-12-13 14:37 | 164.9 KB | 待提报 | [下载](experts/requirement-companion/requirement-companion-1.4.0.zip) |
 | WorkBuddy 专家 & Skill 自动发布工程师 | `wb-expert-publisher` | 1.0.2 | 2026-12-13 14:54 | 399.0 KB | 待提报 | [下载](experts/wb-expert-publisher/wb-expert-publisher-1.0.2.zip) |
 | 小红薯账号分析、选题与写笔记 | `xhs-review-planner` | 0.3.3 | 2026-12-13 14:57 | 85.6 KB | 待提报 | [下载](experts/xhs-review-planner/xhs-review-planner-0.3.3.zip) |
@@ -73,15 +73,20 @@ git push
 | Skill | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
 |---|---|---|---|---|---|---|
 | course-progress-companion | `course-progress-companion` | 0.2.17 | 2026-12-13 13:55 | 118.4 KB | 待提报 | [下载](skills/course-progress-companion/course-progress-companion-0.2.17.zip) |
-| CSV 导入保真检查 | `csv-import-fidelity` | 1.0.0 | 2026-12-16 07:25 | 7.8 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip) |
-| 会议催办前核对 | `meeting-action-proof` | 1.0.0 | 2026-12-16 07:18 | 7.9 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/meeting-action-proof/meeting-action-proof-1.0.0.zip) |
-| PPT 发出前检查 | `pptx-handoff-check` | 1.0.0 | 2026-12-16 07:16 | 11.3 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/pptx-handoff-check/pptx-handoff-check-1.0.0.zip) |
-| 采购报价口径核对 | `quote-basis-check` | 1.0.0 | 2026-12-16 01:49 | 11.3 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/quote-basis-check/quote-basis-check-1.0.0.zip) |
-| 批量改名预检 | `rename-plan-preflight` | 1.0.0 | 2026-12-16 07:09 | 8.6 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/rename-plan-preflight/rename-plan-preflight-1.0.0.zip) |
-| Word 模板证据填充 | `word-template-confirmed` | 1.0.0 | 2026-12-16 07:20 | 10.8 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/word-template-confirmed/word-template-confirmed-1.0.0.zip) |
-| ZIP 材料齐套核对 | `zip-delivery-inventory` | 1.0.0 | 2026-12-16 07:23 | 8.0 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/zip-delivery-inventory/zip-delivery-inventory-1.0.0.zip) |
+| CSV 导入保真检查 | `csv-import-fidelity` | 1.0.0 | 2026-12-16 07:25 | 7.8 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip) · [验收](tools/qa/csv-import-fidelity/README.md) · [上架资料](tools/listing/csv-import-fidelity.md) |
+| 会议催办前核对 | `meeting-action-proof` | 1.0.0 | 2026-12-16 07:18 | 7.9 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](skills/meeting-action-proof/meeting-action-proof-1.0.0.zip) · [验收](tools/qa/meeting-action-proof/README.md) · [上架资料](tools/listing/meeting-action-proof.md) |
+| PPT 发出前检查 | `pptx-handoff-check` | 1.0.0 | 2026-12-16 07:16 | 11.3 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](skills/pptx-handoff-check/pptx-handoff-check-1.0.0.zip) · [验收](tools/qa/pptx-handoff-check/README.md) · [上架资料](tools/listing/pptx-handoff-check.md) |
+| 采购报价口径核对 | `quote-basis-check` | 1.0.0 | 2026-12-16 01:49 | 11.3 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](skills/quote-basis-check/quote-basis-check-1.0.0.zip) · [验收](tools/qa/quote-basis-check/README.md) · [上架资料](tools/listing/quote-basis-check.md) |
+| 批量改名预检 | `rename-plan-preflight` | 1.0.0 | 2026-12-16 07:09 | 8.6 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](skills/rename-plan-preflight/rename-plan-preflight-1.0.0.zip) · [验收](tools/qa/rename-plan-preflight/README.md) · [上架资料](tools/listing/rename-plan-preflight.md) |
+| Word 模板证据填充 | `word-template-confirmed` | 1.0.0 | 2026-12-16 07:20 | 10.8 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](skills/word-template-confirmed/word-template-confirmed-1.0.0.zip) · [验收](tools/qa/word-template-confirmed/README.md) · [上架资料](tools/listing/word-template-confirmed.md) |
+| ZIP 材料齐套核对 | `zip-delivery-inventory` | 1.0.0 | 2026-12-16 07:23 | 8.0 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](skills/zip-delivery-inventory/zip-delivery-inventory-1.0.0.zip) · [验收](tools/qa/zip-delivery-inventory/README.md) · [上架资料](tools/listing/zip-delivery-inventory.md) |
 
 机器可读清单见 [`index.json`](index.json)，包含每个包的 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
+
+
+## 上架资料与验收
+
+[D 系列上架资料总表](tools/listing/README.md)：可填写的中英文案、适用行业、建议服务类目、权限、素材与验收。“未提审/未发布”与“桌面待验收”是两个独立状态。
 
 ## 取回历史版本
 

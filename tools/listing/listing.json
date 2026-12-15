@@ -1,0 +1,413 @@
+{
+  "scope": "由 D 新交付的 7 个 Skill 和 1 个专家。不改其它历史资产状态。",
+  "assets": [
+    {
+      "slug": "quote-basis-check",
+      "kind": "skill",
+      "short": "复核同一张报价表的含税到货总额；缺税率、运费或起订量不一致时暂停比价。",
+      "long": "将纯值 Excel、CSV 或 TSV 中的供应商单价按需求数量、税率和本行含税运费换算，并保留金额差异与原表行号。规格、单位、币种不一致，或者有重复报价、报价缺项时标记待复核。只做报价表复核，不抓取商品价格、不换汇、不决定采购或中标。",
+      "roles": [
+        "采购专员",
+        "行政采购",
+        "成本复核人员"
+      ],
+      "industry": "制造业、商贸供应链、行政采购；跨行业通用",
+      "category_alt": "工具 → 报价/比价（官方类目存在；如后台按价格比较功能分类，提交前核实选用）",
+      "triggers": [
+        "供应商同口径比价",
+        "含税到货成本",
+        "这三家报价差在哪里"
+      ],
+      "examples": [
+        "用内置模拟报价显示加税加运费后谁低。",
+        "复核我给的询价工作表；缺税率或超过起订量就暂停。",
+        "输出含税到货总额和原表行号，不做中标建议。"
+      ],
+      "inputs": "1 份纯值 XLSX、UTF-8 CSV 或 TSV；多表 XLSX 指定表名。",
+      "outputs": "本地 HTML 核对单或 JSON，含金额口径和原行号。",
+      "scope": "只读指定表；写指定的新报告。不能代替财务或采购审批。",
+      "cases": 45,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "采购报价口径核对",
+        "en": "Supplier Quote Check"
+      },
+      "package_display_short_zh": "多家报价先对口径再比价。缺税率、规格冲突或重复报价时暂停该项比较，并标明原表行号。",
+      "package_file": "skills/quote-basis-check/quote-basis-check-1.0.0.zip",
+      "sha256": "02e10569d43b98f8e6f22f02aae2644affaf6c319125268a4fd8d0709f8b8a39",
+      "qa_guide": "tools/qa/quote-basis-check/README.md",
+      "icon_path": "tools/listing/assets/quote-basis-check.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "rename-plan-preflight",
+      "kind": "skill",
+      "short": "批量改名先查重名、循环和扩展名变化；只生成核对单，不执行改名。",
+      "long": "用原名与新名的 CSV 对照表核对一个目录里的文件名。提前标出多个文件撞同一目标、仅大小写或 Unicode 形式不同、互换与循环、目标已被占用或扩展名变化等问题。只看该目录直接条目的名称和类型，不打开文件正文，不递归扫描。",
+      "roles": [
+        "项目助理",
+        "资料管理员",
+        "运营人员"
+      ],
+      "industry": "综合行政、工程资料、内容运营；跨行业通用",
+      "triggers": [
+        "批量改名前预览",
+        "找出重命名冲突",
+        "检查文件名映射"
+      ],
+      "examples": [
+        "跑内置样例，告诉我哪两个文件会互相占用名称。",
+        "按提交的原名/新名 CSV 检查这个指定目录。",
+        "定位重名、保留名与扩展名变化，不执行改名。"
+      ],
+      "inputs": "1 个指定本地目录；两列 UTF-8 CSV 清单。",
+      "outputs": "本地 HTML 或 JSON，列出可行候选、需复核、无变化。",
+      "scope": "只看目录名称和类型；不移动、删除、重命名或改内容。",
+      "cases": 32,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "批量改名预检",
+        "en": "Batch Rename Preflight"
+      },
+      "package_display_short_zh": "先看批量改名对照表，查清重名、循环与跨系统文件名冲突，不改动原文件。",
+      "package_file": "skills/rename-plan-preflight/rename-plan-preflight-1.0.0.zip",
+      "sha256": "87093025d8864a174a967e5d0e37f2eece6efa1b8004be4b0740b6d7a4233dd6",
+      "qa_guide": "tools/qa/rename-plan-preflight/README.md",
+      "icon_path": "tools/listing/assets/rename-plan-preflight.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "pptx-handoff-check",
+      "kind": "skill",
+      "short": "外发 PPT 前定位隐藏页、备注、批注、外链、占位文字和嵌入对象。",
+      "long": "静态读取普通 PPTX 的文件结构，用页号提醒隐藏幻灯片、非空备注、批注、对外引用、模板占位词与嵌入对象。报告不复制备注、作者、批注详情或者链接地址。未检查图片文字、视觉排版或所有隐私信号，不能作为脱敏、合规或允许外发的证明。",
+      "roles": [
+        "汇报材料负责人",
+        "市场与销售支持",
+        "行政秘书"
+      ],
+      "industry": "咨询、教育、企业行政、市场营销；跨行业通用",
+      "triggers": [
+        "PPT 发出前检查",
+        "有没有隐藏页或备注",
+        "定位没换掉的模板文字"
+      ],
+      "examples": [
+        "用内置 PPTX 给我一份发出前检查报告。",
+        "定位在我提供的 PPTX 中的隐藏页和备注；不要复制原文。",
+        "写出含外链与嵌入文件的页或文件级提醒。"
+      ],
+      "inputs": "1 份普通无宏 PPTX。",
+      "outputs": "本地 HTML 或 JSON；页号、提醒类型、计数。",
+      "scope": "只读 PPTX；不打开外链、不执行宏、不修改或发送。",
+      "cases": 24,
+      "interop": "另过独立 python-pptx 生成/读取交叉测试",
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "PPT 发出前检查",
+        "en": "PPTX Handoff Check"
+      },
+      "package_display_short_zh": "发 PPT 前先看有哪些隐藏页、备注、批注或模板文案。报告只留页号和类型，不复制原文或链接。",
+      "package_file": "skills/pptx-handoff-check/pptx-handoff-check-1.0.0.zip",
+      "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
+      "qa_guide": "tools/qa/pptx-handoff-check/README.md",
+      "icon_path": "tools/listing/assets/pptx-handoff-check.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "meeting-action-proof",
+      "kind": "skill",
+      "short": "催办前按纪要原句核对事项、负责人及截止日；不确定或互相冲突就标待核。",
+      "long": "将行动项草稿与指定会议纪要逐行核对。定位引用原句、明确责任人及书面截止日，发现缺值、无法定位、条件措辞或同一事项冲突时保留为待核。按指定日期显示到期情况，但不推断任务完成状态、不连会议、发消息或建日程。",
+      "roles": [
+        "项目经理",
+        "会议主持或记录人",
+        "运营协调人员"
+      ],
+      "industry": "项目交付、运营管理、行政会议；跨行业通用",
+      "triggers": [
+        "催办前对纪要",
+        "行动项有没有明确负责人",
+        "核对截止日与原句"
+      ],
+      "examples": [
+        "按 2026-12-15 跑内置模拟纪要，标出 4 条待核。",
+        "按纪要复核行动草稿，缺明确负责人就列待核。",
+        "对照原句核实两条同名事项的截止日期，不发消息。"
+      ],
+      "inputs": "1 份 UTF-8 TXT/Markdown 纪要、1 份行动草稿 CSV、明确判断日期。",
+      "outputs": "本地 HTML 或 JSON，含引用、来源行和日期状态。",
+      "scope": "只读指定纪要；不接会议、邮箱或日历，不代表执行催办。",
+      "cases": 28,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "会议催办前核对",
+        "en": "Meeting Action Evidence Check"
+      },
+      "package_display_short_zh": "从会议纪要整理或导入行动项草稿，核对责任人、截止日和原句，再区分待核、已到期和未到期。",
+      "package_file": "skills/meeting-action-proof/meeting-action-proof-1.0.0.zip",
+      "sha256": "b6e4289f260330e1b4021c61c23bf0a0f6d1c00094ea10f9c9fb691dbcab3604",
+      "qa_guide": "tools/qa/meeting-action-proof/README.md",
+      "icon_path": "tools/listing/assets/meeting-action-proof.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "word-template-confirmed",
+      "kind": "skill",
+      "short": "只用已确认字段填充 Word 的显式占位符；保留模板结构并附字段来源。",
+      "long": "先清点普通 DOCX 正文、表格及页眉页脚的双花括号字段，再根据已确认的内容和来源填写到独立副本。字段不齐、配置冲突或模板结构不支持时停下，不改原件、不猜录音信息，也不决定或修改合同实质条款。可保留原有文字样式结构，仍需人工查看成稿排版。",
+      "roles": [
+        "行政文员",
+        "采购助理",
+        "合同及交付资料经办"
+      ],
+      "industry": "行政、人事、采购、项目文书；跨行业通用，不属于提供法律服务",
+      "triggers": [
+        "Word 模板占位符",
+        "用已确认字段填表",
+        "Word 字段来源对照"
+      ],
+      "examples": [
+        "先清点我给的 DOCX 中的双花括号字段，不填。",
+        "用内置模拟字段填交接单，给副本和来源清单。",
+        "验收日没确认，不猜日期，不产生成稿。"
+      ],
+      "inputs": "1 份普通 DOCX；填写时另需已确认字段 JSON。",
+      "outputs": "新的 DOCX 副本与本地 JSON 清单；未满足条件只报告。",
+      "scope": "只改新副本的显式字段；不执行域、不改条款、不签章或发送。",
+      "cases": 25,
+      "interop": "另过独立 python-docx 生成及读取交叉测试",
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "Word 模板证据填充",
+        "en": "Word Template Fill with Evidence"
+      },
+      "package_display_short_zh": "对照确认字段填写 Word 的显式占位符，保留原模板和版式结构，不猜缺失值、不改条款。",
+      "package_file": "skills/word-template-confirmed/word-template-confirmed-1.0.0.zip",
+      "sha256": "d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2",
+      "qa_guide": "tools/qa/word-template-confirmed/README.md",
+      "icon_path": "tools/listing/assets/word-template-confirmed.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "zip-delivery-inventory",
+      "kind": "skill",
+      "short": "对照必交清单核对 ZIP 缺件、空件、名称差异和重复字节；不落地解压。",
+      "long": "按清单中的 ZIP 相对路径复核附件，标出缺件、名称不符、零字节、重复字节和未校验内容。可仅盘点 ZIP，但未提供清单时不能结论齐套。不解析附件内容、不打开嵌套包、不解压到磁盘，也不做合规或病毒扫描。",
+      "roles": [
+        "资料归档人员",
+        "投标材料经办",
+        "项目交付经理"
+      ],
+      "industry": "工程项目、招采、设计交付、综合办公；跨行业通用",
+      "triggers": [
+        "附件齐套核验",
+        "交付压缩包清点",
+        "压缩包有没有漏件"
+      ],
+      "examples": [
+        "用内置合成 ZIP 验证缺件、空件和重复附件。",
+        "按必交文件清单核对 ZIP，不落地解压。",
+        "没有清单时先盘点附件，但不要判定已齐套。"
+      ],
+      "inputs": "1 份普通 ZIP，最大 75 MiB；可附 UTF-8 TXT 必交路径列表。",
+      "outputs": "本地 HTML 或 JSON，包括成员摘要和清单核对。",
+      "scope": "读取压缩包目录与限额内字节校验；不打开文档或嵌套包。",
+      "cases": 25,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "ZIP 材料齐套核对",
+        "en": "ZIP Delivery Inventory"
+      },
+      "package_display_short_zh": "查清 ZIP 没交哪些文件、哪些名称对不上、哪些附件为空或内容重复。",
+      "package_file": "skills/zip-delivery-inventory/zip-delivery-inventory-1.0.0.zip",
+      "sha256": "2eee33c306ca687aadc7b5ce7a07619f920f9a529a56d4006e356712251a1d07",
+      "qa_guide": "tools/qa/zip-delivery-inventory/README.md",
+      "icon_path": "tools/listing/assets/zip-delivery-inventory.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "csv-import-fidelity",
+      "kind": "skill",
+      "short": "CSV 导入 Excel 前检查编号前导零、长数字、日期样式和列宽错位。",
+      "long": "对原始 CSV/TSV 作只读导入预检。提醒前导零、16 位及以上整数、容易变成日期或科学计数的编码、结构错位等，给出文本候选列和物理源行。报告不展示单元格原值，不实际导入或修改表格，也不恢复之前已经丢失的字符。",
+      "roles": [
+        "数据运营",
+        "财务文员",
+        "订单或库存台账维护人"
+      ],
+      "industry": "零售电商、制造、财务行政；跨行业通用",
+      "triggers": [
+        "CSV 导入 Excel 前检查",
+        "编号前导零",
+        "长编号或批次码变形"
+      ],
+      "examples": [
+        "用内置 CSV 定位第 6 物理行少列。",
+        "检查原始订单 CSV，列出编号按文本导入的建议。",
+        "看批次码有没有被猜成日期的风险，不显示原值。"
+      ],
+      "inputs": "1 份 UTF-8 CSV/TSV；可指定分隔符及文本列名。",
+      "outputs": "本地 HTML 或 JSON，含问题量、列名、物理行。",
+      "scope": "只分析指定 CSV/TSV；不开 Excel、不执行公式、不返回原始单元格内容。",
+      "cases": 25,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "CSV 导入保真检查",
+        "en": "CSV Import Fidelity Check"
+      },
+      "package_display_short_zh": "从源 CSV 查找导入 Excel 时可能变形的值，给出文本候选列和需修复的行。",
+      "package_file": "skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip",
+      "sha256": "b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1",
+      "qa_guide": "tools/qa/csv-import-fidelity/README.md",
+      "icon_path": "tools/listing/assets/csv-import-fidelity.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "office-handoff-auditor",
+      "kind": "expert",
+      "short": "只读核对交付压缩包、表格导入风险与演示文稿隐藏内容，按文件列出待复核事项，不修改或外发材料。",
+      "long": "把一批明确指定的 ZIP、CSV/TSV 和 PPTX 汇总为一份交付验收单。分别显示未完成、需复核和范围内无提醒：ZIP 对照必交路径，CSV 标出导入后易变形的列，PPTX 提醒隐藏页、备注、外链等。没有自动外发、合规结论、病毒扫描或版式预览。",
+      "roles": [
+        "交付经理",
+        "项目质量负责人",
+        "行政资料经办"
+      ],
+      "industry": "项目质量、项目交付；咨询、制造、工程和企业办公",
+      "triggers": [
+        "办公文件交付验收",
+        "一次抽检 ZIP CSV PPTX",
+        "提交前把问题按文件归档"
+      ],
+      "examples": [
+        "用内置模拟材料跑一次交付验收，输出本地 HTML，不修改或发送任何文件。",
+        "检查我明确指定的 ZIP、CSV 和 PPTX，列出仍需复核的项目。",
+        "先告诉我做交付验收还缺哪些输入，不要访问其他目录。"
+      ],
+      "inputs": "最多 12 个已指定的 ZIP、CSV/TSV、PPTX；ZIP 可另附必交清单。",
+      "outputs": "本地综合 HTML 或 JSON，按文件说明核对状态和优先问题。",
+      "scope": "只读明确文件；不扫描整个目录、不拆嵌套包、不外发。",
+      "cases": 22,
+      "interop": "另核对官方专家模板结构和三模块来源指纹",
+      "version": "1.0.0",
+      "display_name": {
+        "en": "Office Handoff Auditor",
+        "zh": "办公文件交付验收官"
+      },
+      "package_display_short_zh": "只读核对交付压缩包、表格导入风险与演示文稿隐藏内容，按文件列出待复核事项，不修改或外发材料。",
+      "package_file": "experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip",
+      "sha256": "419832dcbac3d4a340a63082a7a736f0b4132b74f9cebe23d90cde75f1cc5f4d",
+      "qa_guide": "tools/qa/office-handoff-auditor/README.md",
+      "icon_path": "tools/listing/assets/office-handoff-auditor.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [
+        "交付验收",
+        "资料齐套",
+        "离线检查"
+      ],
+      "expert_category_id": "10-ProjectQuality",
+      "expert_category_name": "项目质量",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    }
+  ]
+}

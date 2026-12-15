@@ -1,0 +1,36 @@
+# WorkBuddy 上架资料 · D 系列
+
+本页汇总已经归档的 Skill 与专家的展示、分类和验收信息。**本地自测通过，WorkBuddy 桌面验收仍由用户完成；均未提审、未发布。** 不改变任何原 ZIP 的内容或版本。
+
+| 资产 | 类型 | 本地自测 | 上架资料 |
+|---|---|---|---|
+| 采购报价口径核对 | Skill | 45 项 × 2 版本 | [quote-basis-check.md](quote-basis-check.md) |
+| 批量改名预检 | Skill | 32 项 × 2 版本 | [rename-plan-preflight.md](rename-plan-preflight.md) |
+| PPT 发出前检查 | Skill | 24 项 × 2 版本 | [pptx-handoff-check.md](pptx-handoff-check.md) |
+| 会议催办前核对 | Skill | 28 项 × 2 版本 | [meeting-action-proof.md](meeting-action-proof.md) |
+| Word 模板证据填充 | Skill | 25 项 × 2 版本 | [word-template-confirmed.md](word-template-confirmed.md) |
+| ZIP 材料齐套核对 | Skill | 25 项 × 2 版本 | [zip-delivery-inventory.md](zip-delivery-inventory.md) |
+| CSV 导入保真检查 | Skill | 25 项 × 2 版本 | [csv-import-fidelity.md](csv-import-fidelity.md) |
+| 办公文件交付验收官 | 专家 | 22 项 × 2 版本 | [office-handoff-auditor.md](office-handoff-auditor.md) |
+
+## 两套类目不能混填
+
+- **专家包行业分类**：在 `plugin.json` 的 `categoryId` 声明。办公文件交付验收官打包为 `10-ProjectQuality`（项目质量），依据[专家公开规范](https://open.workbuddy.cn/docs/expert)。该规范未为此行业 ID 另列子类目。其他 Skill 不把这套专家行业 ID 写入包内。
+- **开放平台服务类目**：官方[个人主体类目](https://open.workbuddy.cn/docs/service-categories-individual)和[非个人主体类目](https://open.workbuddy.cn/docs/service-categories-enterprise)均列出「工具 → 办公」，三级列为“/”。此处是面向本批工具的推荐，不是 WorkBuddy 后台已选、审核认定或资质承诺。采购报价口径核对另列「工具 → 报价/比价」作为候选。等登录正确主体的后台时，按实际类目和要求确认，不猜子类目。
+- **适用角色/行业**：是帮助用户判断适不适合的使用场景，不等于平台类目，不在公开资料里假设有独立的行业审批字段。
+
+## 名称、描述和素材
+
+- **Skill 已确认要求（公开文档）**：ZIP 中 `SKILL.md` 的中英文展示名、用途/触发说明、中英文短描述、版本、作者；示例和白名单为可选字段。[技能结构与字段](https://open.workbuddy.cn/docs/skill)。
+- **专家已确认要求（公开文档）**：`plugin.json` 的中英文展示名、职业、展示描述（中文 40–50 字）、行业分类、头像；推荐提示固定三条，首次提示与第一条一致，标签固定三项。Agent 定义应与元数据一致。头像 PNG/JPG，512×512，单张不超过 500 KB。[专家字段与头像规范](https://open.workbuddy.cn/docs/expert)。本批的专家头像实际已打包，可在对应卡片下载同一图。
+- **待后台验证项**：现在没有读取发布表单，没有证据可确认 Skill 要上传单独图标/封面、封面尺寸、演示截图数量、是否必须补长描述等。这里准备了可选的原创方形图标、可直接填写的长描述和合成素材链接；不要把建议当必填。后台需要封面或演示图时，用真实桌面验收的合成样例截图，遮去本机路径、账号和任何私有数据，按实际尺寸导出。
+- 权限须准确描述可读的用户指定文件和写入的新本地结果。所列包不声明外部连接器，不调用外部上传或发送；不承诺宿主模型零遥测，不把“只读源文件”误写成“完全不写文件”。
+
+## 后续上架资料门槛
+
+1. 先确认名称可明确看出对象与结果，避免“全能”“自动审核通过”“合同审查”等超出能力的描述。
+2. 对照当前官方要求；分开标注专家行业 ID、建议服务类目、实际后台状态和适用行业；真实主体资质与必填字段未知就留作待核。
+3. 逐项填短长描述、角色、触发语、输入与输出、运行条件、读取/写入/联网边界、3 条可直接跑的示例、素材及来源。保持展示内容和随包入口一致。
+4. 先通过实际 ZIP 的合成回归，再同步独立目录及资料链接。用户补做 WorkBuddy 桌面验收。版本或 ZIP 指纹变更后按新包重跑，不继承旧包桌面验收或市场状态。未经用户明确授权不提审、不发布、不宣称已上架。
+
+机器可读：[listing.json](listing.json)。可选 Skill 图标均为原创程序绘制；专家头像从已交付专家 ZIP 同字节提取。此资料未使用第三方素材，也未访问私人账号。
