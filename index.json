@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:57:31+08:00",
+  "updated_at": "2026-12-16T07:06:42+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -145,6 +145,30 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
+      }
+    },
+    {
+      "slug": "quote-basis-check",
+      "kind": "skill",
+      "display_name_zh": "采购报价口径核对",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-16T01:49:43+08:00",
+      "packaged_at_human": "2026-12-16 01:49",
+      "file": "skills/quote-basis-check/quote-basis-check-1.0.0.zip",
+      "size_bytes": 11552,
+      "size_human": "11.3 KB",
+      "sha256": "02e10569d43b98f8e6f22f02aae2644affaf6c319125268a4fd8d0709f8b8a39",
+      "files_count": 5,
+      "status": "本地自测通过，待 WorkBuddy 桌面验收",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
+        "guide": "tools/qa/quote-basis-check/README.md",
+        "offline_qa": "45 项在 macOS Python 3.9.6 / 3.11.9 均通过"
       }
     }
   ]
