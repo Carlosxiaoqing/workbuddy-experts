@@ -1,0 +1,84 @@
+{
+  "archive_sha256": "652a4067c23f90ff33bc9217c4133b6193eb7887737945bed4d02e49bef094d1",
+  "counts": {
+    "entries": 5,
+    "files": 5,
+    "flagged": 3,
+    "duplicate_groups": 1
+  },
+  "manifest_provided": true,
+  "required": [
+    {
+      "path": "\u6750\u6599/\u8bf4\u660e.txt",
+      "status": "\u5df2\u627e\u5230\u4e14\u5185\u5bb9\u53ef\u8bfb"
+    },
+    {
+      "path": "\u6750\u6599/\u62a5\u4ef7\u8868.csv",
+      "status": "\u5f85\u590d\u6838"
+    },
+    {
+      "path": "\u6750\u6599/\u5408\u540c\u8349\u7a3f.txt",
+      "status": "\u5f85\u590d\u6838"
+    },
+    {
+      "path": "\u6750\u6599/\u5ba1\u6279.txt",
+      "status": "\u540d\u79f0\u4e0d\u5b8c\u5168\u4e00\u81f4"
+    },
+    {
+      "path": "\u8d44\u8d28/\u8bc1\u7167.txt",
+      "status": "\u7f3a\u4ef6"
+    }
+  ],
+  "unlisted": [
+    "\u6750\u6599/\u5ba1\u6279.TXT",
+    "\u6750\u6599/\u62a5\u4ef7\u590d\u4ef6.csv"
+  ],
+  "inventory": [
+    {
+      "path": "\u6750\u6599/\u8bf4\u660e.txt",
+      "kind": "file",
+      "bytes": 42,
+      "sha256": "8502862bf40a22fa54df0dc3c357a3e6e6a7c3f5ae74a52a0cf0fbc0360273f7",
+      "issues": [],
+      "checklist": "\u5fc5\u4ea4"
+    },
+    {
+      "path": "\u6750\u6599/\u62a5\u4ef7\u8868.csv",
+      "kind": "file",
+      "bytes": 26,
+      "sha256": "d77ee29e2387f68e33118f51d5e555e47dc480f25230350c70c1c8a8c88f0748",
+      "issues": [
+        "\u76f8\u540c\u5b57\u8282\u7684\u9644\u4ef6\u91cd\u590d"
+      ],
+      "checklist": "\u5fc5\u4ea4"
+    },
+    {
+      "path": "\u6750\u6599/\u62a5\u4ef7\u590d\u4ef6.csv",
+      "kind": "file",
+      "bytes": 26,
+      "sha256": "d77ee29e2387f68e33118f51d5e555e47dc480f25230350c70c1c8a8c88f0748",
+      "issues": [
+        "\u76f8\u540c\u5b57\u8282\u7684\u9644\u4ef6\u91cd\u590d"
+      ],
+      "checklist": "\u6e05\u5355\u5916"
+    },
+    {
+      "path": "\u6750\u6599/\u5408\u540c\u8349\u7a3f.txt",
+      "kind": "file",
+      "bytes": 0,
+      "sha256": null,
+      "issues": [
+        "\u7a7a\u6587\u4ef6"
+      ],
+      "checklist": "\u5fc5\u4ea4"
+    },
+    {
+      "path": "\u6750\u6599/\u5ba1\u6279.TXT",
+      "kind": "file",
+      "bytes": 21,
+      "sha256": "5e6b69b8edc17a7d1a914b2ea38ed5356d914d40c4f05d2a1e29c2f99a40e341",
+      "issues": [],
+      "checklist": "\u6e05\u5355\u5916"
+    }
+  ]
+}
