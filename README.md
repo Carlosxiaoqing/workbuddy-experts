@@ -77,6 +77,7 @@ git push
 | 采购报价口径核对 | `quote-basis-check` | 1.0.0 | 2026-12-16 01:49 | 11.3 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/quote-basis-check/quote-basis-check-1.0.0.zip) |
 | 批量改名预检 | `rename-plan-preflight` | 1.0.0 | 2026-12-16 07:09 | 8.6 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/rename-plan-preflight/rename-plan-preflight-1.0.0.zip) |
 | Word 模板证据填充 | `word-template-confirmed` | 1.0.0 | 2026-12-16 07:20 | 10.8 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/word-template-confirmed/word-template-confirmed-1.0.0.zip) |
+| ZIP 材料齐套核对 | `zip-delivery-inventory` | 1.0.0 | 2026-12-16 07:23 | 8.0 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/zip-delivery-inventory/zip-delivery-inventory-1.0.0.zip) |
 
 机器可读清单见 [`index.json`](index.json)，包含每个包的 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
 
