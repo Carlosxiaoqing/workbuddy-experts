@@ -1,5 +1,5 @@
 {
-  "scope": "由 D 新交付的 7 个 Skill 和 1 个专家。不改其它历史资产状态。",
+  "scope": "D 已交付资产的上架资料。未混入其他历史资产。",
   "assets": [
     {
       "slug": "quote-basis-check",
@@ -398,6 +398,57 @@
       ],
       "expert_category_id": "10-ProjectQuality",
       "expert_category_name": "项目质量",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
+    },
+    {
+      "slug": "quote-revision-diff",
+      "kind": "skill",
+      "short": "核对同一供应商报价的新旧版本，标记改价、交期和税费变化、空项与重复行。",
+      "long": "只比较明确指定的旧版与新版报价，不以修改时间选择最终有效版。按供应商及物料编号识别增加、未见和条款变化，保留两表行号和文件指纹；同口径、字段无问题时才算数值差额。空值不当零，跨币种、税率或规格变化停比。",
+      "roles": [
+        "采购经办",
+        "供应链运营",
+        "报价复核专员"
+      ],
+      "industry": "招采、供应链、行政采购；制造、商贸等跨行业通用",
+      "category_alt": "报价/比价候选",
+      "triggers": [
+        "新旧报价单对照",
+        "供应商改价单核对",
+        "报价修订行对不上"
+      ],
+      "examples": [
+        "用模拟旧版和新版找出涨价、交期变化及待核项。",
+        "保留旧新行号核对报价，不把空白当零。",
+        "告诉我新版未见的物料，不推定取消或替换。"
+      ],
+      "inputs": "已确认旧版和新版的两份 UTF-8 CSV/TSV，表头相同。",
+      "outputs": "本地 HTML 或 JSON，含逐字段差异、行号及摘要。",
+      "scope": "只读指定原表；不联系供应商、不自动选择版本、不做采购审批。",
+      "cases": 24,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "报价版本差异核对",
+        "en": "Supplier Quote Revision Diff"
+      },
+      "package_display_short_zh": "对照明确的旧版和新版报价，标记调价、条款变更、缺项、重复以及不能计算差额的口径。",
+      "package_file": "skills/quote-revision-diff/quote-revision-diff-1.0.0.zip",
+      "sha256": "1c2d43d9e7dd96818d760b3ce6fe68deacba1fecdc87c70ad17d6829a209774a",
+      "qa_guide": "tools/qa/quote-revision-diff/README.md",
+      "icon_path": "tools/listing/assets/quote-revision-diff.png",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
       "suggested_service_category": {
         "top": "工具",
         "subcategory": "办公",
