@@ -1,0 +1,20 @@
+{
+  "zip": {
+    "name": "zip-delivery-inventory",
+    "version": "1.0.0",
+    "source_archive_sha256": "2eee33c306ca687aadc7b5ce7a07619f920f9a529a56d4006e356712251a1d07",
+    "script_sha256": "d5612e687506fcf0652ee6c5e81e922eab0a9ae98c5e9f14860f2b9c6fc81f3b"
+  },
+  "csv": {
+    "name": "csv-import-fidelity",
+    "version": "1.0.0",
+    "source_archive_sha256": "b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1",
+    "script_sha256": "6ac35dfdb1b01f7498987c94220a6554fcf6641b8537363fa2626af6c30e4727"
+  },
+  "pptx": {
+    "name": "pptx-handoff-check",
+    "version": "1.0.0",
+    "source_archive_sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
+    "script_sha256": "8e5642762e230f77196873471957d11ba3cee908954cc1afedf9f209283897ea"
+  }
+}
