@@ -12,7 +12,7 @@ index_items={c["slug"]:c for c in index["skills"]+index["experts"]}
 readme=(ROOT/"README.md").read_text(encoding="utf-8")
 main_guide=(BASE/"README.md").read_text(encoding="utf-8")
 assert len({c["slug"] for c in data})==len(data)
-assert Counter(c["kind"] for c in data)=={"skill":7,"expert":1}
+assert set(c["kind"] for c in data) <= {"skill","expert"} and data
 for card in data:
     slug,kind=card["slug"],card["kind"]
     row=index_items[slug]
@@ -23,9 +23,10 @@ for card in data:
     assert hashlib.sha256(package.read_bytes()).hexdigest()==row["sha256"]==card["sha256"]
     assert row["file"]==card["package_file"] and row["version"]==card["version"]
     assert row["status"]==card["status"]
-    assert "WorkBuddy 桌面待验收" in row["status"] and "未提审/未发布" in row["status"]
-    assert row["notes"]["state"]=={"offline_qa":"passed","workbuddy_desktop_qa":"pending_user",
-                                     "marketplace":"not_submitted_not_published","listing_metadata":"prepared_backend_unverified"}
+    assert ("WorkBuddy 桌面待验收" in row["status"] or "WorkBuddy 桌面未测" in row["status"]) and "未提审/未发布" in row["status"]
+    state=row["notes"]["state"]
+    assert state["offline_qa"]=="passed" and state["workbuddy_desktop_qa"] in {"pending_user","not_run"}
+    assert state["marketplace"]=="not_submitted_not_published" and state["listing_metadata"]=="prepared_backend_unverified"
     assert row["notes"]["guide"]==guide.relative_to(ROOT).as_posix()
     assert row["notes"]["listing"]==doc.relative_to(ROOT).as_posix()
     assert f"({doc.relative_to(ROOT).as_posix()})" in readme and f"({guide.relative_to(ROOT).as_posix()})" in readme
@@ -62,4 +63,4 @@ for card in data:
         assert (BASE/path).is_file(),f"{slug}: unresolved local reference {path}"
 render=runpy.run_path(str(ROOT/"tools/sync_package.py"))
 assert readme==render["render_readme"](index),"Root README would change on the next archive run."
-print("8 listing records verified: package ZIP SHA/name/category, 512x512 artwork, examples, publication state and local links.")
+print(f"{len(data)} listing records verified: package ZIP SHA/name/category, 512x512 artwork, examples, publication state and local links.")

@@ -6,6 +6,7 @@ from pathlib import Path
 N=512
 BASE=Path(__file__).resolve().parent
 COLORS={
+ "quote-revision-diff":((50,49,77),(113,108,158),"rename"),
  "quote-basis-check":((28,58,82),(59,128,125),"quote"),
  "rename-plan-preflight":((32,48,85),(100,125,188),"rename"),
  "pptx-handoff-check":((77,41,61),(180,112,116),"slides"),
