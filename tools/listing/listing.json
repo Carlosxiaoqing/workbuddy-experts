@@ -459,6 +459,61 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false
+    },
+    {
+      "slug": "supplier-quote-reviewer",
+      "kind": "expert",
+      "short": "将供应商报价的新旧版本和含税到货成本逐项核对，遇到缺字段、版次冲突或口径不一致时暂停比价。",
+      "long": "面向采购经办和供应链复核人员。先核实用户确认的当前报价轮，旧版可选。若旧版供应商在当前轮缺席，或税费、币种、规格与字段存在待核情况，就暂停该物料的到货价排名。对口径一致且资料完整的记录再计算含税到货总额并给出原表行号，不作采购决定。",
+      "expert_category_name": "行业顾问",
+      "roles": [
+        "采购专员",
+        "供应链运营",
+        "报价复核人员"
+      ],
+      "industry": "制造、商贸供应链、行政采购；专家行业分类使用官方「行业顾问」（含供应链场景）",
+      "category_alt": "报价/比价候选",
+      "triggers": [
+        "供应商报价复核",
+        "当前轮到货价格比较",
+        "新版缺供应商怎么办"
+      ],
+      "examples": [
+        "用内置模拟新旧报价复核版本差异和同口径到货总额，给我本地 HTML，不做采购决定。",
+        "复核我确认的当前轮报价，仅对口径一致的物料列到货总额。",
+        "按我指定的新旧版本核对，旧版报价在新版缺席的物料先暂停比价。"
+      ],
+      "inputs": "用户确认的当前轮报价（纯值 XLSX/CSV/TSV）；有旧版时提供两份严格同字段 CSV/TSV 及版次标签。",
+      "outputs": "本地 HTML 或 JSON，区分可比物料、待核物料、旧版差异和源行。",
+      "scope": "只读用户指定的报价，写新的本地报告。不联系供应商，不下单，不提审，不代替采购决策。",
+      "cases": 22,
+      "version": "1.0.0",
+      "display_name": {
+        "en": "Supplier Quote Reviewer",
+        "zh": "供应商报价复核官"
+      },
+      "package_display_short_zh": "将供应商报价的新旧版本和含税到货成本逐项核对，遇到缺字段、版次冲突或口径不一致时暂停比价。",
+      "package_file": "experts/supplier-quote-reviewer/supplier-quote-reviewer-1.0.0.zip",
+      "sha256": "b20af9335aa7ab9aba4bcc060822e7f25aafb8475d9c4a0ab8d7543dcc010edb",
+      "qa_guide": "tools/qa/supplier-quote-reviewer/README.md",
+      "icon_path": "tools/listing/assets/supplier-quote-reviewer.png",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "marketplace_tags": [
+        "采购复核",
+        "版次核对",
+        "到货成本"
+      ],
+      "expert_category_id": "12-IndustryConsultant",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
     }
   ]
 }

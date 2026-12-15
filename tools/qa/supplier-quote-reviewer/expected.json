@@ -1,0 +1,199 @@
+{
+  "status": "review",
+  "current_label": "模拟确认当前轮",
+  "previous_label": "模拟旧轮",
+  "counts": {
+    "comparable": 2,
+    "review": 2
+  },
+  "current_sha256": "f09a5e1d1d3d5227b1cb4e6bb981671605d00bd1f9f0c47930261b50b013dae1",
+  "previous_sha256": "b6271e7e49193a38e2e952780f41bca92f0b56c8feff1d02c938ee492a7482d5",
+  "materials": [
+    {
+      "sku": "A",
+      "status": "comparable",
+      "notes": [],
+      "previous_events": [
+        {
+          "supplier": "模拟甲",
+          "status": "change",
+          "old_rows": [
+            2
+          ],
+          "new_rows": [
+            2
+          ],
+          "change_fields": [
+            "单价",
+            "交期天数",
+            "报价单号"
+          ]
+        },
+        {
+          "supplier": "模拟乙",
+          "status": "change",
+          "old_rows": [
+            3
+          ],
+          "new_rows": [
+            3
+          ],
+          "change_fields": [
+            "报价单号"
+          ]
+        }
+      ],
+      "source_rows": [
+        2,
+        3
+      ],
+      "comparable_totals": [
+        {
+          "supplier": "模拟乙",
+          "source_row": 3,
+          "currency": "CNY",
+          "total": "212.00",
+          "gap": "0.00"
+        },
+        {
+          "supplier": "模拟甲",
+          "source_row": 2,
+          "currency": "CNY",
+          "total": "238.00",
+          "gap": "26.00"
+        }
+      ]
+    },
+    {
+      "sku": "B",
+      "status": "review",
+      "notes": [
+        "存在待核报价",
+        "版本核对未完成：模拟甲（新版：含税运费缺值或格式不符；新值留空，不能视为归零、取消或沿用）"
+      ],
+      "previous_events": [
+        {
+          "supplier": "模拟甲",
+          "status": "review",
+          "old_rows": [
+            4
+          ],
+          "new_rows": [
+            4
+          ],
+          "change_fields": [
+            "含税运费",
+            "报价单号"
+          ]
+        },
+        {
+          "supplier": "模拟乙",
+          "status": "change",
+          "old_rows": [
+            5
+          ],
+          "new_rows": [
+            5
+          ],
+          "change_fields": [
+            "报价单号"
+          ]
+        }
+      ],
+      "source_rows": [
+        4,
+        5
+      ]
+    },
+    {
+      "sku": "C",
+      "status": "review",
+      "notes": [
+        "旧表已有报价在新版缺席，须核实供应商范围"
+      ],
+      "previous_events": [
+        {
+          "supplier": "模拟甲",
+          "status": "change",
+          "old_rows": [
+            6
+          ],
+          "new_rows": [
+            6
+          ],
+          "change_fields": [
+            "报价单号"
+          ]
+        },
+        {
+          "supplier": "模拟乙",
+          "status": "absent",
+          "old_rows": [
+            7
+          ],
+          "new_rows": [],
+          "change_fields": []
+        },
+        {
+          "supplier": "模拟丙",
+          "status": "added",
+          "old_rows": [],
+          "new_rows": [
+            7
+          ],
+          "change_fields": []
+        }
+      ],
+      "source_rows": [
+        6,
+        7
+      ]
+    },
+    {
+      "sku": "D",
+      "status": "comparable",
+      "notes": [],
+      "previous_events": [
+        {
+          "supplier": "模拟甲",
+          "status": "added",
+          "old_rows": [],
+          "new_rows": [
+            8
+          ],
+          "change_fields": []
+        },
+        {
+          "supplier": "模拟乙",
+          "status": "added",
+          "old_rows": [],
+          "new_rows": [
+            9
+          ],
+          "change_fields": []
+        }
+      ],
+      "source_rows": [
+        8,
+        9
+      ],
+      "comparable_totals": [
+        {
+          "supplier": "模拟乙",
+          "source_row": 9,
+          "currency": "CNY",
+          "total": "210.00",
+          "gap": "0.00"
+        },
+        {
+          "supplier": "模拟甲",
+          "source_row": 8,
+          "currency": "CNY",
+          "total": "220.00",
+          "gap": "10.00"
+        }
+      ]
+    }
+  ],
+  "demo": true
+}

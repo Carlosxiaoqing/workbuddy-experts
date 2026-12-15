@@ -64,6 +64,7 @@ git push
 | 小游戏设计与开发 | `game-production-expert-preview` | 2.1.0 | 2026-12-12 20:37 | 193.1 KB | 待提报 | [下载](experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip) |
 | 办公文件交付验收官 | `office-handoff-auditor` | 1.0.0 | 2026-12-16 07:28 | 35.2 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip) · [验收](tools/qa/office-handoff-auditor/README.md) · [上架资料](tools/listing/office-handoff-auditor.md) |
 | 需求梳理 · 拆解 · 推进 · 代办 | `requirement-companion` | 1.4.0 | 2026-12-13 14:37 | 164.9 KB | 待提报 | [下载](experts/requirement-companion/requirement-companion-1.4.0.zip) |
+| 供应商报价复核官 | `supplier-quote-reviewer` | 1.0.0 | 2026-12-16 07:40 | 28.5 KB | 本地自测通过；WorkBuddy 桌面未测；未提审/未发布 | [下载](experts/supplier-quote-reviewer/supplier-quote-reviewer-1.0.0.zip) · [验收](tools/qa/supplier-quote-reviewer/README.md) · [上架资料](tools/listing/supplier-quote-reviewer.md) |
 | WorkBuddy 专家 & Skill 自动发布工程师 | `wb-expert-publisher` | 1.0.2 | 2026-12-13 14:54 | 399.0 KB | 待提报 | [下载](experts/wb-expert-publisher/wb-expert-publisher-1.0.2.zip) |
 | 小红薯账号分析、选题与写笔记 | `xhs-review-planner` | 0.3.3 | 2026-12-13 14:57 | 85.6 KB | 待提报 | [下载](experts/xhs-review-planner/xhs-review-planner-0.3.3.zip) |
 | 小红薯小工具运营专家 | `xhs-tool-promoter` | 1.5.9 | 2026-12-12 23:11 | 104.6 KB | 待提报 | [下载](experts/xhs-tool-promoter/xhs-tool-promoter-1.5.9.zip) |
