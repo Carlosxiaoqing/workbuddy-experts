@@ -72,6 +72,7 @@ git push
 | Skill | slug | 版本 | 打包时间 | 大小 | 状态 | 文件 |
 |---|---|---|---|---|---|---|
 | course-progress-companion | `course-progress-companion` | 0.2.17 | 2026-12-13 13:55 | 118.4 KB | 待提报 | [下载](skills/course-progress-companion/course-progress-companion-0.2.17.zip) |
+| 采购报价口径核对 | `quote-basis-check` | 1.0.0 | 2026-12-16 01:49 | 11.3 KB | 本地自测通过，待 WorkBuddy 桌面验收 | [下载](skills/quote-basis-check/quote-basis-check-1.0.0.zip) |
 
 机器可读清单见 [`index.json`](index.json)，包含每个包的 SHA-256，可用 `shasum -a 256 <文件>` 校验包是否被改过。
 
