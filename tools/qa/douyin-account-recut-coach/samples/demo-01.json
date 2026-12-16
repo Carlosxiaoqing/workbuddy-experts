@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "account": "demo-office",
+  "inventory_id": "SYNTHETIC-01",
+  "scope_note": "合成演示：八条显式列举的本地作品，绝无真实账号数据",
+  "evidence": [
+    {
+      "id": "P0",
+      "kind": "synthetic",
+      "locator": "合成出处 P0：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "PF",
+      "kind": "synthetic",
+      "locator": "合成出处 PF：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "S1",
+      "kind": "synthetic",
+      "locator": "合成出处 S1：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "S2",
+      "kind": "synthetic",
+      "locator": "合成出处 S2：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "S3",
+      "kind": "synthetic",
+      "locator": "合成出处 S3：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "S4",
+      "kind": "synthetic",
+      "locator": "合成出处 S4：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "C4",
+      "kind": "synthetic",
+      "locator": "合成出处 C4：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "M4",
+      "kind": "synthetic",
+      "locator": "合成出处 M4：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "PUB",
+      "kind": "synthetic",
+      "locator": "合成出处 PUB：本地模拟记录",
+      "confirmed": true
+    }
+  ],
+  "pages": [
+    {
+      "request_cursor": 0,
+      "next_cursor": 2,
+      "has_more": true,
+      "videos": [
+        {
+          "id": "D1",
+          "title": "表格去空行",
+          "published_at": "2026-12-01T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        },
+        {
+          "id": "D2",
+          "title": "表格找重复",
+          "published_at": "2026-12-02T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        },
+        {
+          "id": "D3",
+          "title": "表格校对",
+          "published_at": "2026-12-03T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        },
+        {
+          "id": "D4",
+          "title": "发票编号补零",
+          "published_at": "2026-12-04T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        }
+      ],
+      "evidence": "P0",
+      "status": "ok"
+    },
+    {
+      "request_cursor": 2,
+      "evidence": "PF",
+      "status": "failed",
+      "reason": "模拟中断，下次追加第 2 游标的已确认页。"
+    }
+  ],
+  "snapshots": [
+    {
+      "video_id": "D1",
+      "window": {
+        "kind": "since_publish",
+        "start": "2026-12-01T01:00:00Z",
+        "end": "2026-12-03T01:00:00Z",
+        "captured": "2026-12-03T01:00:00Z"
+      },
+      "status": "ok",
+      "evidence": "S1",
+      "metrics": {
+        "plays": {
+          "value": 1400,
+          "label": "播放次数",
+          "unit": "count",
+          "denominator": "plays",
+          "definition": "plays 合成口径 v1",
+          "surface": null,
+          "evidence": "S1"
+        },
+        "viewers": {
+          "value": 1150,
+          "label": "播放人数",
+          "unit": "count",
+          "denominator": "unique_viewers",
+          "definition": "viewers 合成口径 v1",
+          "surface": null,
+          "evidence": "S1"
+        },
+        "avg_play": {
+          "value": "13.5",
+          "label": "平均播放时长",
+          "unit": "seconds",
+          "denominator": "plays",
+          "definition": "avg_play 合成口径 v1",
+          "surface": null,
+          "evidence": "S1"
+        },
+        "completion": {
+          "value": "18.0",
+          "label": "完播率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "completion 合成口径 v1",
+          "surface": null,
+          "evidence": "S1"
+        },
+        "exit_2s": {
+          "value": "22.0",
+          "label": "2秒跳出率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "exit_2s 合成口径 v1",
+          "surface": null,
+          "evidence": "S1"
+        },
+        "watch_5s": {
+          "value": "56.0",
+          "label": "看到第5秒占比（合成口径）",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "watch_5s 合成口径 v1",
+          "surface": null,
+          "evidence": "S1"
+        },
+        "avg_share": {
+          "value": "51.92",
+          "label": "平均播放占比",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "avg_share 合成口径 v1",
+          "surface": null,
+          "evidence": "S1"
+        }
+      },
+      "traffic": {
+        "definition": "合成后台「播放次数」完整流量分布 v1",
+        "denominator": "plays",
+        "evidence": "S1",
+        "shares": {
+          "recommend": "70.00",
+          "search": "20.00",
+          "profile": "10.00"
+        }
+      },
+      "audience": {
+        "definition": "合成后台单条观众，新老观众分布 v1",
+        "denominator": "unique_viewers",
+        "evidence": "S1",
+        "shares": {
+          "新观众": "68",
+          "回访观众": "32"
+        }
+      }
+    },
+    {
+      "video_id": "D2",
+      "window": {
+        "kind": "since_publish",
+        "start": "2026-12-02T01:00:00Z",
+        "end": "2026-12-04T01:00:00Z",
+        "captured": "2026-12-04T01:00:00Z"
+      },
+      "status": "ok",
+      "evidence": "S2",
+      "metrics": {
+        "plays": {
+          "value": 1300,
+          "label": "播放次数",
+          "unit": "count",
+          "denominator": "plays",
+          "definition": "plays 合成口径 v1",
+          "surface": null,
+          "evidence": "S2"
+        },
+        "viewers": {
+          "value": 1200,
+          "label": "播放人数",
+          "unit": "count",
+          "denominator": "unique_viewers",
+          "definition": "viewers 合成口径 v1",
+          "surface": null,
+          "evidence": "S2"
+        },
+        "avg_play": {
+          "value": "13.0",
+          "label": "平均播放时长",
+          "unit": "seconds",
+          "denominator": "plays",
+          "definition": "avg_play 合成口径 v1",
+          "surface": null,
+          "evidence": "S2"
+        },
+        "completion": {
+          "value": "17.5",
+          "label": "完播率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "completion 合成口径 v1",
+          "surface": null,
+          "evidence": "S2"
+        },
+        "exit_2s": {
+          "value": "26.0",
+          "label": "2秒跳出率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "exit_2s 合成口径 v1",
+          "surface": null,
+          "evidence": "S2"
+        },
+        "watch_5s": {
+          "value": "54.0",
+          "label": "看到第5秒占比（合成口径）",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "watch_5s 合成口径 v1",
+          "surface": null,
+          "evidence": "S2"
+        },
+        "avg_share": {
+          "value": "50.0",
+          "label": "平均播放占比",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "avg_share 合成口径 v1",
+          "surface": null,
+          "evidence": "S2"
+        }
+      },
+      "traffic": {
+        "definition": "合成后台「播放次数」完整流量分布 v1",
+        "denominator": "plays",
+        "evidence": "S2",
+        "shares": {
+          "recommend": "70.00",
+          "search": "20.00",
+          "profile": "10.00"
+        }
+      },
+      "audience": {
+        "definition": "合成后台单条观众，新老观众分布 v1",
+        "denominator": "unique_viewers",
+        "evidence": "S2",
+        "shares": {
+          "新观众": "68",
+          "回访观众": "32"
+        }
+      }
+    },
+    {
+      "video_id": "D3",
+      "window": {
+        "kind": "since_publish",
+        "start": "2026-12-03T01:00:00Z",
+        "end": "2026-12-05T01:00:00Z",
+        "captured": "2026-12-05T01:00:00Z"
+      },
+      "status": "ok",
+      "evidence": "S3",
+      "metrics": {
+        "plays": {
+          "value": 1800,
+          "label": "播放次数",
+          "unit": "count",
+          "denominator": "plays",
+          "definition": "plays 合成口径 v1",
+          "surface": null,
+          "evidence": "S3"
+        },
+        "viewers": {
+          "value": 1600,
+          "label": "播放人数",
+          "unit": "count",
+          "denominator": "unique_viewers",
+          "definition": "viewers 合成口径 v1",
+          "surface": null,
+          "evidence": "S3"
+        },
+        "avg_play": {
+          "value": "12.0",
+          "label": "平均播放时长",
+          "unit": "seconds",
+          "denominator": "plays",
+          "definition": "avg_play 合成口径 v1",
+          "surface": null,
+          "evidence": "S3"
+        },
+        "completion": {
+          "value": "16.0",
+          "label": "完播率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "completion 合成口径 v1",
+          "surface": null,
+          "evidence": "S3"
+        },
+        "exit_2s": {
+          "value": "24.0",
+          "label": "2秒跳出率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "exit_2s 合成口径 v1",
+          "surface": null,
+          "evidence": "S3"
+        },
+        "watch_5s": {
+          "value": "53.0",
+          "label": "看到第5秒占比（合成口径）",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "watch_5s 合成口径 v1",
+          "surface": null,
+          "evidence": "S3"
+        },
+        "avg_share": {
+          "value": "46.15",
+          "label": "平均播放占比",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "avg_share 合成口径 v1",
+          "surface": null,
+          "evidence": "S3"
+        }
+      },
+      "traffic": {
+        "definition": "合成后台「播放次数」完整流量分布 v1",
+        "denominator": "plays",
+        "evidence": "S3",
+        "shares": {
+          "recommend": "70.00",
+          "search": "20.00",
+          "profile": "10.00"
+        }
+      },
+      "audience": {
+        "definition": "合成后台单条观众，新老观众分布 v1",
+        "denominator": "unique_viewers",
+        "evidence": "S3",
+        "shares": {
+          "新观众": "68",
+          "回访观众": "32"
+        }
+      }
+    },
+    {
+      "video_id": "D4",
+      "window": {
+        "kind": "since_publish",
+        "start": "2026-12-04T01:00:00Z",
+        "end": "2026-12-06T01:00:00Z",
+        "captured": "2026-12-06T01:00:00Z"
+      },
+      "status": "ok",
+      "evidence": "S4",
+      "metrics": {
+        "plays": {
+          "value": 2100,
+          "label": "播放次数",
+          "unit": "count",
+          "denominator": "plays",
+          "definition": "plays 合成口径 v1",
+          "surface": null,
+          "evidence": "S4"
+        },
+        "viewers": {
+          "value": 1850,
+          "label": "播放人数",
+          "unit": "count",
+          "denominator": "unique_viewers",
+          "definition": "viewers 合成口径 v1",
+          "surface": null,
+          "evidence": "S4"
+        },
+        "avg_play": {
+          "value": "7.1",
+          "label": "平均播放时长",
+          "unit": "seconds",
+          "denominator": "plays",
+          "definition": "avg_play 合成口径 v1",
+          "surface": null,
+          "evidence": "S4"
+        },
+        "completion": {
+          "value": "9.8",
+          "label": "完播率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "completion 合成口径 v1",
+          "surface": null,
+          "evidence": "S4"
+        },
+        "exit_2s": {
+          "value": "47.0",
+          "label": "2秒跳出率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "exit_2s 合成口径 v1",
+          "surface": null,
+          "evidence": "S4"
+        },
+        "watch_5s": {
+          "value": "31.0",
+          "label": "看到第5秒占比（合成口径）",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "watch_5s 合成口径 v1",
+          "surface": null,
+          "evidence": "S4"
+        },
+        "avg_share": {
+          "value": "27.3",
+          "label": "平均播放占比",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "avg_share 合成口径 v1",
+          "surface": null,
+          "evidence": "S4"
+        }
+      },
+      "traffic": {
+        "definition": "合成后台「播放次数」完整流量分布 v1",
+        "denominator": "plays",
+        "evidence": "S4",
+        "shares": {
+          "recommend": "70.00",
+          "search": "20.00",
+          "profile": "10.00"
+        }
+      },
+      "audience": {
+        "definition": "合成后台单条观众，新老观众分布 v1",
+        "denominator": "unique_viewers",
+        "evidence": "S4",
+        "shares": {
+          "新观众": "68",
+          "回访观众": "32"
+        }
+      },
+      "curve": [
+        {
+          "at_s": 0,
+          "retained_pct": 100,
+          "evidence": "C4"
+        },
+        {
+          "at_s": 2,
+          "retained_pct": 53,
+          "evidence": "C4"
+        },
+        {
+          "at_s": 5,
+          "retained_pct": 31,
+          "evidence": "C4"
+        },
+        {
+          "at_s": 26,
+          "retained_pct": "9.8",
+          "evidence": "C4"
+        }
+      ],
+      "segments": [
+        {
+          "start_s": 0,
+          "end_s": 3,
+          "seen": "开头先问好，没有展示表格前后状态。",
+          "evidence": "M4"
+        },
+        {
+          "start_s": 6,
+          "end_s": 9,
+          "seen": "展示处理完成的发票编号列，前导零已保留。",
+          "evidence": "M4"
+        }
+      ]
+    }
+  ],
+  "public_examples": [
+    {
+      "label": "合成同行案例（公开可见）",
+      "pattern": "首帧展示处理前后对比；不推断留存或用户画像。",
+      "evidence": "PUB"
+    }
+  ]
+}

@@ -1,0 +1,1460 @@
+{
+  "account": "demo-office",
+  "inventory_id": "SYNTHETIC-01",
+  "scope": "合成演示：八条显式列举的本地作品，绝无真实账号数据",
+  "coverage": {
+    "chain": "complete",
+    "pending_cursor": null,
+    "pages": [
+      {
+        "cursor": "0",
+        "state": "ok",
+        "rows": 4,
+        "next_cursor": "2",
+        "previous_failures": [],
+        "evidence": [
+          "P0"
+        ]
+      },
+      {
+        "cursor": "2",
+        "state": "ok",
+        "rows": 3,
+        "next_cursor": "3",
+        "previous_failures": [
+          {
+            "evidence": "PF",
+            "reason": "模拟中断，下次追加第 2 游标的已确认页。"
+          }
+        ],
+        "evidence": [
+          "P2"
+        ]
+      },
+      {
+        "cursor": "3",
+        "state": "ok",
+        "rows": 2,
+        "next_cursor": null,
+        "previous_failures": [],
+        "evidence": [
+          "P3"
+        ]
+      }
+    ],
+    "unreached_cursors": [],
+    "conflicting_video_ids": [],
+    "discovered": 8,
+    "scope_complete": true,
+    "note": "完整仅指已导入的当前授权范围清单链，非平台全量/非全部视频有指标。",
+    "by_video_state": {
+      "failed": 1,
+      "missing": 1,
+      "observed": 5,
+      "partial": 1
+    },
+    "orphans": [],
+    "unanalysed_snapshots": 1
+  },
+  "videos": [
+    {
+      "video": {
+        "id": "D1",
+        "title": "表格去空行",
+        "published_at": "2026-12-01T01:00:00Z",
+        "duration_s": 26,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P0"
+      ],
+      "snapshots": [
+        {
+          "state": "observed",
+          "observation": {
+            "video_id": "D1",
+            "window": {
+              "kind": "since_publish",
+              "start": "2026-12-01T01:00:00Z",
+              "end": "2026-12-03T01:00:00Z",
+              "captured": "2026-12-03T01:00:00Z"
+            },
+            "status": "ok",
+            "evidence": "S1",
+            "metrics": {
+              "plays": {
+                "value": 1400,
+                "label": "播放次数",
+                "unit": "count",
+                "denominator": "plays",
+                "definition": "plays 合成口径 v1",
+                "surface": null,
+                "evidence": "S1"
+              },
+              "viewers": {
+                "value": 1150,
+                "label": "播放人数",
+                "unit": "count",
+                "denominator": "unique_viewers",
+                "definition": "viewers 合成口径 v1",
+                "surface": null,
+                "evidence": "S1"
+              },
+              "avg_play": {
+                "value": "13.5",
+                "label": "平均播放时长",
+                "unit": "seconds",
+                "denominator": "plays",
+                "definition": "avg_play 合成口径 v1",
+                "surface": null,
+                "evidence": "S1"
+              },
+              "completion": {
+                "value": "18.0",
+                "label": "完播率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "completion 合成口径 v1",
+                "surface": null,
+                "evidence": "S1"
+              },
+              "exit_2s": {
+                "value": "22.0",
+                "label": "2秒跳出率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "exit_2s 合成口径 v1",
+                "surface": null,
+                "evidence": "S1"
+              },
+              "watch_5s": {
+                "value": "56.0",
+                "label": "看到第5秒占比（合成口径）",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "watch_5s 合成口径 v1",
+                "surface": null,
+                "evidence": "S1"
+              },
+              "avg_share": {
+                "value": "51.92",
+                "label": "平均播放占比",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "avg_share 合成口径 v1",
+                "surface": null,
+                "evidence": "S1"
+              }
+            },
+            "traffic": {
+              "definition": "合成后台「播放次数」完整流量分布 v1",
+              "denominator": "plays",
+              "evidence": "S1",
+              "shares": {
+                "recommend": "70.00",
+                "search": "20.00",
+                "profile": "10.00"
+              }
+            },
+            "audience": {
+              "definition": "合成后台单条观众，新老观众分布 v1",
+              "denominator": "unique_viewers",
+              "evidence": "S1",
+              "shares": {
+                "新观众": "68",
+                "回访观众": "32"
+              }
+            }
+          },
+          "missing_metrics": [],
+          "failures": [],
+          "analysis": {
+            "comparisons": {},
+            "holds": [
+              "avg_play:fewer_than_3_matching_prior_videos",
+              "avg_share:fewer_than_3_matching_prior_videos",
+              "completion:fewer_than_3_matching_prior_videos",
+              "exit_2s:fewer_than_3_matching_prior_videos",
+              "watch_5s:fewer_than_3_matching_prior_videos"
+            ],
+            "degrades": [
+              {
+                "reason": "无留存曲线，不定位秒点"
+              },
+              {
+                "reason": "无已确认原片片段，不生成具体分镜或断言画面"
+              },
+              {
+                "reason": "无可比组或分母样本不足，不判高低"
+              }
+            ],
+            "observed_curve_interval": null,
+            "experiment": null
+          }
+        }
+      ],
+      "state": "observed"
+    },
+    {
+      "video": {
+        "id": "D2",
+        "title": "表格找重复",
+        "published_at": "2026-12-02T01:00:00Z",
+        "duration_s": 26,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P0"
+      ],
+      "snapshots": [
+        {
+          "state": "observed",
+          "observation": {
+            "video_id": "D2",
+            "window": {
+              "kind": "since_publish",
+              "start": "2026-12-02T01:00:00Z",
+              "end": "2026-12-04T01:00:00Z",
+              "captured": "2026-12-04T01:00:00Z"
+            },
+            "status": "ok",
+            "evidence": "S2",
+            "metrics": {
+              "plays": {
+                "value": 1300,
+                "label": "播放次数",
+                "unit": "count",
+                "denominator": "plays",
+                "definition": "plays 合成口径 v1",
+                "surface": null,
+                "evidence": "S2"
+              },
+              "viewers": {
+                "value": 1200,
+                "label": "播放人数",
+                "unit": "count",
+                "denominator": "unique_viewers",
+                "definition": "viewers 合成口径 v1",
+                "surface": null,
+                "evidence": "S2"
+              },
+              "avg_play": {
+                "value": "13.0",
+                "label": "平均播放时长",
+                "unit": "seconds",
+                "denominator": "plays",
+                "definition": "avg_play 合成口径 v1",
+                "surface": null,
+                "evidence": "S2"
+              },
+              "completion": {
+                "value": "17.5",
+                "label": "完播率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "completion 合成口径 v1",
+                "surface": null,
+                "evidence": "S2"
+              },
+              "exit_2s": {
+                "value": "26.0",
+                "label": "2秒跳出率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "exit_2s 合成口径 v1",
+                "surface": null,
+                "evidence": "S2"
+              },
+              "watch_5s": {
+                "value": "54.0",
+                "label": "看到第5秒占比（合成口径）",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "watch_5s 合成口径 v1",
+                "surface": null,
+                "evidence": "S2"
+              },
+              "avg_share": {
+                "value": "50.0",
+                "label": "平均播放占比",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "avg_share 合成口径 v1",
+                "surface": null,
+                "evidence": "S2"
+              }
+            },
+            "traffic": {
+              "definition": "合成后台「播放次数」完整流量分布 v1",
+              "denominator": "plays",
+              "evidence": "S2",
+              "shares": {
+                "recommend": "70.00",
+                "search": "20.00",
+                "profile": "10.00"
+              }
+            },
+            "audience": {
+              "definition": "合成后台单条观众，新老观众分布 v1",
+              "denominator": "unique_viewers",
+              "evidence": "S2",
+              "shares": {
+                "新观众": "68",
+                "回访观众": "32"
+              }
+            }
+          },
+          "missing_metrics": [],
+          "failures": [],
+          "analysis": {
+            "comparisons": {},
+            "holds": [
+              "avg_play:fewer_than_3_matching_prior_videos",
+              "avg_share:fewer_than_3_matching_prior_videos",
+              "completion:fewer_than_3_matching_prior_videos",
+              "exit_2s:fewer_than_3_matching_prior_videos",
+              "watch_5s:fewer_than_3_matching_prior_videos"
+            ],
+            "degrades": [
+              {
+                "reason": "无留存曲线，不定位秒点"
+              },
+              {
+                "reason": "无已确认原片片段，不生成具体分镜或断言画面"
+              },
+              {
+                "reason": "无可比组或分母样本不足，不判高低"
+              }
+            ],
+            "observed_curve_interval": null,
+            "experiment": null
+          }
+        }
+      ],
+      "state": "observed"
+    },
+    {
+      "video": {
+        "id": "D3",
+        "title": "表格校对",
+        "published_at": "2026-12-03T01:00:00Z",
+        "duration_s": 26,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P0"
+      ],
+      "snapshots": [
+        {
+          "state": "observed",
+          "observation": {
+            "video_id": "D3",
+            "window": {
+              "kind": "since_publish",
+              "start": "2026-12-03T01:00:00Z",
+              "end": "2026-12-05T01:00:00Z",
+              "captured": "2026-12-05T01:00:00Z"
+            },
+            "status": "ok",
+            "evidence": "S3",
+            "metrics": {
+              "plays": {
+                "value": 1800,
+                "label": "播放次数",
+                "unit": "count",
+                "denominator": "plays",
+                "definition": "plays 合成口径 v1",
+                "surface": null,
+                "evidence": "S3"
+              },
+              "viewers": {
+                "value": 1600,
+                "label": "播放人数",
+                "unit": "count",
+                "denominator": "unique_viewers",
+                "definition": "viewers 合成口径 v1",
+                "surface": null,
+                "evidence": "S3"
+              },
+              "avg_play": {
+                "value": "12.0",
+                "label": "平均播放时长",
+                "unit": "seconds",
+                "denominator": "plays",
+                "definition": "avg_play 合成口径 v1",
+                "surface": null,
+                "evidence": "S3"
+              },
+              "completion": {
+                "value": "16.0",
+                "label": "完播率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "completion 合成口径 v1",
+                "surface": null,
+                "evidence": "S3"
+              },
+              "exit_2s": {
+                "value": "24.0",
+                "label": "2秒跳出率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "exit_2s 合成口径 v1",
+                "surface": null,
+                "evidence": "S3"
+              },
+              "watch_5s": {
+                "value": "53.0",
+                "label": "看到第5秒占比（合成口径）",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "watch_5s 合成口径 v1",
+                "surface": null,
+                "evidence": "S3"
+              },
+              "avg_share": {
+                "value": "46.15",
+                "label": "平均播放占比",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "avg_share 合成口径 v1",
+                "surface": null,
+                "evidence": "S3"
+              }
+            },
+            "traffic": {
+              "definition": "合成后台「播放次数」完整流量分布 v1",
+              "denominator": "plays",
+              "evidence": "S3",
+              "shares": {
+                "recommend": "70.00",
+                "search": "20.00",
+                "profile": "10.00"
+              }
+            },
+            "audience": {
+              "definition": "合成后台单条观众，新老观众分布 v1",
+              "denominator": "unique_viewers",
+              "evidence": "S3",
+              "shares": {
+                "新观众": "68",
+                "回访观众": "32"
+              }
+            }
+          },
+          "missing_metrics": [],
+          "failures": [],
+          "analysis": {
+            "comparisons": {},
+            "holds": [
+              "avg_play:fewer_than_3_matching_prior_videos",
+              "avg_share:fewer_than_3_matching_prior_videos",
+              "completion:fewer_than_3_matching_prior_videos",
+              "exit_2s:fewer_than_3_matching_prior_videos",
+              "watch_5s:fewer_than_3_matching_prior_videos"
+            ],
+            "degrades": [
+              {
+                "reason": "无留存曲线，不定位秒点"
+              },
+              {
+                "reason": "无已确认原片片段，不生成具体分镜或断言画面"
+              },
+              {
+                "reason": "无可比组或分母样本不足，不判高低"
+              }
+            ],
+            "observed_curve_interval": null,
+            "experiment": null
+          }
+        }
+      ],
+      "state": "observed"
+    },
+    {
+      "video": {
+        "id": "D4",
+        "title": "发票编号补零",
+        "published_at": "2026-12-04T01:00:00Z",
+        "duration_s": 26,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P0",
+        "P2"
+      ],
+      "snapshots": [
+        {
+          "state": "observed",
+          "observation": {
+            "video_id": "D4",
+            "window": {
+              "kind": "since_publish",
+              "start": "2026-12-04T01:00:00Z",
+              "end": "2026-12-06T01:00:00Z",
+              "captured": "2026-12-06T01:00:00Z"
+            },
+            "status": "ok",
+            "evidence": "S4",
+            "metrics": {
+              "plays": {
+                "value": 2100,
+                "label": "播放次数",
+                "unit": "count",
+                "denominator": "plays",
+                "definition": "plays 合成口径 v1",
+                "surface": null,
+                "evidence": "S4"
+              },
+              "viewers": {
+                "value": 1850,
+                "label": "播放人数",
+                "unit": "count",
+                "denominator": "unique_viewers",
+                "definition": "viewers 合成口径 v1",
+                "surface": null,
+                "evidence": "S4"
+              },
+              "avg_play": {
+                "value": "7.1",
+                "label": "平均播放时长",
+                "unit": "seconds",
+                "denominator": "plays",
+                "definition": "avg_play 合成口径 v1",
+                "surface": null,
+                "evidence": "S4"
+              },
+              "completion": {
+                "value": "9.8",
+                "label": "完播率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "completion 合成口径 v1",
+                "surface": null,
+                "evidence": "S4"
+              },
+              "exit_2s": {
+                "value": "47.0",
+                "label": "2秒跳出率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "exit_2s 合成口径 v1",
+                "surface": null,
+                "evidence": "S4"
+              },
+              "watch_5s": {
+                "value": "31.0",
+                "label": "看到第5秒占比（合成口径）",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "watch_5s 合成口径 v1",
+                "surface": null,
+                "evidence": "S4"
+              },
+              "avg_share": {
+                "value": "27.3",
+                "label": "平均播放占比",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "avg_share 合成口径 v1",
+                "surface": null,
+                "evidence": "S4"
+              }
+            },
+            "traffic": {
+              "definition": "合成后台「播放次数」完整流量分布 v1",
+              "denominator": "plays",
+              "evidence": "S4",
+              "shares": {
+                "recommend": "70.00",
+                "search": "20.00",
+                "profile": "10.00"
+              }
+            },
+            "audience": {
+              "definition": "合成后台单条观众，新老观众分布 v1",
+              "denominator": "unique_viewers",
+              "evidence": "S4",
+              "shares": {
+                "新观众": "68",
+                "回访观众": "32"
+              }
+            },
+            "curve": [
+              {
+                "at_s": 0,
+                "retained_pct": 100,
+                "evidence": "C4"
+              },
+              {
+                "at_s": 2,
+                "retained_pct": 53,
+                "evidence": "C4"
+              },
+              {
+                "at_s": 5,
+                "retained_pct": 31,
+                "evidence": "C4"
+              },
+              {
+                "at_s": 26,
+                "retained_pct": "9.8",
+                "evidence": "C4"
+              }
+            ],
+            "segments": [
+              {
+                "start_s": 0,
+                "end_s": 3,
+                "seen": "开头先问好，没有展示表格前后状态。",
+                "evidence": "M4"
+              },
+              {
+                "start_s": 6,
+                "end_s": 9,
+                "seen": "展示处理完成的发票编号列，前导零已保留。",
+                "evidence": "M4"
+              }
+            ]
+          },
+          "missing_metrics": [],
+          "failures": [],
+          "analysis": {
+            "comparisons": {
+              "avg_play": {
+                "observed": "7.1",
+                "prior_median": "13.0",
+                "delta": "-5.9",
+                "sample": 2100,
+                "unit": "秒",
+                "evidence": "S4",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "13.5",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "13.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "12.0",
+                    "evidence": "S3"
+                  }
+                ]
+              },
+              "avg_share": {
+                "observed": "27.3",
+                "prior_median": "50.0",
+                "delta": "-22.7",
+                "sample": 2100,
+                "unit": "百分点",
+                "evidence": "S4",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "51.92",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "50.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "46.15",
+                    "evidence": "S3"
+                  }
+                ]
+              },
+              "completion": {
+                "observed": "9.8",
+                "prior_median": "17.5",
+                "delta": "-7.7",
+                "sample": 2100,
+                "unit": "百分点",
+                "evidence": "S4",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "18.0",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "17.5",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "16.0",
+                    "evidence": "S3"
+                  }
+                ]
+              },
+              "exit_2s": {
+                "observed": "47.0",
+                "prior_median": "24.0",
+                "delta": "23.0",
+                "sample": 2100,
+                "unit": "百分点",
+                "evidence": "S4",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "22.0",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "26.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "24.0",
+                    "evidence": "S3"
+                  }
+                ]
+              },
+              "watch_5s": {
+                "observed": "31.0",
+                "prior_median": "54.0",
+                "delta": "-23.0",
+                "sample": 2100,
+                "unit": "百分点",
+                "evidence": "S4",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "56.0",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "54.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "53.0",
+                    "evidence": "S3"
+                  }
+                ]
+              }
+            },
+            "holds": [],
+            "degrades": [],
+            "observed_curve_interval": {
+              "from_s": "0",
+              "to_s": "2",
+              "drop_pp": "47",
+              "evidence": [
+                "C4"
+              ],
+              "note": "仅当前曲线采样区间最大每秒跌幅；不推断区间内具体一秒"
+            },
+            "experiment": {
+              "ready": "human_review",
+              "priority": "opening_test",
+              "hypothesis": "早段相对较弱且现有曲线最陡采样区间在前三秒；优先验证开头前置价值，未证明原因",
+              "observation_refs": [
+                "S4",
+                "C4",
+                "M4"
+              ],
+              "clips": {
+                "0–1s": "核实后把原片中真实结果或明确痛点先呈现，不自行补造",
+                "1–3s": "直接说这条能解决什么，删可辨认的前置寒暄；后段和封面先不动",
+                "observed_opening": {
+                  "start_s": 0,
+                  "end_s": 3,
+                  "seen": "开头先问好，没有展示表格前后状态。",
+                  "evidence": "M4"
+                },
+                "later_candidate_to_review": {
+                  "start_s": 6,
+                  "end_s": 9,
+                  "seen": "展示处理完成的发票编号列，前导零已保留。",
+                  "evidence": "M4"
+                }
+              },
+              "retest": {
+                "variable": "首 3 秒剪法",
+                "primary_metric": "exit_2s",
+                "guardrails": [
+                  "completion",
+                  "avg_play"
+                ],
+                "window": "since_publish",
+                "window_seconds": 172800,
+                "control": "同账号、同类题材/格式/时长档；保持封面和投放方式，按相同发布后窗口与流量来源比较。单条结果只记观察。"
+              }
+            }
+          }
+        }
+      ],
+      "state": "observed"
+    },
+    {
+      "video": {
+        "id": "D5",
+        "title": "项目编号补零",
+        "published_at": "2026-12-05T01:00:00Z",
+        "duration_s": 26,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P2"
+      ],
+      "snapshots": [
+        {
+          "state": "observed",
+          "observation": {
+            "video_id": "D5",
+            "window": {
+              "kind": "since_publish",
+              "start": "2026-12-05T01:00:00Z",
+              "end": "2026-12-07T01:00:00Z",
+              "captured": "2026-12-07T01:00:00Z"
+            },
+            "status": "ok",
+            "evidence": "S5",
+            "metrics": {
+              "plays": {
+                "value": 1950,
+                "label": "播放次数",
+                "unit": "count",
+                "denominator": "plays",
+                "definition": "plays 合成口径 v1",
+                "surface": null,
+                "evidence": "S5"
+              },
+              "viewers": {
+                "value": 1800,
+                "label": "播放人数",
+                "unit": "count",
+                "denominator": "unique_viewers",
+                "definition": "viewers 合成口径 v1",
+                "surface": null,
+                "evidence": "S5"
+              },
+              "avg_play": {
+                "value": "10.3",
+                "label": "平均播放时长",
+                "unit": "seconds",
+                "denominator": "plays",
+                "definition": "avg_play 合成口径 v1",
+                "surface": null,
+                "evidence": "S5"
+              },
+              "completion": {
+                "value": "12.0",
+                "label": "完播率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "completion 合成口径 v1",
+                "surface": null,
+                "evidence": "S5"
+              },
+              "exit_2s": {
+                "value": "30.0",
+                "label": "2秒跳出率",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "exit_2s 合成口径 v1",
+                "surface": null,
+                "evidence": "S5"
+              },
+              "watch_5s": {
+                "value": "48.0",
+                "label": "看到第5秒占比（合成口径）",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "watch_5s 合成口径 v1",
+                "surface": null,
+                "evidence": "S5"
+              },
+              "avg_share": {
+                "value": "39.6",
+                "label": "平均播放占比",
+                "unit": "percent",
+                "denominator": "plays",
+                "definition": "avg_share 合成口径 v1",
+                "surface": null,
+                "evidence": "S5"
+              }
+            },
+            "traffic": {
+              "definition": "合成后台「播放次数」完整流量分布 v1",
+              "denominator": "plays",
+              "evidence": "S5",
+              "shares": {
+                "recommend": "70.00",
+                "search": "20.00",
+                "profile": "10.00"
+              }
+            },
+            "audience": {
+              "definition": "合成后台单条观众，新老观众分布 v1",
+              "denominator": "unique_viewers",
+              "evidence": "S5",
+              "shares": {
+                "新观众": "68",
+                "回访观众": "32"
+              }
+            }
+          },
+          "missing_metrics": [],
+          "failures": [],
+          "analysis": {
+            "comparisons": {
+              "avg_play": {
+                "observed": "10.3",
+                "prior_median": "12.5",
+                "delta": "-2.2",
+                "sample": 1950,
+                "unit": "秒",
+                "evidence": "S5",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "13.5",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "13.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "12.0",
+                    "evidence": "S3"
+                  },
+                  {
+                    "video_id": "D4",
+                    "value": "7.1",
+                    "evidence": "S4"
+                  }
+                ]
+              },
+              "avg_share": {
+                "observed": "39.6",
+                "prior_median": "48.075",
+                "delta": "-8.475",
+                "sample": 1950,
+                "unit": "百分点",
+                "evidence": "S5",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "51.92",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "50.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "46.15",
+                    "evidence": "S3"
+                  },
+                  {
+                    "video_id": "D4",
+                    "value": "27.3",
+                    "evidence": "S4"
+                  }
+                ]
+              },
+              "completion": {
+                "observed": "12.0",
+                "prior_median": "16.75",
+                "delta": "-4.75",
+                "sample": 1950,
+                "unit": "百分点",
+                "evidence": "S5",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "18.0",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "17.5",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "16.0",
+                    "evidence": "S3"
+                  },
+                  {
+                    "video_id": "D4",
+                    "value": "9.8",
+                    "evidence": "S4"
+                  }
+                ]
+              },
+              "exit_2s": {
+                "observed": "30.0",
+                "prior_median": "25.0",
+                "delta": "5.0",
+                "sample": 1950,
+                "unit": "百分点",
+                "evidence": "S5",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "22.0",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "26.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "24.0",
+                    "evidence": "S3"
+                  },
+                  {
+                    "video_id": "D4",
+                    "value": "47.0",
+                    "evidence": "S4"
+                  }
+                ]
+              },
+              "watch_5s": {
+                "observed": "48.0",
+                "prior_median": "53.5",
+                "delta": "-5.5",
+                "sample": 1950,
+                "unit": "百分点",
+                "evidence": "S5",
+                "prior": [
+                  {
+                    "video_id": "D1",
+                    "value": "56.0",
+                    "evidence": "S1"
+                  },
+                  {
+                    "video_id": "D2",
+                    "value": "54.0",
+                    "evidence": "S2"
+                  },
+                  {
+                    "video_id": "D3",
+                    "value": "53.0",
+                    "evidence": "S3"
+                  },
+                  {
+                    "video_id": "D4",
+                    "value": "31.0",
+                    "evidence": "S4"
+                  }
+                ]
+              }
+            },
+            "holds": [],
+            "degrades": [
+              {
+                "reason": "无留存曲线，不定位秒点"
+              },
+              {
+                "reason": "无已确认原片片段，不生成具体分镜或断言画面"
+              }
+            ],
+            "observed_curve_interval": null,
+            "experiment": {
+              "ready": "needs_review",
+              "priority": "verify_opening",
+              "hypothesis": "相对基线有描述性差异，不等于找到了剪辑原因",
+              "next": "先按确有的曲线区间核看原片；未提供的曲线或原片请补齐。不要仅凭整条完播率动封面或开头。",
+              "observation_refs": [
+                "S5"
+              ],
+              "retest": {
+                "window_seconds": 172800,
+                "control": "先锁定单一变量与同窗口同来源可比组"
+              }
+            }
+          }
+        }
+      ],
+      "state": "observed"
+    },
+    {
+      "video": {
+        "id": "D6",
+        "title": "表格错列复核",
+        "published_at": "2026-12-06T01:00:00Z",
+        "duration_s": 26,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P2"
+      ],
+      "snapshots": [
+        {
+          "state": "partial",
+          "observation": {
+            "video_id": "D6",
+            "window": {
+              "kind": "since_publish",
+              "start": "2026-12-06T01:00:00Z",
+              "end": "2026-12-07T01:00:00Z",
+              "captured": "2026-12-07T01:00:00Z"
+            },
+            "status": "ok",
+            "evidence": "S6",
+            "metrics": {
+              "plays": {
+                "value": 401,
+                "label": "播放次数",
+                "unit": "count",
+                "denominator": "plays",
+                "definition": "plays 合成口径 v1",
+                "surface": null,
+                "evidence": "S6"
+              },
+              "viewers": {
+                "value": 399,
+                "label": "播放人数",
+                "unit": "count",
+                "denominator": "unique_viewers",
+                "definition": "viewers 合成口径 v1",
+                "surface": null,
+                "evidence": "S6"
+              }
+            },
+            "traffic": {
+              "definition": "合成后台「播放次数」完整流量分布 v1",
+              "denominator": "plays",
+              "evidence": "S6",
+              "shares": {
+                "recommend": "70.00",
+                "search": "20.00",
+                "profile": "10.00"
+              }
+            },
+            "audience": {
+              "definition": "合成后台单条观众，新老观众分布 v1",
+              "denominator": "unique_viewers",
+              "evidence": "S6",
+              "shares": {
+                "新观众": "68",
+                "回访观众": "32"
+              }
+            }
+          },
+          "missing_metrics": [
+            "avg_play",
+            "avg_share",
+            "completion",
+            "exit_2s",
+            "watch_5s"
+          ],
+          "failures": [],
+          "analysis": {
+            "comparisons": {},
+            "holds": [],
+            "degrades": [
+              {
+                "reason": "无留存曲线，不定位秒点"
+              },
+              {
+                "reason": "无已确认原片片段，不生成具体分镜或断言画面"
+              },
+              {
+                "reason": "无可比组或分母样本不足，不判高低"
+              }
+            ],
+            "observed_curve_interval": null,
+            "experiment": null
+          }
+        }
+      ],
+      "state": "partial"
+    },
+    {
+      "video": {
+        "id": "D7",
+        "title": "日期格式回填",
+        "published_at": "2026-12-07T01:00:00Z",
+        "duration_s": 26,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P3"
+      ],
+      "snapshots": [
+        {
+          "state": "failed",
+          "failures": [
+            {
+              "evidence": "FAIL7",
+              "reason": "合成后台没有权限展示该作品快照。",
+              "window": {
+                "kind": "since_publish",
+                "start": "2026-12-07T01:00:00Z",
+                "end": "2026-12-09T01:00:00Z",
+                "captured": "2026-12-09T01:00:00Z"
+              }
+            }
+          ]
+        }
+      ],
+      "state": "failed"
+    },
+    {
+      "video": {
+        "id": "D8",
+        "title": "批量标记空列",
+        "published_at": "2026-12-08T01:00:00Z",
+        "duration_s": 42,
+        "topic": "办公表格教程",
+        "format": "录屏加口播"
+      },
+      "catalog_evidence": [
+        "P3"
+      ],
+      "snapshots": [],
+      "state": "missing"
+    }
+  ],
+  "evidence": {
+    "C4": {
+      "id": "C4",
+      "kind": "synthetic",
+      "locator": "合成出处 C4：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "FAIL7": {
+      "id": "FAIL7",
+      "kind": "synthetic",
+      "locator": "合成出处 FAIL7：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "6b4357ef5d19a8d5aeadd0281cabe3945ae2ed9d9d38f5a1099099498df410ba"
+      ]
+    },
+    "M4": {
+      "id": "M4",
+      "kind": "synthetic",
+      "locator": "合成出处 M4：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "P0": {
+      "id": "P0",
+      "kind": "synthetic",
+      "locator": "合成出处 P0：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "P2": {
+      "id": "P2",
+      "kind": "synthetic",
+      "locator": "合成出处 P2：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "6b4357ef5d19a8d5aeadd0281cabe3945ae2ed9d9d38f5a1099099498df410ba"
+      ]
+    },
+    "P3": {
+      "id": "P3",
+      "kind": "synthetic",
+      "locator": "合成出处 P3：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "6b4357ef5d19a8d5aeadd0281cabe3945ae2ed9d9d38f5a1099099498df410ba"
+      ]
+    },
+    "PF": {
+      "id": "PF",
+      "kind": "synthetic",
+      "locator": "合成出处 PF：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "PUB": {
+      "id": "PUB",
+      "kind": "synthetic",
+      "locator": "合成出处 PUB：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "S1": {
+      "id": "S1",
+      "kind": "synthetic",
+      "locator": "合成出处 S1：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "S2": {
+      "id": "S2",
+      "kind": "synthetic",
+      "locator": "合成出处 S2：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "S3": {
+      "id": "S3",
+      "kind": "synthetic",
+      "locator": "合成出处 S3：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "S4": {
+      "id": "S4",
+      "kind": "synthetic",
+      "locator": "合成出处 S4：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+      ]
+    },
+    "S5": {
+      "id": "S5",
+      "kind": "synthetic",
+      "locator": "合成出处 S5：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "6b4357ef5d19a8d5aeadd0281cabe3945ae2ed9d9d38f5a1099099498df410ba"
+      ]
+    },
+    "S6": {
+      "id": "S6",
+      "kind": "synthetic",
+      "locator": "合成出处 S6：本地模拟记录",
+      "confirmed": true,
+      "batch_sha256": [
+        "6b4357ef5d19a8d5aeadd0281cabe3945ae2ed9d9d38f5a1099099498df410ba"
+      ]
+    }
+  },
+  "public_visible_only": [
+    {
+      "label": "合成同行案例（公开可见）",
+      "pattern": "首帧展示处理前后对比；不推断留存或用户画像。",
+      "evidence": "PUB"
+    }
+  ],
+  "matched_groups": [
+    {
+      "window_seconds": 86400,
+      "topic": "办公表格教程",
+      "format": "录屏加口播",
+      "duration_bucket": 3,
+      "videos": 1,
+      "videos_with_comparison": 0,
+      "opening_candidates": [],
+      "need_more_review": [],
+      "note": "组内覆盖汇总，不汇总百分率、不设平台通用阈值。"
+    },
+    {
+      "window_seconds": 172800,
+      "topic": "办公表格教程",
+      "format": "录屏加口播",
+      "duration_bucket": 3,
+      "videos": 5,
+      "videos_with_comparison": 2,
+      "opening_candidates": [
+        "D4"
+      ],
+      "need_more_review": [
+        "D5"
+      ],
+      "note": "组内覆盖汇总，不汇总百分率、不设平台通用阈值。"
+    }
+  ],
+  "inputs_sha256": [
+    "6b4357ef5d19a8d5aeadd0281cabe3945ae2ed9d9d38f5a1099099498df410ba",
+    "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+  ],
+  "method": {
+    "min_comparable_prior_videos": 3,
+    "min_denominator_sample": 100,
+    "max_histories_examined_per_video": 50,
+    "max_channel_share_difference_pp": 15,
+    "causal_result": "not established",
+    "note": "只比较同账号过去同主题、格式、时长档、来源结构、指标口径和同一发布后精确窗口；不把频次当人数、日更当48小时，也不把公开同行猜成私有指标。"
+  },
+  "retest": {
+    "state": "direction_only",
+    "before_id": "D4",
+    "after_id": "D5",
+    "primary": "exit_2s",
+    "window_seconds": 172800,
+    "metrics": {
+      "exit_2s": {
+        "state": "direction_improved",
+        "delta": "-17.0",
+        "before": "47.0",
+        "after": "30.0",
+        "unit": "百分点",
+        "evidence": [
+          "S4",
+          "S5"
+        ]
+      },
+      "completion": {
+        "state": "direction_improved",
+        "delta": "2.2",
+        "before": "9.8",
+        "after": "12.0",
+        "unit": "百分点",
+        "evidence": [
+          "S4",
+          "S5"
+        ]
+      },
+      "avg_play": {
+        "state": "direction_improved",
+        "delta": "3.2",
+        "before": "7.1",
+        "after": "10.3",
+        "unit": "秒",
+        "evidence": [
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    "note": "只报告观察方向；未做随机实验，数据变化不等于改剪造成。若辅助指标变差或缺失，不称整体改善。",
+    "request_sha256": "7f7d6e19ba66a7309b509259084c13b79f5b544d7c7d6034dc8cf2c42d502ebd"
+  }
+}

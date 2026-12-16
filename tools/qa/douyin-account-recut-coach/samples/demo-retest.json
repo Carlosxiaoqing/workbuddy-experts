@@ -1,0 +1,11 @@
+{
+  "before_id": "D4",
+  "after_id": "D5",
+  "metric": "exit_2s",
+  "window_hours": 48,
+  "unchanged_confirmed": true,
+  "guardrails": [
+    "completion",
+    "avg_play"
+  ]
+}

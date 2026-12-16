@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T11:12:15+09:00",
+  "updated_at": "2026-12-17T07:37:05+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -221,6 +221,35 @@
       "notes": {
         "guide": "tools/qa/decision-brief-deck/README.md",
         "listing": "tools/listing/decision-brief-deck.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "douyin-account-recut-coach",
+      "kind": "expert",
+      "display_name_zh": "抖音账号复盘与剪辑教练",
+      "profession_zh": "短视频数据复盘与剪辑指导",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-17T07:37:05+09:00",
+      "packaged_at_human": "2026-12-17 07:37",
+      "file": "experts/douyin-account-recut-coach/douyin-account-recut-coach-1.0.0.zip",
+      "size_bytes": 29438,
+      "size_human": "28.7 KB",
+      "sha256": "b60d7bc788fa111bd2b390e01e663fdaed6d5d7b8ce4e4a193c3442a39901d07",
+      "files_count": 11,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "06-ContentCreative"
+      },
+      "notes": {
+        "guide": "tools/qa/douyin-account-recut-coach/README.md",
+        "listing": "tools/listing/douyin-account-recut-coach.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",

@@ -1,0 +1,73 @@
+{
+  "schema": "official-capture-v1",
+  "account": "official-shape-demo",
+  "inventory_id": "demo-A",
+  "scope_note": "模拟两个已授权响应结构，不连接真实账号",
+  "captures": [
+    {
+      "route": "video_list",
+      "evidence": "OP0",
+      "captured_at": "2026-12-09T01:00:00Z",
+      "request_cursor": 0,
+      "response": {
+        "data": {
+          "error_code": 0,
+          "has_more": true,
+          "cursor": 12,
+          "list": [
+            {
+              "item_id": "synthetic-local-item-1",
+              "create_time": 1796000400,
+              "share_url": "https://example.invalid/unused"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "video_list",
+      "evidence": "OP1",
+      "captured_at": "2026-12-09T01:00:00Z",
+      "request_cursor": 12,
+      "response": {
+        "data": {
+          "error_code": 0,
+          "has_more": false,
+          "cursor": 0,
+          "list": [
+            {
+              "item_id": "synthetic-local-item-2",
+              "create_time": 1796000500
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route": "item_basic",
+      "evidence": "OA0",
+      "captured_at": "2026-12-09T01:00:00Z",
+      "request_item_id": "synthetic-local-item-1",
+      "response": {
+        "data": {
+          "error_code": 0,
+          "result": {
+            "total_play": 200,
+            "avg_play_duration": 200
+          }
+        }
+      }
+    },
+    {
+      "route": "item_basic",
+      "evidence": "OA1",
+      "captured_at": "2026-12-09T01:00:00Z",
+      "request_item_id": "synthetic-local-item-2",
+      "response": {
+        "data": {
+          "error_code": 2100005
+        }
+      }
+    }
+  ]
+}

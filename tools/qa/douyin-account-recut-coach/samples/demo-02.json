@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "account": "demo-office",
+  "inventory_id": "SYNTHETIC-01",
+  "scope_note": "合成演示：八条显式列举的本地作品，绝无真实账号数据",
+  "evidence": [
+    {
+      "id": "P2",
+      "kind": "synthetic",
+      "locator": "合成出处 P2：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "P3",
+      "kind": "synthetic",
+      "locator": "合成出处 P3：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "S5",
+      "kind": "synthetic",
+      "locator": "合成出处 S5：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "S6",
+      "kind": "synthetic",
+      "locator": "合成出处 S6：本地模拟记录",
+      "confirmed": true
+    },
+    {
+      "id": "FAIL7",
+      "kind": "synthetic",
+      "locator": "合成出处 FAIL7：本地模拟记录",
+      "confirmed": true
+    }
+  ],
+  "pages": [
+    {
+      "request_cursor": 2,
+      "next_cursor": 3,
+      "has_more": true,
+      "videos": [
+        {
+          "id": "D4",
+          "title": "发票编号补零",
+          "published_at": "2026-12-04T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        },
+        {
+          "id": "D5",
+          "title": "项目编号补零",
+          "published_at": "2026-12-05T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        },
+        {
+          "id": "D6",
+          "title": "表格错列复核",
+          "published_at": "2026-12-06T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        }
+      ],
+      "evidence": "P2",
+      "status": "ok"
+    },
+    {
+      "request_cursor": 3,
+      "next_cursor": null,
+      "has_more": false,
+      "videos": [
+        {
+          "id": "D7",
+          "title": "日期格式回填",
+          "published_at": "2026-12-07T01:00:00Z",
+          "duration_s": 26,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        },
+        {
+          "id": "D8",
+          "title": "批量标记空列",
+          "published_at": "2026-12-08T01:00:00Z",
+          "duration_s": 42,
+          "topic": "办公表格教程",
+          "format": "录屏加口播"
+        }
+      ],
+      "evidence": "P3",
+      "status": "ok"
+    }
+  ],
+  "snapshots": [
+    {
+      "video_id": "D5",
+      "window": {
+        "kind": "since_publish",
+        "start": "2026-12-05T01:00:00Z",
+        "end": "2026-12-07T01:00:00Z",
+        "captured": "2026-12-07T01:00:00Z"
+      },
+      "status": "ok",
+      "evidence": "S5",
+      "metrics": {
+        "plays": {
+          "value": 1950,
+          "label": "播放次数",
+          "unit": "count",
+          "denominator": "plays",
+          "definition": "plays 合成口径 v1",
+          "surface": null,
+          "evidence": "S5"
+        },
+        "viewers": {
+          "value": 1800,
+          "label": "播放人数",
+          "unit": "count",
+          "denominator": "unique_viewers",
+          "definition": "viewers 合成口径 v1",
+          "surface": null,
+          "evidence": "S5"
+        },
+        "avg_play": {
+          "value": "10.3",
+          "label": "平均播放时长",
+          "unit": "seconds",
+          "denominator": "plays",
+          "definition": "avg_play 合成口径 v1",
+          "surface": null,
+          "evidence": "S5"
+        },
+        "completion": {
+          "value": "12.0",
+          "label": "完播率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "completion 合成口径 v1",
+          "surface": null,
+          "evidence": "S5"
+        },
+        "exit_2s": {
+          "value": "30.0",
+          "label": "2秒跳出率",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "exit_2s 合成口径 v1",
+          "surface": null,
+          "evidence": "S5"
+        },
+        "watch_5s": {
+          "value": "48.0",
+          "label": "看到第5秒占比（合成口径）",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "watch_5s 合成口径 v1",
+          "surface": null,
+          "evidence": "S5"
+        },
+        "avg_share": {
+          "value": "39.6",
+          "label": "平均播放占比",
+          "unit": "percent",
+          "denominator": "plays",
+          "definition": "avg_share 合成口径 v1",
+          "surface": null,
+          "evidence": "S5"
+        }
+      },
+      "traffic": {
+        "definition": "合成后台「播放次数」完整流量分布 v1",
+        "denominator": "plays",
+        "evidence": "S5",
+        "shares": {
+          "recommend": "70.00",
+          "search": "20.00",
+          "profile": "10.00"
+        }
+      },
+      "audience": {
+        "definition": "合成后台单条观众，新老观众分布 v1",
+        "denominator": "unique_viewers",
+        "evidence": "S5",
+        "shares": {
+          "新观众": "68",
+          "回访观众": "32"
+        }
+      }
+    },
+    {
+      "video_id": "D6",
+      "window": {
+        "kind": "since_publish",
+        "start": "2026-12-06T01:00:00Z",
+        "end": "2026-12-07T01:00:00Z",
+        "captured": "2026-12-07T01:00:00Z"
+      },
+      "status": "ok",
+      "evidence": "S6",
+      "metrics": {
+        "plays": {
+          "value": 401,
+          "label": "播放次数",
+          "unit": "count",
+          "denominator": "plays",
+          "definition": "plays 合成口径 v1",
+          "surface": null,
+          "evidence": "S6"
+        },
+        "viewers": {
+          "value": 399,
+          "label": "播放人数",
+          "unit": "count",
+          "denominator": "unique_viewers",
+          "definition": "viewers 合成口径 v1",
+          "surface": null,
+          "evidence": "S6"
+        }
+      },
+      "traffic": {
+        "definition": "合成后台「播放次数」完整流量分布 v1",
+        "denominator": "plays",
+        "evidence": "S6",
+        "shares": {
+          "recommend": "70.00",
+          "search": "20.00",
+          "profile": "10.00"
+        }
+      },
+      "audience": {
+        "definition": "合成后台单条观众，新老观众分布 v1",
+        "denominator": "unique_viewers",
+        "evidence": "S6",
+        "shares": {
+          "新观众": "68",
+          "回访观众": "32"
+        }
+      }
+    },
+    {
+      "video_id": "D7",
+      "window": {
+        "kind": "since_publish",
+        "start": "2026-12-07T01:00:00Z",
+        "end": "2026-12-09T01:00:00Z",
+        "captured": "2026-12-09T01:00:00Z"
+      },
+      "status": "failed",
+      "evidence": "FAIL7",
+      "reason": "合成后台没有权限展示该作品快照。"
+    }
+  ],
+  "public_examples": []
+}

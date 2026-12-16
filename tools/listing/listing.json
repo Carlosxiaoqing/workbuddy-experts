@@ -569,6 +569,60 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0"
+    },
+    {
+      "slug": "douyin-account-recut-coach",
+      "kind": "expert",
+      "short": "用已确认的后台快照复盘抖音账号，逐条标出证据与缺项，给下一条视频可执行的改剪和复测建议。",
+      "long": "把单个抖音账号明确提供的脱敏作品清单和逐条快照，整理成覆盖清单、可比组证据和改剪实验。区分播放次数与人数、统计窗口、封面入口和播放后留存；资料不足就降级。支持本地导入指定官方响应结构和复测；不自动绑定账号、抓数据、读取私信或发片。",
+      "roles": [
+        "抖音创作者",
+        "短视频剪辑",
+        "账号运营"
+      ],
+      "industry": "短视频内容制作、企业新媒体、教育和个人创作",
+      "triggers": [
+        "抖音账号复盘",
+        "留存和流量比较",
+        "下一条剪辑实验"
+      ],
+      "examples": [
+        "跑内置合成账号演示，只看本地数据，给我覆盖清单、逐条复盘和一张可复测的剪辑卡。",
+        "用我确认的脱敏后台批次复盘这一个账号；遇到缺数据、口径不一致或分页失败，逐项标记。",
+        "对照这两条同类视频的同发布后窗口，复测我只改开头的实验。"
+      ],
+      "inputs": "明确指定且确认过的本地脱敏清单与逐条后台快照；可选已允许的官方响应和实验条件。",
+      "outputs": "本地账号报告、逐条证据 JSON、恢复清单、剪辑和复测建议。",
+      "scope": "只读指定文件、写新目录。无登录、抓取、分享、发片或代操作，宿主模型的权限另核。",
+      "cases": 38,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "抖音账号复盘与剪辑教练",
+        "en": "Douyin Account Review & Editing Coach"
+      },
+      "package_display_short_zh": "用已确认的后台快照复盘抖音账号，逐条标出证据与缺项，给下一条视频可执行的改剪和复测建议。",
+      "package_file": "experts/douyin-account-recut-coach/douyin-account-recut-coach-1.0.0.zip",
+      "qa_guide": "tools/qa/douyin-account-recut-coach/README.md",
+      "icon_path": "tools/listing/assets/douyin-account-recut-coach.png",
+      "marketplace_tags": [
+        "抖音复盘",
+        "短视频剪辑",
+        "留存分析"
+      ],
+      "expert_category_id": "06-ContentCreative",
+      "expert_category_name": "内容创作",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "b60d7bc788fa111bd2b390e01e663fdaed6d5d7b8ce4e4a193c3442a39901d07"
     }
   ]
 }
