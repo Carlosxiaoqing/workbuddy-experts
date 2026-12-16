@@ -1,0 +1,11 @@
+{
+  "account": "demo-office",
+  "inventory_id": "SYNTHETIC-01",
+  "input_sha256": [
+    "6b4357ef5d19a8d5aeadd0281cabe3945ae2ed9d9d38f5a1099099498df410ba",
+    "9fa912e6838b66efd7e620d952b29d44b18d9f170ac32452ed75ab545d65760c"
+  ],
+  "pending_cursor": null,
+  "chain": "complete",
+  "instructions": "携带以前的已确认批次和新增批次再次运行；原文件不覆盖，不保存凭证。"
+}
