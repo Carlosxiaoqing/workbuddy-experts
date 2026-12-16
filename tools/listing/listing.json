@@ -514,6 +514,61 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false
+    },
+    {
+      "slug": "decision-brief-deck",
+      "kind": "expert",
+      "short": "把零散资料整理成有来源的评审简报，生成可编辑的演示文稿与检查报告，缺失数据标为待确认。",
+      "long": "为项目、试点或方案评审制作可编辑决策 PPT：围绕一项明确决策组织已确认的事实、同口径指标和拟议行动。事实与图表数值保留来源，缺值列待确认，不估填或混用口径。生成本地 PPTX 和检查报告，可选本地 PDF。不验证源材料真实性，不修改已有 PPT，不做复杂设计或外发。",
+      "roles": [
+        "项目经理",
+        "运营负责人",
+        "产品负责人",
+        "评审经办人"
+      ],
+      "industry": "项目管理、产品、运营和企业内部项目评审；跨行业通用",
+      "triggers": [
+        "方案评审 PPT",
+        "管理层决策汇报",
+        "图表和事实保留来源"
+      ],
+      "examples": [
+        "用内置合成样例生成评审 PPT，保留可编辑图表，把缺数据的西区队列标为待确认。",
+        "按我明确指定的已确认简报和指标表制作决策 PPT；有口径冲突先问我。",
+        "先列出做这次评审 PPT 还缺哪些决策、指标和来源，不要生成或上传文件。"
+      ],
+      "inputs": "确认后的本地 JSON；可选同口径指标 CSV。",
+      "outputs": "本地可编辑 PPTX、JSON 检查报告；可选 PDF。",
+      "scope": "只读指定材料，只写新本地目录。无连接器、不跟外链、不上传、不外发；不能替宿主模型保证留存。",
+      "cases": 34,
+      "version": "1.0.0",
+      "display_name": {
+        "en": "Decision Brief Deck Creator",
+        "zh": "方案汇报 PPT 制作专家"
+      },
+      "package_display_short_zh": "把零散资料整理成有来源的评审简报，生成可编辑的演示文稿与检查报告，缺失数据标为待确认。",
+      "package_file": "experts/decision-brief-deck/decision-brief-deck-1.0.0.zip",
+      "qa_guide": "tools/qa/decision-brief-deck/README.md",
+      "icon_path": "tools/listing/assets/decision-brief-deck.png",
+      "marketplace_tags": [
+        "可编辑PPT",
+        "项目评审",
+        "数据溯源"
+      ],
+      "expert_category_id": "10-ProjectQuality",
+      "expert_category_name": "项目质量",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0"
     }
   ]
 }
