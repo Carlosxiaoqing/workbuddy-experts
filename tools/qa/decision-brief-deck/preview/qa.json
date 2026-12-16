@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "needs_confirmation",
+  "demo": true,
+  "brief_sha256": "80eca4ff81b63006a2bea1bbc1ae479cf8a17b3eab207de8ca2356576360c3d9",
+  "metric_csv_sha256": null,
+  "editable_slides": 7,
+  "native_charts": 1,
+  "missing_values": [
+    {
+      "metric": "西区队列",
+      "reason": "西区样本尚未汇总"
+    }
+  ],
+  "open_item_count": 1,
+  "sources_used": [
+    "S1",
+    "S2"
+  ],
+  "min_text_contrast": 6.09,
+  "geometry_bounds_checked": true,
+  "preflight_text_fit_checked": true,
+  "visual_review": "must_review_render_on_target_device",
+  "pdf_preview": true,
+  "slides": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "decision"
+    },
+    {
+      "kind": "evidence",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "kind": "metric",
+      "chart_points": [
+        {
+          "label": "试点队列",
+          "value": "22",
+          "source": "S1"
+        },
+        {
+          "label": "对照队列",
+          "value": "36",
+          "source": "S1"
+        }
+      ],
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "kind": "pending"
+    },
+    {
+      "kind": "actions"
+    },
+    {
+      "kind": "sources",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ]
+}

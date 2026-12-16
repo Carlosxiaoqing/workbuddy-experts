@@ -1,0 +1,4 @@
+label,value,source,pending_reason
+试点队列,22,S1,
+对照队列,36,S1,
+西区队列,,,西区样本尚未汇总

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T07:41:25+08:00",
+  "updated_at": "2026-12-16T11:12:15+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -197,6 +197,35 @@
           "level_2": "办公",
           "level_3": null,
           "status": "proposed"
+        }
+      }
+    },
+    {
+      "slug": "decision-brief-deck",
+      "kind": "expert",
+      "display_name_zh": "方案汇报 PPT 制作专家",
+      "profession_zh": "项目决策汇报制作",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-16T11:12:15+09:00",
+      "packaged_at_human": "2026-12-16 11:12",
+      "file": "experts/decision-brief-deck/decision-brief-deck-1.0.0.zip",
+      "size_bytes": 16689,
+      "size_human": "16.3 KB",
+      "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0",
+      "files_count": 8,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "guide": "tools/qa/decision-brief-deck/README.md",
+        "listing": "tools/listing/decision-brief-deck.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
         }
       }
     }

@@ -14,10 +14,11 @@
 | 办公文件交付验收官 | 专家 | 22 项 × 2 版本 | [office-handoff-auditor.md](office-handoff-auditor.md) |
 | 报价版本差异核对 | Skill | 24 项 × 2 版本 | [quote-revision-diff.md](quote-revision-diff.md) |
 | 供应商报价复核官 | 专家 | 22 项 × 2 版本 | [supplier-quote-reviewer.md](supplier-quote-reviewer.md) |
+| 方案汇报 PPT 制作专家 | 专家 | 34 项（含 PDF） | [decision-brief-deck.md](decision-brief-deck.md) |
 
 ## 两套类目不能混填
 
-- **专家包行业分类**：在 `plugin.json` 的 `categoryId` 声明。办公文件交付验收官打包为 `10-ProjectQuality`（项目质量），依据[专家公开规范](https://open.workbuddy.cn/docs/expert)。该规范未为此行业 ID 另列子类目。其他 Skill 不把这套专家行业 ID 写入包内。
+- **专家包行业分类**：在 `plugin.json` 的 `categoryId` 声明。办公文件交付验收官与方案汇报 PPT 制作专家均打包为 `10-ProjectQuality`（项目质量），依据[专家公开规范](https://open.workbuddy.cn/docs/expert)。该规范未为此行业 ID 另列子类目。其他 Skill 不把这套专家行业 ID 写入包内。
 - **开放平台服务类目**：官方[个人主体类目](https://open.workbuddy.cn/docs/service-categories-individual)和[非个人主体类目](https://open.workbuddy.cn/docs/service-categories-enterprise)均列出「工具 → 办公」，三级列为“/”。此处是面向本批工具的推荐，不是 WorkBuddy 后台已选、审核认定或资质承诺。采购报价口径核对另列「工具 → 报价/比价」作为候选。等登录正确主体的后台时，按实际类目和要求确认，不猜子类目。
 - **适用角色/行业**：是帮助用户判断适不适合的使用场景，不等于平台类目，不在公开资料里假设有独立的行业审批字段。
 

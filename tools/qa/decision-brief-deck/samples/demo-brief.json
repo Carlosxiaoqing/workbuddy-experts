@@ -1,0 +1,75 @@
+{
+  "title": "售后工单分流试点评审",
+  "audience": "运营负责人、客服主管",
+  "period": "合成演示 / 试点同一观察窗口",
+  "decision": "是否批准保留现有试点，并在西区队列加开一个班次做验证？",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "试点工单台账（模拟）",
+      "locator": "摘要记录 A/B；同一窗口，按首次分派计时"
+    },
+    {
+      "id": "S2",
+      "title": "值班复盘纪要（模拟）",
+      "locator": "第 2 段，当班组长的返工记录"
+    }
+  ],
+  "facts": [
+    {
+      "heading": "两个队列按同一口径记时",
+      "statement": "从工单进入队列起，计至首次分派。两组记录均用分钟统计。",
+      "source": "S1"
+    },
+    {
+      "heading": "夜间仍有人工改派",
+      "statement": "夜班遇到归属不清的问题时，会转由值班主管确认。试点流程保留这个出口。",
+      "source": "S2"
+    }
+  ],
+  "metric": {
+    "title": "不同队列的首次分派用时",
+    "unit": "分钟",
+    "period": "试点窗口 · 中位数",
+    "points": [
+      {
+        "label": "试点队列",
+        "value": "22",
+        "source": "S1",
+        "pending_reason": null
+      },
+      {
+        "label": "对照队列",
+        "value": "36",
+        "source": "S1",
+        "pending_reason": null
+      },
+      {
+        "label": "西区队列",
+        "value": null,
+        "source": null,
+        "pending_reason": "西区样本尚未汇总"
+      }
+    ]
+  },
+  "open_items": [
+    "确认西区夜班能否安排值班主管处理转派。"
+  ],
+  "actions": [
+    {
+      "task": "补齐西区工单的首轮基线",
+      "owner": "数据同事",
+      "when": "评审后次日"
+    },
+    {
+      "task": "确认值班主管的接手安排",
+      "owner": "客服主管",
+      "when": "新增班次前"
+    },
+    {
+      "task": "复核首个新增班次的回退触发条件",
+      "owner": "运营负责人",
+      "when": "新增班次结束后"
+    }
+  ]
+}
