@@ -11,7 +11,7 @@
     - 每个资产独占一个子目录，目录名取包内 plugin.json 的 name，不随版本变。
     - 裸 Skill 包（无 plugin.json，只有 release.json）以 release.json 的 version 为版本真源，
       目录名必须用 --slug 指定。
-    - 该子目录只保留当前版本 zip，旧 zip 自动删除（git 历史仍在）。
+    - 该子目录保留当前版本 ZIP 与同级 README.md，旧 ZIP 自动删除（git 历史仍在）。
     - 版本号以包内 plugin.json 的 version 为准，不信文件名。
     - 根目录禁止直接放 zip。
 """
@@ -87,6 +87,9 @@ def render_table(items):
     rows = []
     for e in sorted(items, key=lambda x: x["slug"]):
         link = f"[下载]({e['file']})"
+        local_guide = os.path.dirname(e["file"]) + "/README.md"
+        if os.path.isfile(os.path.join(ROOT, local_guide)):
+            link += f" · [使用与测试]({local_guide})"
         notes = e.get("notes")
         if isinstance(notes, dict):
             for key, label in (("guide", "验收"), ("listing", "上架资料")):
@@ -126,10 +129,12 @@ def render_readme(index):
 ├── index.json                         # 机器可读清单（版本、SHA-256、平台类目建议）
 ├── experts/                           # 资产大类一：专家包
 │   └── <slug>/                        # 一个专家一个目录
-│       └── <slug>-<version>.zip       # 只放当前版本
+│       ├── <slug>-<version>.zip       # 只放当前版本
+│       └── README.md                  # 对应 ZIP 的用途、启用、示例与测试
 ├── skills/                            # 资产大类二：Skill 包
 │   └── <slug>/                        # 一个 Skill 一个目录
-│       └── <slug>-<version>.zip       # 只放当前版本
+│       ├── <slug>-<version>.zip       # 只放当前版本
+│       └── README.md                  # 对应 ZIP 的用途、启用、示例与测试
 └── tools/
     └── sync_package.py                # 归档 → 算指纹 → 更新索引 → 清理旧文件
 ```
@@ -138,10 +143,14 @@ def render_readme(index):
 
 1. **顶层只允许 `experts/` 和 `skills/` 两个资产大类**，专家与 Skill 不混放。
 2. **每个资产独占一个子目录**，目录名 = 包内 `plugin.json` 的 `name`（slug），**不随版本变化**。
-3. **子目录内只放当前版本的 zip**，旧版本交给 git 历史，不在工作区堆叠。
+3. **每个资产子目录内有当前版本 ZIP 和同级 README.md**，旧 ZIP 交给 git 历史，不在工作区堆叠。
 4. **根目录禁止直接放 zip**。所有包都必须落在 `experts/<slug>/` 或 `skills/<slug>/` 下。
 
 这样任何人都能靠路径直接判断一个文件是什么、属于谁、哪一版：`experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip` 一眼看完。
+
+## 怎么使用
+
+打开资产目录里的 **README.md**；每份都直接链接同目录的 ZIP，并写明 WorkBuddy 导入或启用、可复制的合成示例、预期结果和本地验收。桌面实测、GitHub 合并和市场发布是不同状态。历史包的本地验证记录按实际版本注明，不演示真实账号动作。
 
 ## 提交规范
 
@@ -154,7 +163,8 @@ git switch -c expert/xhs-tool-promoter-1.5.6
 # 2. 用脚本归档（自动删旧版、算 SHA-256、改写 index.json 与 README）
 python3 tools/sync_package.py --kind expert --slug xhs-tool-promoter --zip <新包路径>
 
-# 3. 提交
+# 3. 新增或升级同级 README.md，再验证目录说明和当前包指纹
+python3 tools/verify_asset_readmes.py
 git add -A
 git commit -m "feat(xhs-tool-promoter): 1.5.6"
 
@@ -165,6 +175,8 @@ git push
 ```
 
 分支命名：`expert/<slug>-<version>` 或 `skill/<slug>-<version>`。改仓库本身（本文件、脚本、目录结构）时不属于任何资产，用 `chore/<简短描述>`，例如 `chore/dir-convention`。
+
+**新增或升级资产时，必须同步更新同级 README.md**：首屏说明解决什么、适用/不适用；链接确切 ZIP；写导入/启用方式、输入、一个可直接复制的合成任务、预期结果、本地测试命令与依赖、桌面是否实测和可用上架资料。路径、版本或指纹变更后应重核示例并更新说明，不能继承旧版验证结论。
 
 为什么一次只提一个资产：回滚时 `git revert` 只影响那一个包，不会把你同时改的另一个专家一起带走；`git log -- experts/<slug>/` 也能干净地拉出单个资产的完整版本史。
 
