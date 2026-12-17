@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T08:58:17+00:00",
+  "updated_at": "2026-12-17T09:44:28+00:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -244,15 +244,15 @@
       "kind": "expert",
       "display_name_zh": "小游戏制作专家",
       "profession_zh": "小游戏设计与开发",
-      "version": "3.1.0",
-      "packaged_at": "2026-12-17T08:56:44+00:00",
-      "packaged_at_human": "2026-12-17 08:56",
-      "file": "experts/game-production-expert-preview/game-production-expert-preview-3.1.0.zip",
-      "size_bytes": 2864571,
-      "size_human": "2797.4 KB",
-      "sha256": "dc25e92e40dae257ad78bd64e7ada7a7d2633b3275c806fae24542ebec3343b4",
-      "files_count": 137,
-      "status": "本地验证；WorkBuddy 桌面未测；未提审/未发布",
+      "version": "3.2.0",
+      "packaged_at": "2026-12-17T09:43:50+00:00",
+      "packaged_at_human": "2026-12-17 09:43",
+      "file": "experts/game-production-expert-preview/game-production-expert-preview-3.2.0.zip",
+      "size_bytes": 4517992,
+      "size_human": "4412.1 KB",
+      "sha256": "7d3c16e190ea92f70b8ff5c374c0acbb719715651ef82b62c7121ba6874746f2",
+      "files_count": 190,
+      "status": "本地验证，WorkBuddy 桌面未测，未提审或发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "03-GameSpatial"

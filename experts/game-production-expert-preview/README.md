@@ -1,6 +1,6 @@
-# 小游戏制作专家 · 3.1.0
+# 小游戏制作专家 · 3.2.0
 
-**Expert · [下载同目录 ZIP：game-production-expert-preview-3.1.0.zip](game-production-expert-preview-3.1.0.zip)**
+**Expert · [下载同目录 ZIP：game-production-expert-preview-3.2.0.zip](game-production-expert-preview-3.2.0.zip)**
 
 **解决什么**　从一句创意到可玩的原创小游戏，先验证一局的乐趣与规则，再完善画面、交互、内容和测试。支持新建、继续修改、纯策划和试玩评估。
 
@@ -18,26 +18,26 @@
 
 预期结果为与主题一致的可玩工程、核心规则和测试证据。列重力属于本次创意扩展，须由专家新增。工具不足时应说明缺少的能力与未测项。
 
-## 3.1.0 变化
+## 3.2.0 变化
 
-本次升级的重点是场景美术与实际游玩画面。美术工作覆盖诊断、构图取舍、素材制作、运行时分层、镜头与反馈、实际画面回归、独立 100 分评测。入口见包内 references/design/art-direction.md。新作应按用户题材重新设计。
+新增按需查找的玩法卡与制作工具。25 张玩法卡覆盖输入、策略、规则边界、难度实验和测试建议。15 种美术方向提供选材、读图与声音约束。专家结合用户意图比较构图，再编写规则和实装画面。用 `scripts/studio.mjs init` 从空目录立项，用 `scripts/new-game.mjs` 导出已有案例。两种任务分别验证。制作路径、环境依赖和案例在包内 `references/studio/guide.md`。
 
-| 试玩目录 | 画面设计 | 实际操作 |
+| 入口 | 作品与场景 | 操作与目标 |
 |---|---|---|
-| demo | 果冻跳跳，云岛花园、月夜缆车、海底遗迹和无尽模式雪境 | 左右拖动，辨别移动栈桥、碎砖与假平台 |
-| match3 | 花园密语，玻璃花房与绿绒托盘 | 交换相邻花朵，观察下落连锁 |
-| push | 月港货栈，灯塔、木甲板与罗盘 | 滑动或按方向键将双箱归位 |
-| tower | 暮光哨塔，秋林关隘与朱楼 | 在塔基建造、升级，点击出击 |
-| survive | 流萤守夜，月下树林与守夜鸮 | 拖动走位，击破敌人后选择强化 |
-| merge | 果实星球，海岸果园与藤编篮筐 | 点按投放，同级果实合成橙子 |
+| demo | 果冻跳跳，云岛、朝霞山城、海底与无尽雪境 | 左右移动，辨别移动栈桥、碎砖与假平台，三章十八关 |
+| match3 | 花园密语，温室和标本册 | 滑动换花，利用十字花和连锁达成三关目标 |
+| push | 月港货栈，水面、灯塔与码头 | 双箱归位，可撤回与提示，三关最短路 6、12、26 步 |
+| tower | 暮光哨塔，弯道与山城关隘 | 七个塔位，连弩、重炮和寒晶对抗三波敌人 |
+| survive | 流萤守夜，月桥与莲池 | 走位、升级、躲避首领攻击，生存 40 秒 |
+| merge | 果实星球，柑橘农庄与藤篮 | 投放同级果实合成橙子，避免越线 |
+| cafe | 雨天咖啡馆，灯雨与木柜台 | 配两份原料，应对两位顾客的等待期限 |
+| ink | 水墨江湖，山水与竹影 | 格挡、反击、蓄气，击退三位对手 |
+| fish | 海岛钓鱼，海面与珊瑚礁 | 选鱼抛钩，控制张力与收线 |
+| rail | 微缩铁路，山谷与高架桥 | 旋转轨道连通车站，三种布局用 seed=1、2、3 选择 |
+| plane | 纸飞机旅行，纸艺日落与远山 | 按住爬升，松开滑翔，穿过十道风环 |
+| bake | 猫咪面包店，石砖烘焙房 | 错开三炉时间，掌握出炉窗口 |
 
-包内使用图像生成工具制作了九幅场景、四种地表与七份透明图集，均为本地资源。清单含来源、尺寸、帧表与指纹。交付前核对授权与发布要求。保留以下基础能力。
-
-
-- 分层资料库包含 19 张玩法卡，检索结果指向规则、机制和可用样例。核心玩法先做一个完整短局，采用适合玩法的验收条件。
-- 画面设计要求构图、主题地标、远中近层次、光色和交互留白。交付前检查实际局、灰度、纯背景和信息遮挡。
-- GameKit 采用固定物理步长、按项目隔离的存档、交互取消与暂停恢复机制。旧版迁移前请备份，具体条件见包内 references/engineering.md。
-- 果冻跳跳的 18 关带有难度和训练目标、保底落点与奖励路线。另有三消、双箱谜题、塔防、生存射击及圆盘合成五个独立短局，以及测例、敏感性分析和评分表。
+前六款改造自 3.1，后六款各自编写 game.js，共用 GameKit、场景工具和输入运行层。40 份本地 WebP 包含场景、角色图集与材料，清单记录来源、许可、尺寸和指纹。素材包含生成插画，商业发行前核实授权。部分旧资产和关卡沿用。存档隔离和备份见包内 references/engineering.md。
 
 ## 本地验收
 
@@ -45,21 +45,25 @@
 
 ```sh
 python3 -I -B tools/verify_asset_readmes.py
-python3 -m zipfile -e experts/game-production-expert-preview/game-production-expert-preview-3.1.0.zip ../game-qa-310
-cd ../game-qa-310/game-production-expert-preview/skills/game-production-expert
+python3 -m zipfile -e experts/game-production-expert-preview/game-production-expert-preview-3.2.0.zip ../game-qa-320
+cd ../game-qa-320/game-production-expert-preview/skills/game-production-expert
 python3 -I -B scripts/audit.py package
 python3 -I -B scripts/audit.py assets assets/art/manifest.json
 python3 -I -B tests/art-audit.py
 python3 -I -B scripts/find_references.py "三消 死局 重排"
-node tests/run.mjs ../../../game-results-310
+node tests/run.mjs ../../../game-results-320
+node scripts/performance-audit.mjs ../../../game-results-320 ../../../perf-320.json demo match3 push tower survive merge cafe ink fish rail plane bake
+node scripts/reel.mjs ../../../game-results-320 ../../../clips-320
 ```
 
-打开结果目录内 demo、match3、push、tower、survive、merge 各自的 index.html 试玩。art-review 目录中每款有首页、开局、局中、灰度、窄屏与结算六张运行截图。states.json 记录截取状态。summary.json 是脚本退出状态，shots、scenes 与 flow 记录浏览器测试和截图。逻辑检查不替代真人体验。横屏 Phaser 的依赖、生产构建和测试独立执行，详见包内 assets/phaser-landscape/README.md。
+游戏在结果目录中，按上表的入口打开对应的 index.html。浏览器若限制本地文件可使用只绑定回环地址的静态服务。art-review/index.html 汇总 12 款各 6 张运行截图。scenes 另存背景。summary.json 记录脚本退出状态。性能检查请单独运行。录制需要 FFmpeg、libx264 和 AAC，使用受控时钟与游戏音频。定制图集加工另需 ImageMagick。横屏 Phaser 的构建与测试详见 assets/phaser-landscape/README.md。
 
 ## 验证范围
 
-在 Linux 上对本版 ZIP 解压后的工程运行本地检查。素材清单检查和 3 项美术评测工具测试通过。13 项规则测试、46 次固定步频模拟、9 组浏览器工程与视口组合、7 项首页至游玩流程断言、Phaser 生产构建和 2 条端到端测试通过。美术回归使用受控时钟与脚本操作游戏规则，分辨率模拟不能替代真机。测试 Bot 掌握关卡信息，模拟结果不能作为真人难度或乐趣结论。未在 WorkBuddy 客户端实际导入或对话生成，未做微信渠道、手机真机、真人盲测或平台审核。100 分为评测满分，缺证据不出总分。
+Linux 和 Chromium 本地验收覆盖元数据、40 份素材、40 项规则测试、90 次 30/60 Hz 逻辑回放、12 款游戏与一个起步工程的浏览器操作、画面和状态检查。独立 Phaser 工程检查生产构建和两条端到端路径。逻辑回放使用有内部信息的自动玩家。录像使用脚本输入，性能另测。多种子重放不能据此推断专家独立生成成功率。
+
+美术、单款游戏综合质量与专家生产能力各按 100 分独立评估。缺证据不出总分。当前未验证 WorkBuddy 导入和独立对话生成、微信渠道、真机长测、真人盲评或平台审核。
 
 ## 上架资料
 
-行业编号 `03-GameSpatial`。专家名称、描述、快捷提示与头像路径在 ZIP 内 .codebuddy-plugin/plugin.json。仓库尚未单独归档 3.1.0 上架卡。索引见 [index.json](../../index.json)，另有 [通用上架资料规范](../../tools/listing/README.md)。未提审、未发布。
+行业编号 `03-GameSpatial`。专家名称、描述、快捷提示与头像路径在 ZIP 内 .codebuddy-plugin/plugin.json。仓库尚未单独归档 3.2.0 上架卡。索引见 [index.json](../../index.json) 和 [通用上架资料规范](../../tools/listing/README.md)。未提审、未发布。
