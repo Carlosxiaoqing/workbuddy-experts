@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:37:05+09:00",
+  "updated_at": "2026-12-17T11:48:25+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -572,6 +572,35 @@
           "level_2": "办公",
           "level_3": null,
           "status": "proposed"
+        }
+      }
+    },
+    {
+      "slug": "eml-evidence-index",
+      "kind": "skill",
+      "display_name_zh": "本地 EML 邮件清点",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-17T11:48:25+09:00",
+      "packaged_at_human": "2026-12-17 11:48",
+      "file": "skills/eml-evidence-index/eml-evidence-index-1.0.0.zip",
+      "size_bytes": 12897,
+      "size_human": "12.6 KB",
+      "sha256": "7c1ddc332bba80c47dd2f0a0c769d065dd0393bdf95a45f6aa923e3db13e845f",
+      "files_count": 8,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/eml-evidence-index/README.md",
+        "listing": "tools/listing/eml-evidence-index.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
         }
       }
     }

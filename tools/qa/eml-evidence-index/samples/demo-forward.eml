@@ -1,0 +1,34 @@
+From: forward-privacy@example.invalid
+To: recipient-privacy@example.invalid
+Date: Thu, 3 Dec 2026 03:10:00 +0800
+Subject: FWD PRIVATE
+Message-ID: <privacy-fwd@sample.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="fwdC"
+
+--fwdC
+Content-Type: text/plain; charset=utf-8
+
+PRIVATE FORWARD body.
+--fwdC
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="original-private.eml"
+
+From: hidden-nested-privacy@example.invalid
+Subject: PRIVATE INNER
+Message-ID: <private-inner@sample.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="innerC"
+
+--innerC
+Content-Type: text/plain
+
+PRIVATE NESTED BODY
+--innerC
+Content-Type: text/plain
+Content-Disposition: attachment; filename="../private-mismatch.pdf"
+Content-Transfer-Encoding: base64
+
+not-valid!
+--innerC--
+--fwdC--
