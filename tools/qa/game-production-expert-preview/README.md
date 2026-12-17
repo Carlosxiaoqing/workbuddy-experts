@@ -4,7 +4,7 @@
 
 环境为 Linux、Node 24.22.3、Python 3.12.14、Chromium 156.0.8078.79 和 Playwright。通过只监听 127.0.0.1 的 HTTP 服务验证，当前管理环境限制浏览器直接加载 file URL。封装未含 Playwright、浏览器、ImageMagick、FFmpeg 或 Phaser 的 node_modules。游戏运行时不需要外部素材服务。
 
-[下载专家包](../../../experts/game-production-expert-preview/game-production-expert-preview-3.2.0.zip) · [导入、试玩与复验步骤](../../../experts/game-production-expert-preview/README.md#本地验收) · [性能数据](performance.json) · [录像检查](video-checks.json)
+[企业账号 ZIP](../../../experts/game-production-expert-preview/game-production-expert-preview-3.2.0-企业账号.zip) · [个人账号 ZIP](../../../experts/game-production-expert-preview/game-production-expert-preview-3.2.0-个人账号.zip) · [导入、试玩与复验步骤](../../../experts/game-production-expert-preview/README.md#本地验收) · [性能数据](performance.json) · [录像检查](video-checks.json)
 
 ## 运行画面
 
@@ -76,9 +76,14 @@
 
 按专家使用说明在新目录运行 `node tests/run.mjs` 并指定输出目录。打开结果中的 `art-review/index.html`，可逐款查看首页、开局、局中、灰度、小屏和结算共 72 张截图。`scenes` 目录提供单独背景，`summary.json` 记录各命令退出状态。录制时钟与实时性能采样分开执行。此页保留本轮结果和媒体摘要，完整验收目录可以在本地生成。
 
+### 账号包核对
+
+两包各有 190 个文件。两处中文职业头衔分别对应个人账号和企业账号，其余 188 个文件逐字节相同。上文为共用游戏代码的本地测试结果。企业账号已有专家的在线升级和审核结果未测。
+
 ### 文件 SHA-256
 
-- game-production-expert-preview-3.2.0.zip　`2db28ef65cb7bff6fca98d2535d322cab4d7064b0cca9d34434da880a7fc6bfd`
+- game-production-expert-preview-3.2.0-企业账号.zip　`5683a4f7921e09e420a8739fa873b6f0b1fd688665821e25648bbf27e2f86f6c`
+- game-production-expert-preview-3.2.0-个人账号.zip　`2db28ef65cb7bff6fca98d2535d322cab4d7064b0cca9d34434da880a7fc6bfd`
 - remade.jpg　`f26733090bd5e5623db92b13d8f2793e93613edef2729e5fb185651930e4afa3`
 - new.jpg　`1badde1471420af2f0e736a7503b82467c69a3bde85ad0feaa87e053952a4717`
 - backgrounds.jpg　`dba0477f4e18f84289e88316eb9e66f2c70534a35faea1d13927db585210578a`
