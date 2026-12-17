@@ -1,0 +1,22 @@
+From: reply-privacy@example.invalid
+To: sender-privacy@example.invalid
+Date: Wed, 2 Dec 2026 10:30:00 +0800
+Subject: =?GBK?B?u9i4tA==?= SYNTHETIC-REPLY-PRIVATE
+In-Reply-To: <privacy-inquiry@SAMPLE.INVALID>
+References: <privacy-inquiry@sample.invalid>
+Message-ID: <privacy-reply@sample.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="replyB"
+
+--replyB
+Content-Type: text/html; charset=utf-8
+
+<img src="cid:secret-synthetic-cid"><p>BODY-PRIVATE-REPLY</p>
+--replyB
+Content-Type: image/png
+Content-ID: <secret-synthetic-cid>
+Content-Disposition: inline; filename="private-inline.png"
+Content-Transfer-Encoding: base64
+
+c3ludGhldGlj
+--replyB--

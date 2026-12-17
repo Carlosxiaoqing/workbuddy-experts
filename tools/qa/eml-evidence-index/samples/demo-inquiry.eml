@@ -1,0 +1,28 @@
+Date: Tue, 1 Dec 2026 08:30:00 +0800
+From: Q-PRIVATE-SYNTHETIC <sender-privacy@example.invalid>
+To: recipient-privacy@example.invalid
+Subject: =?UTF-8?B?5ZCI5oiQ5oqK5Lu35ZWP6K+i?=
+Message-ID: <privacy-inquiry@sample.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="demoA"
+
+--demoA
+Content-Type: multipart/alternative; boundary="demoText"
+
+--demoText
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+BODY-PRIVATE-SYNTHETIC =E5=90=88=E6=88=90
+--demoText
+Content-Type: text/html; charset=utf-8
+
+<img src="https://example.invalid/remote-private-pixel"><p>HTML-PRIVATE</p>
+--demoText--
+--demoA
+Content-Type: application/pdf
+Content-Disposition: attachment; filename*=UTF-8''%E5%90%88%E6%88%90-private-name.pdf
+Content-Transfer-Encoding: base64
+
+c3ludGhldGljLWF0dGFjaG1lbnQ=
+--demoA--

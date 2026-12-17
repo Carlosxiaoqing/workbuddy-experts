@@ -16,6 +16,7 @@
 | 供应商报价复核官 | 专家 | 22 项 × 2 版本 | [supplier-quote-reviewer.md](supplier-quote-reviewer.md) |
 | 方案汇报 PPT 制作专家 | 专家 | 34 项（含 PDF） | [decision-brief-deck.md](decision-brief-deck.md) |
 | 抖音账号复盘与剪辑教练 | 专家 | 38 项（含复测） | [douyin-account-recut-coach.md](douyin-account-recut-coach.md) |
+| 本地 EML 邮件清点 | Skill | 36 项 | [eml-evidence-index.md](eml-evidence-index.md) |
 
 ## 两套类目不能混填
 

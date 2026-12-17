@@ -623,6 +623,56 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "b60d7bc788fa111bd2b390e01e663fdaed6d5d7b8ce4e4a193c3442a39901d07"
+    },
+    {
+      "slug": "eml-evidence-index",
+      "kind": "skill",
+      "short": "离线清点已导出的 EML：对照原件指纹、重复、回复线索和附件结构，不连接邮箱、不抄邮件内容。",
+      "long": "把已导出的本地 EML 做成原件清点单；按明确顺序留原件指纹，标出字节重复、邮件头回复线索和 MIME 附件类型、异常。区分需复核和未完成，默认不导出正文、原附件名、主题、邮箱、路径、链接或日期。适合归档交接，不接入邮箱、不解码附件正文，不做真实性或病毒鉴定。",
+      "roles": [
+        "项目助理",
+        "档案交接",
+        "采购资料经办"
+      ],
+      "industry": "企业办公、项目交接、档案材料管理；跨行业通用",
+      "triggers": [
+        "本地 EML 清点",
+        "导出邮件查重",
+        "列附件和回复线索，不读正文"
+      ],
+      "examples": [
+        "跑内置合成 EML，给我清点单和需要手动查看的位置，不连接邮箱。",
+        "只清点我点名的这些 EML；标出字节重复、回复线索和附件结构问题，不抄主题或正文。",
+        "清点这些指定的 EML，只有我确认后才额外显示邮件头声称的 UTC 日期。"
+      ],
+      "inputs": "1–40 个用户明确指定的已导出本地 .eml 文件。",
+      "outputs": "本地 inventory.md 与 inventory.json；原件指纹、MIME 部件、结构异常和回复线索。",
+      "scope": "只读指定的本地文件，只写新目录；无邮箱连接、外发、附件正文字节提取或网络。",
+      "cases": 36,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "本地 EML 邮件清点",
+        "en": "Local EML Evidence Index"
+      },
+      "package_display_short_zh": "离线清点已导出的 EML：对照原件指纹、重复、回复线索和附件结构，不连接邮箱、不抄邮件内容。",
+      "package_file": "skills/eml-evidence-index/eml-evidence-index-1.0.0.zip",
+      "qa_guide": "tools/qa/eml-evidence-index/README.md",
+      "icon_path": "tools/listing/assets/eml-evidence-index.png",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "7c1ddc332bba80c47dd2f0a0c769d065dd0393bdf95a45f6aa923e3db13e845f"
     }
   ]
 }
