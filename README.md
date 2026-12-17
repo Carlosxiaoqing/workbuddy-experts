@@ -25,7 +25,7 @@
 四条硬规则：
 
 1. **顶层只允许 `experts/` 和 `skills/` 两个资产大类**，专家与 Skill 不混放。
-2. **每个资产独占一个子目录**，目录名 = 包内 `plugin.json` 的 `name`（slug），**不随版本变化**。
+2. **每个资产独占一个子目录**，目录名使用主条目的 slug，同一专家的账号包可分别使用平台登记的 `name`，**不随版本变化**。
 3. **每个资产子目录内有当前版本 ZIP 和同级 README.md**，旧 ZIP 交给 git 历史，不在工作区堆叠。
 4. **根目录禁止直接放 zip**。所有包都必须落在 `experts/<slug>/` 或 `skills/<slug>/` 下。
 
@@ -75,7 +75,7 @@ git push
 | 项目决策汇报制作 | `decision-brief-deck` | 1.0.0 | 2026-12-16 11:12 | 16.3 KB | 本地自测通过；WorkBuddy 桌面未测；未提审/未发布 | [下载](experts/decision-brief-deck/decision-brief-deck-1.0.0.zip) · [使用与测试](experts/decision-brief-deck/README.md) · [验收](tools/qa/decision-brief-deck/README.md) · [上架资料](tools/listing/decision-brief-deck.md) |
 | 短视频数据复盘与剪辑指导 | `douyin-account-recut-coach` | 1.0.0 | 2026-12-17 07:37 | 28.7 KB | 本地自测通过；WorkBuddy 桌面未测；未提审/未发布 | [下载](experts/douyin-account-recut-coach/douyin-account-recut-coach-1.0.0.zip) · [使用与测试](experts/douyin-account-recut-coach/README.md) · [验收](tools/qa/douyin-account-recut-coach/README.md) · [上架资料](tools/listing/douyin-account-recut-coach.md) |
 | 小游戏策划与开发 | `game-production-expert-preview` | 3.2.0 | 2026-12-17 09:43 | 4412.1 KB | 本地验证，WorkBuddy 桌面未测，未提审或发布 | [个人账号下载](experts/game-production-expert-preview/game-production-expert-preview-3.2.0-个人账号.zip) · [使用与测试](experts/game-production-expert-preview/README.md) · [验收](tools/qa/game-production-expert-preview/README.md) |
-| 原创小游戏体验设计与制作 | `game-production-expert-preview` | 3.2.0 | 2026-12-17 21:29 | 4412.1 KB | 企业更新包已本地校验，未代为上传或提审 | [企业账号下载](experts/game-production-expert-preview/game-production-expert-preview-3.2.0-企业账号.zip) · [使用与测试](experts/game-production-expert-preview/README.md) |
+| 原创小游戏体验设计与制作 | `game-production-expert` | 3.2.0 | 2026-12-17 21:41 | 4409.1 KB | 企业版原资产标识已校正，待后台重新上传验证 | [企业账号下载](experts/game-production-expert-preview/game-production-expert-3.2.0-企业账号.zip) · [使用与测试](experts/game-production-expert-preview/README.md) |
 | 办公文件交付验收官 | `office-handoff-auditor` | 1.0.0 | 2026-12-16 07:28 | 35.2 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip) · [使用与测试](experts/office-handoff-auditor/README.md) · [验收](tools/qa/office-handoff-auditor/README.md) · [上架资料](tools/listing/office-handoff-auditor.md) |
 | 需求梳理 · 拆解 · 推进 · 代办 | `requirement-companion` | 1.4.0 | 2026-12-13 14:37 | 164.9 KB | 待提报 | [下载](experts/requirement-companion/requirement-companion-1.4.0.zip) · [使用与测试](experts/requirement-companion/README.md) |
 | 供应商报价复核官 | `supplier-quote-reviewer` | 1.0.0 | 2026-12-16 07:40 | 28.5 KB | 本地自测通过；WorkBuddy 桌面未测；未提审/未发布 | [下载](experts/supplier-quote-reviewer/supplier-quote-reviewer-1.0.0.zip) · [使用与测试](experts/supplier-quote-reviewer/README.md) · [验收](tools/qa/supplier-quote-reviewer/README.md) · [上架资料](tools/listing/supplier-quote-reviewer.md) |

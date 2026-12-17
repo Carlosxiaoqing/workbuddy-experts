@@ -154,7 +154,7 @@ def render_readme(index):
 四条硬规则：
 
 1. **顶层只允许 `experts/` 和 `skills/` 两个资产大类**，专家与 Skill 不混放。
-2. **每个资产独占一个子目录**，目录名 = 包内 `plugin.json` 的 `name`（slug），**不随版本变化**。
+2. **每个资产独占一个子目录**，目录名使用主条目的 slug，同一专家的账号包可分别使用平台登记的 `name`，**不随版本变化**。
 3. **每个资产子目录内有当前版本 ZIP 和同级 README.md**，旧 ZIP 交给 git 历史，不在工作区堆叠。
 4. **根目录禁止直接放 zip**。所有包都必须落在 `experts/<slug>/` 或 `skills/<slug>/` 下。
 
@@ -254,20 +254,25 @@ def cmd_sync(args, index):
         sys.exit("[x] 包里 name / version 缺失，无法归档")
 
     bucket_items = index.get(bucket, [])
-    root_entry = next((e for e in bucket_items if e["slug"] == slug), None)
+    # The archive directory follows the parent entry. Each account keeps its platform name.
+    root_entry = next((e for e in bucket_items
+                       if any(row["slug"] == slug for row in account_packages([e]))), None)
+    directory_slug = root_entry["slug"] if root_entry else slug
     old = root_entry
     suffix = ""
     if root_entry and (root_entry.get("variants") or root_entry.get("account")):
         old = next((e for e in account_packages([root_entry]) if e["account"] == args.account), None)
         if old is None:
             sys.exit("[x] 请用 --account personal 或 --account enterprise 指定要更新的账号")
-        if plugin.get("name") != slug or plugin.get("profession", {}).get("zh") != old["profession_zh"]:
+        if (slug not in (directory_slug, old["slug"]) or plugin.get("name") != old["slug"]
+                or plugin.get("profession", {}).get("zh") != old["profession_zh"]):
             sys.exit("[x] 专家标识或职业头衔与目标账号不符，未替换任何文件")
+        slug = old["slug"]
         suffix = "-" + account_label(old)
     elif args.account:
         sys.exit("[x] 该资产没有登记账号版本")
 
-    dst_dir = os.path.join(ROOT, bucket, slug)
+    dst_dir = os.path.join(ROOT, bucket, directory_slug)
     os.makedirs(dst_dir, exist_ok=True)
 
     dst_name = f"{slug}-{version}{suffix}.zip"
@@ -304,7 +309,7 @@ def cmd_sync(args, index):
         "version": version,
         "packaged_at": packaged_at,
         "packaged_at_human": packaged_human,
-        "file": f"{bucket}/{slug}/{dst_name}",
+        "file": f"{bucket}/{directory_slug}/{dst_name}",
         "size_bytes": size,
         "size_human": fmt_size(size),
         "sha256": sha256_of(dst),

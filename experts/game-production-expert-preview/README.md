@@ -4,10 +4,10 @@
 
 | 账号 | 专家职业头衔 | 更新包 |
 |---|---|---|
-| 企业账号 | 原创小游戏体验设计与制作 | [下载企业账号 3.2.0](game-production-expert-preview-3.2.0-企业账号.zip) |
+| 企业账号 | 原创小游戏体验设计与制作 | [下载企业账号 3.2.0](game-production-expert-3.2.0-企业账号.zip) |
 | 个人账号 | 小游戏策划与开发 | [下载个人账号 3.2.0](game-production-expert-preview-3.2.0-个人账号.zip) |
 
-企业账号请进入已有的「原创小游戏体验设计与制作」专家，选择更新版本，并在确认页核对原专家 ID。两份包共享内部标识，建议分目录测试。账号标识只写入下载文件名和仓库清单。包内只在 plugin.json 与 Agent 定义的中文职业头衔处有区别。
+企业账号请进入已有的「原创小游戏体验设计与制作」专家，选择更新版本，并在确认页核对原专家 ID。企业版的 `plugin.json` 必须使用原资产标识 `game-production-expert`。个人版使用 `game-production-expert-preview`。请按账号选择对应包，仅重命名 ZIP 无法切换资产标识。
 
 [查看实际画面、运行视频与验收记录](../../tools/qa/game-production-expert-preview/README.md)
 
@@ -54,7 +54,7 @@
 
 ## 本地验收
 
-从仓库根目录执行。以下以个人账号为例，测试企业包时将文件名中的「个人账号」改成「企业账号」。建议 Python 3.10+ 和 Node.js 22.12+。素材检查需要 Pillow。浏览器测试需要 Playwright 或 playwright-core 和 Chromium（可设置 CHROMIUM_PATH）。解压目录与 QA 输出目录请选择未使用的路径。执行代码前请核对来源和 ZIP 指纹。
+从仓库根目录执行。以下以个人账号为例，验收企业包时使用 `game-production-expert-3.2.0-企业账号.zip`，解压后的技能目录为 `../game-qa-320/game-production-expert/skills/game-production-expert`。建议 Python 3.10+ 和 Node.js 22.12+。素材检查需要 Pillow。浏览器测试需要 Playwright 或 playwright-core 和 Chromium（可设置 CHROMIUM_PATH）。解压目录与 QA 输出目录请选择未使用的路径。执行代码前请核对来源和 ZIP 指纹。
 
 ```sh
 python3 -I -B tools/verify_asset_readmes.py

@@ -27,12 +27,12 @@ def verify():
         if len(group)!=len(labels) or {r.get("account") for r in group}!=set(labels):
             raise ValueError(f"{asset['slug']} 的账号标识缺失或重复")
         for r in group:
-            expected=f"{asset['slug']}-{r['version']}-{labels[r['account']]}.zip"
+            expected=f"{r['slug']}-{r['version']}-{labels[r['account']]}.zip"
             if Path(r["file"]).name!=expected or Path(r["file"]).parent!=Path(asset["file"]).parent:
                 raise ValueError(f"账号路径不符 {r['file']}")
             with zipfile.ZipFile(ROOT/r["file"]) as z:
-                meta=json.loads(z.read(asset["slug"]+"/.codebuddy-plugin/plugin.json"))
-                if (meta["name"],meta["version"],meta["profession"]["zh"])!=(asset["slug"],r["version"],r["profession_zh"]):
+                meta=json.loads(z.read(r["slug"]+"/.codebuddy-plugin/plugin.json"))
+                if (meta["name"],meta["version"],meta["profession"]["zh"])!=(r["slug"],r["version"],r["profession_zh"]):
                     raise ValueError(f"账号包信息不符 {r['file']}")
     found={p.relative_to(ROOT).as_posix() for model in ("experts","skills") for p in (ROOT/model).rglob("*.zip")}
     indexed={e["file"] for e in rows}

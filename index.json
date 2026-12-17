@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:29:43+00:00",
+  "updated_at": "2026-12-17T21:41:55+00:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -41,19 +41,19 @@
       "account": "personal",
       "variants": [
         {
-          "slug": "game-production-expert-preview",
+          "slug": "game-production-expert",
           "kind": "expert",
           "display_name_zh": "小游戏制作专家",
           "profession_zh": "原创小游戏体验设计与制作",
           "version": "3.2.0",
-          "packaged_at": "2026-12-17T21:29:43+00:00",
-          "packaged_at_human": "2026-12-17 21:29",
-          "file": "experts/game-production-expert-preview/game-production-expert-preview-3.2.0-企业账号.zip",
-          "size_bytes": 4518000,
-          "size_human": "4412.1 KB",
-          "sha256": "5683a4f7921e09e420a8739fa873b6f0b1fd688665821e25648bbf27e2f86f6c",
+          "packaged_at": "2026-12-17T21:41:55+00:00",
+          "packaged_at_human": "2026-12-17 21:41",
+          "file": "experts/game-production-expert-preview/game-production-expert-3.2.0-企业账号.zip",
+          "size_bytes": 4514931,
+          "size_human": "4409.1 KB",
+          "sha256": "0bc08f71d0213d94144131caa0875fdb60f08b083de88f9eea8563ff9fa3e953",
           "files_count": 190,
-          "status": "企业更新包已本地校验，未代为上传或提审",
+          "status": "企业版原资产标识已校正，待后台重新上传验证",
           "platform": {
             "target": "WorkBuddy 开放平台 · 专家",
             "category_id": "03-GameSpatial"
