@@ -1,6 +1,10 @@
 # 小游戏制作专家 · 3.2.0
 
-**Expert · [下载同目录 ZIP：game-production-expert-preview-3.2.0.zip](game-production-expert-preview-3.2.0.zip)**
+**当前版 [下载 3.2.0 专家 ZIP](game-production-expert-preview-3.2.0.zip)**　·　[查看实际画面、运行视频与验收记录](../../tools/qa/game-production-expert-preview/README.md)
+
+**暂留版 [下载 2.1.0 原包](https://raw.githubusercontent.com/Carlosxiaoqing/workbuddy-experts/df7f34b23fa31280b943c5075efeaa20fcaa21ff/experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip)**　·　[查看 2.1.0 原版说明](https://github.com/Carlosxiaoqing/workbuddy-experts/blob/df7f34b23fa31280b943c5075efeaa20fcaa21ff/experts/game-production-expert-preview/README.md)
+
+2.1.0 已通过 Git 标签 `expert/game-production-expert-preview-2.1.0` 保留。旧版 ZIP 的 SHA-256 为 `e5a9932429b20688e9f287a6daeefa421d1d0a297a75f4736053a902d91e1bb1`。切换版本前请备份工程和存档，建议分别在新目录中验证。
 
 **解决什么**　从一句创意到可玩的原创小游戏，先验证一局的乐趣与规则，再完善画面、交互、内容和测试。支持新建、继续修改、纯策划和试玩评估。
 
