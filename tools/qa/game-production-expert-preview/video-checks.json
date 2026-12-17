@@ -1,0 +1,20 @@
+{
+  "remade.mp4": {
+    "seconds": "72.000000",
+    "frames": "1728",
+    "width": 584,
+    "height": 1266,
+    "audio": "aac",
+    "dBFS": -21.5,
+    "hash": "834606401464d9608e3a7f05f56f315f8b76e7dc1ad3a263ee35f306f959d457"
+  },
+  "new.mp4": {
+    "seconds": "72.000000",
+    "frames": "1728",
+    "width": 584,
+    "height": 1266,
+    "audio": "aac",
+    "dBFS": -20.5,
+    "hash": "6ef4c0a6d494aaf26a1a3e5d4b4581908481124b7601d09a97873a3ce63044c0"
+  }
+}
