@@ -2,7 +2,7 @@
 
 一个人维护多个专家和 Skill 之后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
 
-这个仓库只解决一件事：**每个资产永远只有一份「当前版本」**，旧版本交给 git 历史。
+这个仓库只解决一件事：**每个资产按账号保留一份当前版本**，旧版本交给 git 历史。
 
 ## 目录规范
 
@@ -28,6 +28,8 @@
 2. **每个资产独占一个子目录**，目录名 = 包内 `plugin.json` 的 `name`（slug），**不随版本变化**。
 3. **每个资产子目录内有当前版本 ZIP 和同级 README.md**，旧 ZIP 交给 git 历史，不在工作区堆叠。
 4. **根目录禁止直接放 zip**。所有包都必须落在 `experts/<slug>/` 或 `skills/<slug>/` 下。
+
+同一专家分账号交付时，文件名以 `-个人账号.zip` 或 `-企业账号.zip` 结尾。更新已登记的双账号包时，在同步命令中加 `--account personal` 或 `--account enterprise`，只替换对应账号的 ZIP。
 
 这样任何人都能靠路径直接判断一个文件是什么、属于谁、哪一版：`experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip` 一眼看完。
 
@@ -72,7 +74,8 @@ git push
 | A股盘后复盘解读师 | `ashare-daily-recap` | 1.2.0 | 2026-12-13 08:52 | 497.0 KB | 待提报 | [下载](experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip) · [使用与测试](experts/ashare-daily-recap/README.md) |
 | 项目决策汇报制作 | `decision-brief-deck` | 1.0.0 | 2026-12-16 11:12 | 16.3 KB | 本地自测通过；WorkBuddy 桌面未测；未提审/未发布 | [下载](experts/decision-brief-deck/decision-brief-deck-1.0.0.zip) · [使用与测试](experts/decision-brief-deck/README.md) · [验收](tools/qa/decision-brief-deck/README.md) · [上架资料](tools/listing/decision-brief-deck.md) |
 | 短视频数据复盘与剪辑指导 | `douyin-account-recut-coach` | 1.0.0 | 2026-12-17 07:37 | 28.7 KB | 本地自测通过；WorkBuddy 桌面未测；未提审/未发布 | [下载](experts/douyin-account-recut-coach/douyin-account-recut-coach-1.0.0.zip) · [使用与测试](experts/douyin-account-recut-coach/README.md) · [验收](tools/qa/douyin-account-recut-coach/README.md) · [上架资料](tools/listing/douyin-account-recut-coach.md) |
-| 小游戏策划与开发 | `game-production-expert-preview` | 3.2.0 | 2026-12-17 09:43 | 4412.1 KB | 本地验证，WorkBuddy 桌面未测，未提审或发布 | [下载](experts/game-production-expert-preview/game-production-expert-preview-3.2.0.zip) · [使用与测试](experts/game-production-expert-preview/README.md) · [验收](tools/qa/game-production-expert-preview/README.md) |
+| 小游戏策划与开发 | `game-production-expert-preview` | 3.2.0 | 2026-12-17 09:43 | 4412.1 KB | 本地验证，WorkBuddy 桌面未测，未提审或发布 | [个人账号下载](experts/game-production-expert-preview/game-production-expert-preview-3.2.0-个人账号.zip) · [使用与测试](experts/game-production-expert-preview/README.md) · [验收](tools/qa/game-production-expert-preview/README.md) |
+| 原创小游戏体验设计与制作 | `game-production-expert-preview` | 3.2.0 | 2026-12-17 21:29 | 4412.1 KB | 企业更新包已本地校验，未代为上传或提审 | [企业账号下载](experts/game-production-expert-preview/game-production-expert-preview-3.2.0-企业账号.zip) · [使用与测试](experts/game-production-expert-preview/README.md) |
 | 办公文件交付验收官 | `office-handoff-auditor` | 1.0.0 | 2026-12-16 07:28 | 35.2 KB | 本地自测通过；WorkBuddy 桌面待验收；未提审/未发布 | [下载](experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip) · [使用与测试](experts/office-handoff-auditor/README.md) · [验收](tools/qa/office-handoff-auditor/README.md) · [上架资料](tools/listing/office-handoff-auditor.md) |
 | 需求梳理 · 拆解 · 推进 · 代办 | `requirement-companion` | 1.4.0 | 2026-12-13 14:37 | 164.9 KB | 待提报 | [下载](experts/requirement-companion/requirement-companion-1.4.0.zip) · [使用与测试](experts/requirement-companion/README.md) |
 | 供应商报价复核官 | `supplier-quote-reviewer` | 1.0.0 | 2026-12-16 07:40 | 28.5 KB | 本地自测通过；WorkBuddy 桌面未测；未提审/未发布 | [下载](experts/supplier-quote-reviewer/supplier-quote-reviewer-1.0.0.zip) · [使用与测试](experts/supplier-quote-reviewer/README.md) · [验收](tools/qa/supplier-quote-reviewer/README.md) · [上架资料](tools/listing/supplier-quote-reviewer.md) |

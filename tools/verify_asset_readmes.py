@@ -15,18 +15,36 @@ SECTIONS=("导入与启用","直接复制的合成示例","本地验收","验证
 
 def verify():
     index=json.loads((ROOT/"index.json").read_text(encoding="utf-8"))
-    rows=index["experts"]+index["skills"]
+    assets=index["experts"]+index["skills"]
+    rows=[row for asset in assets for row in [asset, *asset.get("variants", [])]]
+    if len({Path(a["file"]).parent for a in assets})!=len(assets):
+        raise ValueError("不同资产不能共用一个目录")
+    for asset in assets:
+        if not asset.get("variants"):
+            continue
+        group=[asset,*asset["variants"]]
+        labels={"personal":"个人账号","enterprise":"企业账号"}
+        if len(group)!=len(labels) or {r.get("account") for r in group}!=set(labels):
+            raise ValueError(f"{asset['slug']} 的账号标识缺失或重复")
+        for r in group:
+            expected=f"{asset['slug']}-{r['version']}-{labels[r['account']]}.zip"
+            if Path(r["file"]).name!=expected or Path(r["file"]).parent!=Path(asset["file"]).parent:
+                raise ValueError(f"账号路径不符 {r['file']}")
+            with zipfile.ZipFile(ROOT/r["file"]) as z:
+                meta=json.loads(z.read(asset["slug"]+"/.codebuddy-plugin/plugin.json"))
+                if (meta["name"],meta["version"],meta["profession"]["zh"])!=(asset["slug"],r["version"],r["profession_zh"]):
+                    raise ValueError(f"账号包信息不符 {r['file']}")
     found={p.relative_to(ROOT).as_posix() for model in ("experts","skills") for p in (ROOT/model).rglob("*.zip")}
     indexed={e["file"] for e in rows}
     if found!=indexed or len(rows)!=len(indexed):
         raise ValueError(f"ZIP/index 不一致：仅在资产目录 {sorted(found-indexed)}；仅在索引 {sorted(indexed-found)}")
-    readmes=[]
+    readmes=set()
     for row in rows:
         package=ROOT/row["file"]
         directory=package.parent
         readme=directory/"README.md"
-        if len(list(directory.glob("*.zip")))!=1 or not readme.is_file():
-            raise ValueError(f"{directory.relative_to(ROOT)} 需要一份当前 ZIP 和同级 README.md")
+        if not readme.is_file():
+            raise ValueError(f"{directory.relative_to(ROOT)} 缺少同级 README.md")
         if hashlib.sha256(package.read_bytes()).hexdigest()!=row["sha256"]:
             raise ValueError(f"{package.relative_to(ROOT)} 指纹不符")
         with zipfile.ZipFile(package) as z:
@@ -47,12 +65,12 @@ def verify():
             target=(directory/unquote(uri.path)).resolve()
             if ROOT not in target.parents or not target.exists():
                 raise ValueError(f"{readme.relative_to(ROOT)} 本地链接不存在或超出仓库：{candidate}")
-        readmes.append(readme.relative_to(ROOT).as_posix())
+        readmes.add(readme.relative_to(ROOT).as_posix())
     home=(ROOT/"README.md").read_text(encoding="utf-8")
     for r in readmes:
         if f"]({r})" not in home:
             raise ValueError(f"仓库首页没有链接 {r}")
-    return len(rows),len(index["experts"]),len(index["skills"])
+    return len(readmes),len(index["experts"]),len(index["skills"])
 
 
 if __name__=="__main__":

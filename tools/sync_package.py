@@ -12,6 +12,7 @@
     - 裸 Skill 包（无 plugin.json，只有 release.json）以 release.json 的 version 为版本真源，
       目录名必须用 --slug 指定。
     - 该子目录保留当前版本 ZIP 与同级 README.md，旧 ZIP 自动删除（git 历史仍在）。
+    - 已登记多账号的资产用 --account personal 或 --account enterprise 分别更新。
     - 版本号以包内 plugin.json 的 version 为准，不信文件名。
     - 根目录禁止直接放 zip。
 """
@@ -30,6 +31,17 @@ INDEX = os.path.join(ROOT, "index.json")
 README = os.path.join(ROOT, "README.md")
 
 KINDS = {"expert": "experts", "skill": "skills"}
+ACCOUNT_LABELS = {"personal": "个人账号", "enterprise": "企业账号"}
+
+
+def account_packages(items):
+    for item in sorted(items, key=lambda x: x["slug"]):
+        yield item
+        yield from item.get("variants", [])
+
+
+def account_label(item):
+    return ACCOUNT_LABELS.get(item.get("account"), "")
 
 
 def read_plugin_json(zip_path):
@@ -85,8 +97,8 @@ def render_table(items):
     if not items:
         return "| （暂无） | | | | | |"
     rows = []
-    for e in sorted(items, key=lambda x: x["slug"]):
-        link = f"[下载]({e['file']})"
+    for e in account_packages(items):
+        link = f"[{account_label(e)}下载]({e['file']})"
         local_guide = os.path.dirname(e["file"]) + "/README.md"
         if os.path.isfile(os.path.join(ROOT, local_guide)):
             link += f" · [使用与测试]({local_guide})"
@@ -119,7 +131,7 @@ def render_readme(index):
 
 一个人维护多个专家和 Skill 之后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
 
-这个仓库只解决一件事：**每个资产永远只有一份「当前版本」**，旧版本交给 git 历史。
+这个仓库只解决一件事：**每个资产按账号保留一份当前版本**，旧版本交给 git 历史。
 
 ## 目录规范
 
@@ -145,6 +157,8 @@ def render_readme(index):
 2. **每个资产独占一个子目录**，目录名 = 包内 `plugin.json` 的 `name`（slug），**不随版本变化**。
 3. **每个资产子目录内有当前版本 ZIP 和同级 README.md**，旧 ZIP 交给 git 历史，不在工作区堆叠。
 4. **根目录禁止直接放 zip**。所有包都必须落在 `experts/<slug>/` 或 `skills/<slug>/` 下。
+
+同一专家分账号交付时，文件名以 `-个人账号.zip` 或 `-企业账号.zip` 结尾。更新已登记的双账号包时，在同步命令中加 `--account personal` 或 `--account enterprise`，只替换对应账号的 ZIP。
 
 这样任何人都能靠路径直接判断一个文件是什么、属于谁、哪一版：`experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip` 一眼看完。
 
@@ -217,10 +231,10 @@ shasum -a 256 experts/xhs-tool-promoter/xhs-tool-promoter-1.5.5.zip
 
 def cmd_list(index):
     for kind, bucket in KINDS.items():
-        items = index.get(bucket, [])
-        print(f"[{kind}] {len(items)} 个")
-        for e in sorted(items, key=lambda x: x["slug"]):
-            print(f"  {e['slug']:<26} {e['version']:<8} {e.get('size_human', ''):<10} {e.get('status', '')}")
+        items = list(account_packages(index.get(bucket, [])))
+        print(f"[{kind}] {len(items)} 个包")
+        for e in items:
+            print(f"  {e['slug']:<26} {account_label(e)}{e['version']:<8} {e.get('size_human', ''):<10} {e.get('status', '')}")
         if not items:
             print("  （空）")
 
@@ -239,23 +253,38 @@ def cmd_sync(args, index):
     if not slug or not version:
         sys.exit("[x] 包里 name / version 缺失，无法归档")
 
+    bucket_items = index.get(bucket, [])
+    root_entry = next((e for e in bucket_items if e["slug"] == slug), None)
+    old = root_entry
+    suffix = ""
+    if root_entry and (root_entry.get("variants") or root_entry.get("account")):
+        old = next((e for e in account_packages([root_entry]) if e["account"] == args.account), None)
+        if old is None:
+            sys.exit("[x] 请用 --account personal 或 --account enterprise 指定要更新的账号")
+        if plugin.get("name") != slug or plugin.get("profession", {}).get("zh") != old["profession_zh"]:
+            sys.exit("[x] 专家标识或职业头衔与目标账号不符，未替换任何文件")
+        suffix = "-" + account_label(old)
+    elif args.account:
+        sys.exit("[x] 该资产没有登记账号版本")
+
     dst_dir = os.path.join(ROOT, bucket, slug)
     os.makedirs(dst_dir, exist_ok=True)
 
+    dst_name = f"{slug}-{version}{suffix}.zip"
+    dst = os.path.join(dst_dir, dst_name)
+    if os.path.realpath(zip_path) != os.path.realpath(dst):
+        shutil.copy2(zip_path, dst)
     removed = []
     for fn in os.listdir(dst_dir):
         if not fn.endswith(".zip") or fn.startswith("."):
             continue
         old_path = os.path.join(dst_dir, fn)
-        # 源文件和目标可能是同一份（在仓库目录内原地重跑），此时不能先删
-        if os.path.realpath(old_path) == os.path.realpath(zip_path):
+        if suffix and fn != os.path.basename(old["file"]):
+            continue
+        if os.path.realpath(old_path) in (os.path.realpath(dst), os.path.realpath(zip_path)):
             continue
         os.remove(old_path)
         removed.append(fn)
-
-    dst_name = f"{slug}-{version}.zip"
-    dst = os.path.join(dst_dir, dst_name)
-    shutil.copy2(zip_path, dst)
 
     if args.packaged_at:
         packaged_at = args.packaged_at
@@ -287,8 +316,6 @@ def cmd_sync(args, index):
         },
     }
 
-    bucket_items = index.get(bucket, [])
-    old = next((e for e in bucket_items if e["slug"] == slug), None)
     if old and isinstance(old.get("platform"), dict):
         merged = dict(old["platform"])
         merged.update(entry["platform"])
@@ -296,7 +323,11 @@ def cmd_sync(args, index):
     if old and old.get("notes"):
         entry["notes"] = old["notes"]
 
-    index[bucket] = [e for e in bucket_items if e["slug"] != slug] + [entry]
+    if suffix:
+        # 保留账号标记、其他账号的版本和历史包链接。
+        old.update(entry)
+    else:
+        index[bucket] = [e for e in bucket_items if e["slug"] != slug] + [entry]
     index["updated_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
 
     with open(INDEX, "w", encoding="utf-8") as f:
@@ -320,6 +351,7 @@ def main():
     ap = argparse.ArgumentParser(description="同步专家包 / Skill 包到版本库")
     ap.add_argument("--kind", choices=list(KINDS), default="expert", help="资产类型，默认 expert")
     ap.add_argument("--slug", help="目录名，省略则取包内 plugin.json 的 name")
+    ap.add_argument("--account", choices=ACCOUNT_LABELS, help="双账号资产的目标账号")
     ap.add_argument("--zip", help="待归档的 ZIP 路径")
     ap.add_argument("--status", help="状态，默认 待提报")
     ap.add_argument("--packaged-at", help="打包时间 ISO 8601，默认取 zip 修改时间")

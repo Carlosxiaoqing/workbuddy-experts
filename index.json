@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-17T10:09:49+00:00",
+  "updated_at": "2026-12-17T21:29:43+00:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
     "zip_naming": "<slug>-<version>.zip",
     "source_of_truth": "plugin.json 里的 version 字段",
-    "history": "旧版本不保留文件，靠 git log / git show <commit>:<path> 取回"
+    "history": "旧版本不保留文件，靠 git log / git show <commit>:<path> 取回",
+    "account_zip_naming": "<slug>-<version>-<个人账号或企业账号>.zip"
   },
   "experts": [
     {
@@ -16,7 +17,7 @@
       "version": "3.2.0",
       "packaged_at": "2026-12-17T09:43:50+00:00",
       "packaged_at_human": "2026-12-17 09:43",
-      "file": "experts/game-production-expert-preview/game-production-expert-preview-3.2.0.zip",
+      "file": "experts/game-production-expert-preview/game-production-expert-preview-3.2.0-个人账号.zip",
       "size_bytes": 4517993,
       "size_human": "4412.1 KB",
       "sha256": "2db28ef65cb7bff6fca98d2535d322cab4d7064b0cca9d34434da880a7fc6bfd",
@@ -36,7 +37,30 @@
           "sha256": "e5a9932429b20688e9f287a6daeefa421d1d0a297a75f4736053a902d91e1bb1",
           "size_bytes": 197695
         }
-      }
+      },
+      "account": "personal",
+      "variants": [
+        {
+          "slug": "game-production-expert-preview",
+          "kind": "expert",
+          "display_name_zh": "小游戏制作专家",
+          "profession_zh": "原创小游戏体验设计与制作",
+          "version": "3.2.0",
+          "packaged_at": "2026-12-17T21:29:43+00:00",
+          "packaged_at_human": "2026-12-17 21:29",
+          "file": "experts/game-production-expert-preview/game-production-expert-preview-3.2.0-企业账号.zip",
+          "size_bytes": 4518000,
+          "size_human": "4412.1 KB",
+          "sha256": "5683a4f7921e09e420a8739fa873b6f0b1fd688665821e25648bbf27e2f86f6c",
+          "files_count": 190,
+          "status": "企业更新包已本地校验，未代为上传或提审",
+          "platform": {
+            "target": "WorkBuddy 开放平台 · 专家",
+            "category_id": "03-GameSpatial"
+          },
+          "account": "enterprise"
+        }
+      ]
     },
     {
       "slug": "xhs-tool-promoter",
