@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:48:25+09:00",
+  "updated_at": "2026-12-17T08:16:46+00:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -8,25 +8,6 @@
     "history": "旧版本不保留文件，靠 git log / git show <commit>:<path> 取回"
   },
   "experts": [
-    {
-      "slug": "game-production-expert-preview",
-      "kind": "expert",
-      "display_name_zh": "小游戏制作专家",
-      "profession_zh": "小游戏设计与开发",
-      "version": "2.1.0",
-      "packaged_at": "2026-12-12T20:37:59+08:00",
-      "packaged_at_human": "2026-12-12 20:37",
-      "file": "experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip",
-      "size_bytes": 197695,
-      "size_human": "193.1 KB",
-      "sha256": "e5a9932429b20688e9f287a6daeefa421d1d0a297a75f4736053a902d91e1bb1",
-      "files_count": 63,
-      "status": "待提报",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · 专家",
-        "category_id": "03-GameSpatial"
-      }
-    },
     {
       "slug": "xhs-tool-promoter",
       "kind": "expert",
@@ -256,6 +237,25 @@
           "marketplace": "not_submitted_not_published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      }
+    },
+    {
+      "slug": "game-production-expert-preview",
+      "kind": "expert",
+      "display_name_zh": "小游戏制作专家",
+      "profession_zh": "小游戏设计与开发",
+      "version": "3.0.0",
+      "packaged_at": "2026-12-17T08:16:34+00:00",
+      "packaged_at_human": "2026-12-17 08:16",
+      "file": "experts/game-production-expert-preview/game-production-expert-preview-3.0.0.zip",
+      "size_bytes": 280018,
+      "size_human": "273.5 KB",
+      "sha256": "0dc3a0dc764bca5e6c7a97347b1824d7f514e7bc83bb59f1217e6456947f849a",
+      "files_count": 110,
+      "status": "本地验证；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "03-GameSpatial"
       }
     }
   ],
