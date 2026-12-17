@@ -78,7 +78,7 @@
 
 ### 文件 SHA-256
 
-- game-production-expert-preview-3.2.0.zip　`1f96fcb92666561214578d00f7f2534a7cdbec6e0c7de12f2806c7aa385fc33b`
+- game-production-expert-preview-3.2.0.zip　`2db28ef65cb7bff6fca98d2535d322cab4d7064b0cca9d34434da880a7fc6bfd`
 - remade.jpg　`f26733090bd5e5623db92b13d8f2793e93613edef2729e5fb185651930e4afa3`
 - new.jpg　`1badde1471420af2f0e736a7503b82467c69a3bde85ad0feaa87e053952a4717`
 - backgrounds.jpg　`dba0477f4e18f84289e88316eb9e66f2c70534a35faea1d13927db585210578a`
