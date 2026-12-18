@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T07:15:50+00:00",
+  "updated_at": "2026-12-18T07:17:46+00:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -298,15 +298,15 @@
       "kind": "expert",
       "display_name_zh": "PPT制作专家",
       "profession_zh": "PPT 演示设计师",
-      "version": "1.1.5",
-      "packaged_at": "2026-12-18T11:06:52",
-      "packaged_at_human": "2026-12-18 11:06",
-      "file": "experts/ppt-studio-nqvexa/ppt-studio-nqvexa-1.1.5-个人账号.zip",
-      "size_bytes": 14851873,
-      "size_human": "14503.8 KB",
-      "sha256": "71c80b7d523dd9b0ecdf0851a6d281201c100ece0983ebd01fe17255481be235",
+      "version": "1.1.6",
+      "packaged_at": "2026-12-18T15:17:35+08:00",
+      "packaged_at_human": "2026-12-18 15:17",
+      "file": "experts/ppt-studio-nqvexa/ppt-studio-nqvexa-1.1.6-个人账号.zip",
+      "size_bytes": 14848404,
+      "size_human": "14500.4 KB",
+      "sha256": "7056486ef3383ae31c066e29ac280636c66b754ce38bd449aec7cfd1a0af4cc5",
       "files_count": 417,
-      "status": "包内指纹校验通过，WorkBuddy 桌面未测",
+      "status": "技能链接与包内指纹校验通过，WorkBuddy 桌面未测，待提报",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "06-ContentCreative"

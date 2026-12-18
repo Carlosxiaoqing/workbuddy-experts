@@ -67,7 +67,7 @@ def verify():
         if hashlib.sha256(package.read_bytes()).hexdigest()!=row["sha256"]:
             raise ValueError(f"{package.relative_to(ROOT)} 指纹不符")
         with zipfile.ZipFile(package) as z:
-            if row["slug"] == "ppt-design-krvxta":
+            if row["slug"] in ("ppt-design-krvxta", "ppt-studio-nqvexa"):
                 verify_skill_links(z)
             if z.testzip() is not None:
                 raise ValueError(f"{package.relative_to(ROOT)} ZIP 完整性校验不通过")
