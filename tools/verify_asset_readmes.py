@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import posixpath
 import sys
 import zipfile
 from pathlib import Path
@@ -11,6 +12,24 @@ from urllib.parse import unquote, urlsplit
 
 ROOT=Path(__file__).resolve().parent.parent
 SECTIONS=("导入与启用","直接复制的合成示例","本地验收","验证范围","上架资料")
+
+
+def verify_skill_links(z):
+    """Resolve inline Markdown links from each SKILL.md, including nested engines."""
+    names = set(z.namelist())
+    missing = []
+    for name in sorted(names):
+        if posixpath.basename(name) != "SKILL.md":
+            continue
+        for link in re.findall(r"\[[^\]\n]*\]\(([^()\n]+)\)", z.read(name).decode("utf-8")):
+            uri = urlsplit(link)
+            if uri.scheme or uri.netloc or not uri.path:
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(uri.path)))
+            if target not in names:
+                missing.append(f"{name} → {link}")
+    if missing:
+        raise ValueError(f"{z.filename} 缺少 {len(missing)} 项技能引用：" + "、".join(missing))
 
 
 def verify():
@@ -48,6 +67,8 @@ def verify():
         if hashlib.sha256(package.read_bytes()).hexdigest()!=row["sha256"]:
             raise ValueError(f"{package.relative_to(ROOT)} 指纹不符")
         with zipfile.ZipFile(package) as z:
+            if row["slug"] == "ppt-design-krvxta":
+                verify_skill_links(z)
             if z.testzip() is not None:
                 raise ValueError(f"{package.relative_to(ROOT)} ZIP 完整性校验不通过")
         text=readme.read_text(encoding="utf-8")
