@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:44:22+09:00",
+  "updated_at": "2026-12-18T03:15:32+00:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -292,6 +292,48 @@
           "listing_metadata": "prepared_backend_unverified"
         }
       }
+    },
+    {
+      "slug": "ppt-studio-nqvexa",
+      "kind": "expert",
+      "display_name_zh": "PPT制作专家",
+      "profession_zh": "PPT 演示设计师",
+      "version": "1.1.5",
+      "packaged_at": "2026-12-18T11:06:52",
+      "packaged_at_human": "2026-12-18 11:06",
+      "file": "experts/ppt-studio-nqvexa/ppt-studio-nqvexa-1.1.5-个人账号.zip",
+      "size_bytes": 14851873,
+      "size_human": "14503.8 KB",
+      "sha256": "71c80b7d523dd9b0ecdf0851a6d281201c100ece0983ebd01fe17255481be235",
+      "files_count": 417,
+      "status": "包内指纹校验通过，WorkBuddy 桌面未测",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "06-ContentCreative"
+      },
+      "account": "personal",
+      "variants": [
+        {
+          "slug": "ppt-design-krvxta",
+          "kind": "expert",
+          "display_name_zh": "PPT设计助手",
+          "profession_zh": "PPT全场景创意设计师",
+          "version": "1.1.11",
+          "packaged_at": "2026-12-18T11:06:58",
+          "packaged_at_human": "2026-12-18 11:06",
+          "file": "experts/ppt-studio-nqvexa/ppt-design-krvxta-1.1.11-企业账号.zip",
+          "size_bytes": 14890661,
+          "size_human": "14541.7 KB",
+          "sha256": "e1dde2990f5aa163569b822a7e216a3f72c3a808e6eba75dc96ce71a93110d83",
+          "files_count": 417,
+          "status": "包内指纹校验通过，WorkBuddy 桌面未测",
+          "platform": {
+            "target": "WorkBuddy 开放平台 · 专家",
+            "category_id": "06-ContentCreative"
+          },
+          "account": "enterprise"
+        }
+      ]
     }
   ],
   "skills": [
