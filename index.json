@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:41:55+00:00",
+  "updated_at": "2026-12-18T11:44:22+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -631,6 +631,35 @@
       "notes": {
         "guide": "tools/qa/eml-evidence-index/README.md",
         "listing": "tools/listing/eml-evidence-index.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "subtitle-handoff-preflight",
+      "kind": "skill",
+      "display_name_zh": "字幕交付预检",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-18T11:44:22+09:00",
+      "packaged_at_human": "2026-12-18 11:44",
+      "file": "skills/subtitle-handoff-preflight/subtitle-handoff-preflight-1.0.0.zip",
+      "size_bytes": 12573,
+      "size_human": "12.3 KB",
+      "sha256": "20a01365795487c79d14e8922ef9bdf86bfb5db7d665ff37756c1ed39a86c049",
+      "files_count": 7,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/subtitle-handoff-preflight/README.md",
+        "listing": "tools/listing/subtitle-handoff-preflight.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",

@@ -1,0 +1,15 @@
+WEBVTT
+
+NOTE 合成时间轴，不是实际配音。
+
+source-a
+00:00.000 --> 00:01.800
+Start with the result.
+
+source-b
+00:02.000 --> 00:03.300 align:start
+Compare the before and after.
+
+source-c
+00:04.000 --> 00:06.500
+Keep the matching timecodes.
