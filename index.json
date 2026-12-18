@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T03:15:32+00:00",
+  "updated_at": "2026-12-18T07:15:50+00:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -318,15 +318,15 @@
           "kind": "expert",
           "display_name_zh": "PPT设计助手",
           "profession_zh": "PPT全场景创意设计师",
-          "version": "1.1.11",
-          "packaged_at": "2026-12-18T11:06:58",
-          "packaged_at_human": "2026-12-18 11:06",
-          "file": "experts/ppt-studio-nqvexa/ppt-design-krvxta-1.1.11-企业账号.zip",
-          "size_bytes": 14890661,
-          "size_human": "14541.7 KB",
-          "sha256": "e1dde2990f5aa163569b822a7e216a3f72c3a808e6eba75dc96ce71a93110d83",
+          "version": "1.1.12",
+          "packaged_at": "2026-12-18T15:15:37+08:00",
+          "packaged_at_human": "2026-12-18 15:15",
+          "file": "experts/ppt-studio-nqvexa/ppt-design-krvxta-1.1.12-企业账号.zip",
+          "size_bytes": 14887197,
+          "size_human": "14538.3 KB",
+          "sha256": "99b9f33cb545b94e80de0630ab427af59445032bd0c97fbff204f61995a2e4be",
           "files_count": 417,
-          "status": "包内指纹校验通过，WorkBuddy 桌面未测",
+          "status": "技能链接与包内指纹校验通过，WorkBuddy 桌面未测，待复审",
           "platform": {
             "target": "WorkBuddy 开放平台 · 专家",
             "category_id": "06-ContentCreative"
