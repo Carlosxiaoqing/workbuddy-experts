@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "overall": "needs_fix",
+  "synthetic_demo": false,
+  "tracks": [
+    {
+      "track": "target",
+      "format": "srt",
+      "sha256": "e7627e278491281751ccac23911c50b9470cc2014a63077787a3a0d7eeae27ea",
+      "cue_count": 3,
+      "structural_complete": false,
+      "timebase": "local",
+      "last_end_ms": 9000,
+      "issues": [
+        {
+          "code": "fast_reading",
+          "severity": "review",
+          "line": 2,
+          "cue": 1,
+          "observed_cps": "33.33"
+        },
+        {
+          "code": "wide_line",
+          "severity": "review",
+          "line": 2,
+          "cue": 1,
+          "estimated_cells": 80
+        },
+        {
+          "code": "end_not_after_start",
+          "severity": "error",
+          "line": 10,
+          "cue": 3
+        },
+        {
+          "code": "beyond_media",
+          "severity": "error",
+          "line": 14,
+          "cue": 4,
+          "end_ms": 9000
+        },
+        {
+          "code": "overlap_review",
+          "severity": "review",
+          "line": 6,
+          "cue": 2,
+          "other_cue": 1,
+          "overlap_ms": 200
+        }
+      ],
+      "issue_totals": {
+        "error": 2,
+        "review": 3
+      },
+      "omitted_issues": 0,
+      "state": "needs_fix"
+    }
+  ],
+  "comparison": null,
+  "limits": {
+    "media_duration_ms_supplied": 8000,
+    "max_cps": "20",
+    "max_line_cells": 42,
+    "max_visible_lines": 2,
+    "gap_review_ms": 0
+  }
+}

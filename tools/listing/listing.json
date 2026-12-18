@@ -673,6 +673,56 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "7c1ddc332bba80c47dd2f0a0c769d065dd0393bdf95a45f6aa923e3db13e845f"
+    },
+    {
+      "slug": "subtitle-handoff-preflight",
+      "kind": "skill",
+      "short": "只读检查 SRT、WebVTT 时间轴、重叠和可读性；明确两轨逐条对应后，定位时间码偏移。",
+      "long": "在交付 SRT 或 WebVTT 字幕前，按原件指纹和行号发现时间倒序、重叠、抄错时间格式、空条目、文字过挤或已知视频时长外的 cue。两个语言版本明确同切分时分别比较起止偏移，不自动猜配对或修改。只输出本地检查报告，不读视频、不上传或认定平台验收。",
+      "roles": [
+        "视频剪辑",
+        "字幕译者",
+        "内容运营"
+      ],
+      "industry": "短视频、课程制作、企业培训、字幕本地化",
+      "triggers": [
+        "字幕交付预检",
+        "查双轨偏移",
+        "报字幕重叠与读速"
+      ],
+      "examples": [
+        "跑内置合成字幕，核对待交付轨和参考轨的时间差，不修改文件。",
+        "只检查指定 SRT，成片长 8000 毫秒，列出倒序、重叠和超长行。",
+        "这两份字幕由同一切分翻译，按条比较开始和结束偏移，不自动修正。"
+      ],
+      "inputs": "1 个明确指定的本地 UTF-8 SRT/WebVTT，可另附 1 个参考轨和已知成片时长。",
+      "outputs": "本地 report.md 和 report.json，按条和行号列时间、可读性与可比偏移。",
+      "scope": "只读明确字幕文件，只写新目录。无第三方依赖、不改稿、不打开媒体或连接器、不上传或发布。",
+      "cases": 40,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "字幕交付预检",
+        "en": "Subtitle Handoff Preflight"
+      },
+      "package_display_short_zh": "只读检查 SRT、WebVTT 时间轴、重叠和可读性；明确两轨逐条对应后，定位时间码偏移。",
+      "package_file": "skills/subtitle-handoff-preflight/subtitle-handoff-preflight-1.0.0.zip",
+      "qa_guide": "tools/qa/subtitle-handoff-preflight/README.md",
+      "icon_path": "tools/listing/assets/subtitle-handoff-preflight.png",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "20a01365795487c79d14e8922ef9bdf86bfb5db7d665ff37756c1ed39a86c049"
     }
   ]
 }
