@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "demo": true,
+  "workbooks": [
+    {
+      "id": "W001",
+      "sha256": "d20f22602e977003bfc802bfad33dd553aac8af7b3280434ca758deb8fa01031",
+      "total_sheet_objects": 3,
+      "inspected_worksheets": 3,
+      "not_fully_inspected": [],
+      "findings": [
+        {
+          "code": "external_relationships",
+          "location": "S001",
+          "count": 1,
+          "by_type": {
+            "hyperlink": 1
+          }
+        },
+        {
+          "code": "hidden_rows",
+          "location": "S001",
+          "count": 2,
+          "ranges": [
+            [
+              8,
+              9
+            ]
+          ],
+          "omitted_ranges": 0
+        },
+        {
+          "code": "hidden_columns",
+          "location": "S001",
+          "count": 3,
+          "ranges": [
+            [
+              "D",
+              "F"
+            ]
+          ],
+          "omitted_ranges": 0
+        },
+        {
+          "code": "external_hyperlinks",
+          "location": "S001",
+          "count": 1,
+          "cells": [
+            "B2"
+          ],
+          "omitted_cells": 0
+        },
+        {
+          "code": "classic_notes",
+          "location": "S001",
+          "count": 1,
+          "cells": [
+            "C4"
+          ],
+          "omitted_cells": 0
+        },
+        {
+          "code": "hidden_sheet",
+          "location": "S002"
+        },
+        {
+          "code": "very_hidden_sheet",
+          "location": "S003"
+        }
+      ],
+      "final_state": "review"
+    }
+  ],
+  "limits": [
+    "只读相关结构；不提取、输出或重计算单元格值/公式，不打开或提示更新外链，不读取媒体、文档属性或数据缓存部件，不提取批注正文。",
+    "并非 Excel 文档检查器。不判断隐藏是故意还是异常，不鉴定恶意代码，不自动删除、改写、外发或认证结果。",
+    "输出含位置及原件指纹，仍需人工复核，不能当作已脱敏或允许外发。"
+  ]
+}
