@@ -18,6 +18,7 @@
 | 抖音账号复盘与剪辑教练 | 专家 | 38 项（含复测） | [douyin-account-recut-coach.md](douyin-account-recut-coach.md) |
 | 本地 EML 邮件清点 | Skill | 36 项 | [eml-evidence-index.md](eml-evidence-index.md) |
 | 字幕交付预检 | Skill | 40 项 | [subtitle-handoff-preflight.md](subtitle-handoff-preflight.md) |
+| Excel 发出前检查 | Skill | 36 项 | [xlsx-handoff-preflight.md](xlsx-handoff-preflight.md) |
 
 ## 两套类目不能混填
 

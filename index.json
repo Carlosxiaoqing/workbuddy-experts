@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T07:17:46+00:00",
+  "updated_at": "2026-12-19T11:29:19+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -702,6 +702,35 @@
       "notes": {
         "guide": "tools/qa/subtitle-handoff-preflight/README.md",
         "listing": "tools/listing/subtitle-handoff-preflight.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "xlsx-handoff-preflight",
+      "kind": "skill",
+      "display_name_zh": "Excel 发出前检查",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-19T11:29:19+09:00",
+      "packaged_at_human": "2026-12-19 11:29",
+      "file": "skills/xlsx-handoff-preflight/xlsx-handoff-preflight-1.0.0.zip",
+      "size_bytes": 18021,
+      "size_human": "17.6 KB",
+      "sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c",
+      "files_count": 5,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/xlsx-handoff-preflight/README.md",
+        "listing": "tools/listing/xlsx-handoff-preflight.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
