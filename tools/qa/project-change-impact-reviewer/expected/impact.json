@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "scope": "合成场景：项目结算模板交付小组，旧交接记录待补",
+  "source_sha256": "26a4deb9c216683027a3981cf631f682387f74e09694b8f0897fa1a2921fa30f",
+  "scope_health": "requires_review",
+  "changes": [
+    {
+      "task": "T-TEMPLATE",
+      "source": "S0",
+      "registered": true
+    }
+  ],
+  "counts": {
+    "direct": 1,
+    "indirect": 1,
+    "pending": 2
+  },
+  "records_downstream": [
+    {
+      "task": "T-EXPORT",
+      "role": "开发",
+      "state": "planned",
+      "classification": "direct",
+      "direction": "downstream",
+      "path": [
+        "T-TEMPLATE",
+        "T-EXPORT"
+      ],
+      "path_evidence": [
+        {
+          "prerequisite": "T-TEMPLATE",
+          "dependent": "T-EXPORT",
+          "kind": "confirmed",
+          "evidence": {
+            "confirmed": [
+              "S2"
+            ]
+          }
+        }
+      ],
+      "reason": "documented_confirmed_chain",
+      "review_next": "沿已登记路径与对应角色确认具体影响，不推算承诺日期"
+    },
+    {
+      "task": "T-QA",
+      "role": "质检",
+      "state": "frozen",
+      "classification": "indirect",
+      "direction": "downstream",
+      "path": [
+        "T-TEMPLATE",
+        "T-EXPORT",
+        "T-QA"
+      ],
+      "path_evidence": [
+        {
+          "prerequisite": "T-TEMPLATE",
+          "dependent": "T-EXPORT",
+          "kind": "confirmed",
+          "evidence": {
+            "confirmed": [
+              "S2"
+            ]
+          }
+        },
+        {
+          "prerequisite": "T-EXPORT",
+          "dependent": "T-QA",
+          "kind": "confirmed",
+          "evidence": {
+            "confirmed": [
+              "S3"
+            ]
+          }
+        }
+      ],
+      "reason": "documented_confirmed_chain",
+      "review_next": "先向冻结负责人确认；不自动改冻结状态"
+    },
+    {
+      "task": "T-GUIDE",
+      "role": "培训",
+      "state": "planned",
+      "classification": "pending",
+      "direction": "downstream",
+      "path": [
+        "T-TEMPLATE",
+        "T-GUIDE"
+      ],
+      "path_evidence": [
+        {
+          "prerequisite": "T-TEMPLATE",
+          "dependent": "T-GUIDE",
+          "kind": "pending",
+          "evidence": {
+            "pending": [
+              "S4"
+            ]
+          }
+        }
+      ],
+      "reason": "edge_pending_or_conflicting",
+      "review_next": "先核实依赖或闭环，不当成确认影响"
+    },
+    {
+      "task": "T-READY",
+      "role": "交付",
+      "state": "planned",
+      "classification": "pending",
+      "direction": "downstream",
+      "path": [
+        "T-TEMPLATE",
+        "T-GUIDE",
+        "T-READY"
+      ],
+      "path_evidence": [
+        {
+          "prerequisite": "T-TEMPLATE",
+          "dependent": "T-GUIDE",
+          "kind": "pending",
+          "evidence": {
+            "pending": [
+              "S4"
+            ]
+          }
+        },
+        {
+          "prerequisite": "T-GUIDE",
+          "dependent": "T-READY",
+          "kind": "confirmed",
+          "evidence": {
+            "confirmed": [
+              "S5"
+            ]
+          }
+        }
+      ],
+      "reason": "edge_pending_or_conflicting",
+      "review_next": "先核实依赖或闭环，不当成确认影响"
+    }
+  ],
+  "upstream_context_only": {
+    "T-TEMPLATE": [
+      {
+        "task": "T-SCOPE",
+        "relation": "confirmed",
+        "evidence": {
+          "confirmed": [
+            "S1"
+          ]
+        }
+      }
+    ]
+  },
+  "not_reached_in_documented_graph": [
+    "T-ARCHIVE",
+    "T-SCOPE"
+  ],
+  "unknowns": {
+    "flags": [
+      "inventory_not_confirmed",
+      "unregistered_task_refs",
+      "unconfirmed_outgoing_coverage",
+      "possible_not_confirmed"
+    ],
+    "scope_claim": false,
+    "unknown_changes": [],
+    "unregistered_task_refs": [
+      {
+        "prerequisite": "T-TEMPLATE",
+        "dependent": "T-LEGACY",
+        "kind": "pending",
+        "evidence": {
+          "pending": [
+            "S6"
+          ]
+        }
+      }
+    ],
+    "unknown_outgoing_on_reached": [
+      "T-GUIDE"
+    ],
+    "conflicting_links": [],
+    "confirmed_cycles": [],
+    "all_cycles": []
+  },
+  "evidence_index": {
+    "S0": "合成变更记录第 1 条",
+    "S1": "合成依赖登记第 1 行",
+    "S2": "合成依赖登记第 2 行",
+    "S3": "合成依赖登记第 3 行",
+    "S4": "合成依赖登记第 4 行",
+    "S5": "合成依赖登记第 5 行",
+    "S6": "合成依赖登记第 6 行"
+  },
+  "limits": [
+    "结论只依已登记范围；未找到已知路径不能推断无影响。优先使用已确认无环路径。",
+    "上游只列起点直接前置，不认定它会改变。结果是变更评审草案，不是延期、成本、责任、审批或承诺。",
+    "只读输入、计算依赖，不代登录、改项目、通知、排期或上传。证据定位及角色仍应保持脱敏。"
+  ],
+  "synthetic_demo": true
+}

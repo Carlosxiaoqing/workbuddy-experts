@@ -773,6 +773,61 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c"
+    },
+    {
+      "slug": "project-change-impact-reviewer",
+      "kind": "expert",
+      "short": "用已确认的任务依赖梳理项目改动的直接与间接影响，列出证据路径和待核缺口，不改项目或自动排期。",
+      "long": "用已确认的脱敏项目台账核对一项改动。基于有方向的任务依赖，分别追溯确认的直接与间接下游、待核影响和上游条件，并列缺登记、冲突、循环和逐边来源。只生成本地报告，不改变真实任务、排期、人员或审批，不把无已知路径认成无影响。",
+      "roles": [
+        "项目负责人",
+        "交付",
+        "质检",
+        "项目运营"
+      ],
+      "industry": "跨行业项目交付、质量和工作协作",
+      "triggers": [
+        "项目变更影响",
+        "梳理上下游",
+        "这项修改谁需要复验"
+      ],
+      "examples": [
+        "跑内置项目台账，分开直接、间接和待核影响，给我每条依赖出处和评审清单。",
+        "用我确认的这份任务清单核对拟改项；不要把上游或没有登记的任务算成已确认受影响。",
+        "检查本轮变更是否有依赖冲突、循环或缺登记；只出本地清单，不修改任务和日期。"
+      ],
+      "inputs": "1 个明确指定且确认的本地脱敏任务依赖 JSON。",
+      "outputs": "本地影响核对 Markdown 与 JSON，按任务列已确认路径、待核与来源。",
+      "scope": "只读指定 JSON、写新目录；不登录服务、不动任务、日期或审批、不主动发消息。",
+      "cases": 36,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "项目变更影响核对专家",
+        "en": "Project Change Impact Reviewer"
+      },
+      "package_display_short_zh": "用已确认的任务依赖梳理项目改动的直接与间接影响，列出证据路径和待核缺口，不改项目或自动排期。",
+      "package_file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.0.0.zip",
+      "qa_guide": "tools/qa/project-change-impact-reviewer/README.md",
+      "icon_path": "tools/listing/assets/project-change-impact-reviewer.png",
+      "marketplace_tags": [
+        "项目变更",
+        "依赖影响",
+        "评审清单"
+      ],
+      "expert_category_id": "10-ProjectQuality",
+      "expert_category_name": "项目质量",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "e7beff414c4b0cb1bdbb4acc4eabdea413ba6266911d5589d0f8afc7d2f67587"
     }
   ]
 }
