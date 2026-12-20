@@ -19,6 +19,7 @@
 | 本地 EML 邮件清点 | Skill | 36 项 | [eml-evidence-index.md](eml-evidence-index.md) |
 | 字幕交付预检 | Skill | 40 项 | [subtitle-handoff-preflight.md](subtitle-handoff-preflight.md) |
 | Excel 发出前检查 | Skill | 36 项 | [xlsx-handoff-preflight.md](xlsx-handoff-preflight.md) |
+| 项目变更影响核对专家 | Expert | 36 项 | [project-change-impact-reviewer.md](project-change-impact-reviewer.md) |
 
 ## 两套类目不能混填
 

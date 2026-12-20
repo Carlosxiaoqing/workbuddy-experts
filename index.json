@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T11:29:19+09:00",
+  "updated_at": "2026-12-20T11:43:16+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -334,6 +334,35 @@
           "account": "enterprise"
         }
       ]
+    },
+    {
+      "slug": "project-change-impact-reviewer",
+      "kind": "expert",
+      "display_name_zh": "项目变更影响核对专家",
+      "profession_zh": "项目变更评审与依赖复核",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-20T11:43:16+09:00",
+      "packaged_at_human": "2026-12-20 11:43",
+      "file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.0.0.zip",
+      "size_bytes": 14320,
+      "size_human": "14.0 KB",
+      "sha256": "e7beff414c4b0cb1bdbb4acc4eabdea413ba6266911d5589d0f8afc7d2f67587",
+      "files_count": 8,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "guide": "tools/qa/project-change-impact-reviewer/README.md",
+        "listing": "tools/listing/project-change-impact-reviewer.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
     }
   ],
   "skills": [

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "scope": "合成场景：项目结算模板交付小组，旧交接记录待补",
+  "inventory_confirmed": false,
+  "tasks": [
+    {
+      "id": "T-SCOPE",
+      "label": "交付字段边界",
+      "role": "产品",
+      "state": "done",
+      "outgoing_confirmed": true
+    },
+    {
+      "id": "T-TEMPLATE",
+      "label": "合成结算模板",
+      "role": "项目运营",
+      "state": "active",
+      "outgoing_confirmed": true
+    },
+    {
+      "id": "T-EXPORT",
+      "label": "导出新模板报表",
+      "role": "开发",
+      "state": "planned",
+      "outgoing_confirmed": true
+    },
+    {
+      "id": "T-QA",
+      "label": "复核交付样例",
+      "role": "质检",
+      "state": "frozen",
+      "outgoing_confirmed": true
+    },
+    {
+      "id": "T-GUIDE",
+      "label": "编写内部说明",
+      "role": "培训",
+      "state": "planned",
+      "outgoing_confirmed": false
+    },
+    {
+      "id": "T-READY",
+      "label": "内部交接确认",
+      "role": "交付",
+      "state": "planned",
+      "outgoing_confirmed": true
+    },
+    {
+      "id": "T-ARCHIVE",
+      "label": "归档旧样例",
+      "role": "综合",
+      "state": "planned",
+      "outgoing_confirmed": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "S0",
+      "locator": "合成变更记录第 1 条"
+    },
+    {
+      "id": "S1",
+      "locator": "合成依赖登记第 1 行"
+    },
+    {
+      "id": "S2",
+      "locator": "合成依赖登记第 2 行"
+    },
+    {
+      "id": "S3",
+      "locator": "合成依赖登记第 3 行"
+    },
+    {
+      "id": "S4",
+      "locator": "合成依赖登记第 4 行"
+    },
+    {
+      "id": "S5",
+      "locator": "合成依赖登记第 5 行"
+    },
+    {
+      "id": "S6",
+      "locator": "合成依赖登记第 6 行"
+    }
+  ],
+  "changes": [
+    {
+      "task": "T-TEMPLATE",
+      "source": "S0"
+    }
+  ],
+  "dependencies": [
+    {
+      "prerequisite": "T-SCOPE",
+      "dependent": "T-TEMPLATE",
+      "kind": "confirmed",
+      "source": "S1"
+    },
+    {
+      "prerequisite": "T-TEMPLATE",
+      "dependent": "T-EXPORT",
+      "kind": "confirmed",
+      "source": "S2"
+    },
+    {
+      "prerequisite": "T-EXPORT",
+      "dependent": "T-QA",
+      "kind": "confirmed",
+      "source": "S3"
+    },
+    {
+      "prerequisite": "T-TEMPLATE",
+      "dependent": "T-GUIDE",
+      "kind": "pending",
+      "source": "S4"
+    },
+    {
+      "prerequisite": "T-GUIDE",
+      "dependent": "T-READY",
+      "kind": "confirmed",
+      "source": "S5"
+    },
+    {
+      "prerequisite": "T-TEMPLATE",
+      "dependent": "T-LEGACY",
+      "kind": "pending",
+      "source": "S6"
+    }
+  ]
+}
