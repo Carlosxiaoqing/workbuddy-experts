@@ -828,6 +828,59 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "e7beff414c4b0cb1bdbb4acc4eabdea413ba6266911d5589d0f8afc7d2f67587"
+    },
+    {
+      "slug": "pdf-handoff-preflight",
+      "kind": "skill",
+      "short": "在合同、报价或项目交接前，只读找出 PDF 附件标记、批注和疑似图像页，标明未检查范围。",
+      "long": "在合同、报价或项目 PDF 交接前，对明确点名的本地原件做第一遍结构预检：查看附件/关联文件声明、批注位置和疑似图像页，明确部分或未完成检查。只写本地 Markdown 与 JSON，不读取正文、打开附件或链接，不做 OCR、修改原件或外发，不能用作脱敏或安全证明。",
+      "roles": [
+        "项目资料经办",
+        "采购",
+        "行政",
+        "运营",
+        "交付"
+      ],
+      "industry": "跨行业 PDF 合同、报价、材料交付或寄送",
+      "triggers": [
+        "PDF 发出前检查",
+        "看 PDF 批注",
+        "查附件标记",
+        "标出疑似图像页"
+      ],
+      "examples": [
+        "用「PDF 发出前检查」跑内置合成 PDF，只在新目录生成报告，不显示附件名或批注原文。",
+        "检查我点名的本地 PDF，按页列出评论或批注及附件标记，不打开附件、链接或原文。",
+        "标记这几份 PDF 的疑似图像页；把损坏、加密或未核的文件分开列，不做 OCR。"
+      ],
+      "inputs": "最多 6 份明确指定、未加密的普通本地 PDF；每件最多 24 MiB、250 页。",
+      "outputs": "本地 Markdown 与 JSON：文件编号、页号、结构标记、检查缺口与原件 SHA-256。",
+      "scope": "只读指定 PDF，写新本地目录；不抽取正文或附件、不打开链接、不做 OCR，不改写、不上传；不视为脱敏证明。",
+      "cases": 42,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "PDF 发出前检查",
+        "en": "PDF Handoff Preflight"
+      },
+      "package_display_short_zh": "在合同、报价或项目交接前，只读找出 PDF 附件标记、批注和疑似图像页，标明未检查范围。",
+      "package_file": "skills/pdf-handoff-preflight/pdf-handoff-preflight-1.0.0.zip",
+      "qa_guide": "tools/qa/pdf-handoff-preflight/README.md",
+      "icon_path": "tools/listing/assets/pdf-handoff-preflight.png",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180"
     }
   ]
 }

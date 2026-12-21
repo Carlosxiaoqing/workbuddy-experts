@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "synthetic_demo": true,
+  "documents": [
+    {
+      "id": "P001",
+      "state": "review",
+      "sha256": "3739d2400e182630eefb97fb59111a07d55b8ed9b4c6d4e20a6faff29f60f74b",
+      "page_count": 4,
+      "page_objects_read": 4,
+      "page_details": [
+        {
+          "page": 1,
+          "annotations": {
+            "markup": 1
+          },
+          "attachment_annotations_declaring_embedded": 0,
+          "associated_files": {
+            "entries": 0,
+            "declared_embedded": 0
+          },
+          "image_resource_evidence": {
+            "nonmask_image_objects": 0,
+            "font_resources_seen": true,
+            "image_page_candidate": false
+          },
+          "unknowns": []
+        },
+        {
+          "page": 2,
+          "annotations": {},
+          "attachment_annotations_declaring_embedded": 0,
+          "associated_files": {
+            "entries": 0,
+            "declared_embedded": 0
+          },
+          "image_resource_evidence": {
+            "nonmask_image_objects": 1,
+            "font_resources_seen": false,
+            "image_page_candidate": true
+          },
+          "unknowns": []
+        },
+        {
+          "page": 3,
+          "annotations": {},
+          "attachment_annotations_declaring_embedded": 0,
+          "associated_files": {
+            "entries": 0,
+            "declared_embedded": 0
+          },
+          "image_resource_evidence": {
+            "nonmask_image_objects": 1,
+            "font_resources_seen": true,
+            "image_page_candidate": false
+          },
+          "unknowns": []
+        },
+        {
+          "page": 4,
+          "annotations": {},
+          "attachment_annotations_declaring_embedded": 0,
+          "associated_files": {
+            "entries": 0,
+            "declared_embedded": 0
+          },
+          "image_resource_evidence": {
+            "nonmask_image_objects": 0,
+            "font_resources_seen": true,
+            "image_page_candidate": false
+          },
+          "unknowns": []
+        }
+      ],
+      "document": {
+        "embedded_files_name_tree": {
+          "entries": 1,
+          "declared_embedded": 1
+        },
+        "associated_files": {
+          "entries": 0,
+          "declared_embedded": 0
+        }
+      },
+      "unknowns": []
+    }
+  ],
+  "limitations": [
+    "只检查选定的 PDF 结构：内嵌文件名树、文档/页面关联文件、页面批注，以及页面（含有显式资源的表单对象）的图片/字体资源。",
+    "不检查实际绘图指令、内嵌行内图、整页覆盖率、文字层或扫描件真伪。疑似图像页是资源级线索，可能有漏报、误报。",
+    "附加文件、关联文件和附件型批注可能指同一份，不能相加为唯一附件数；只有标记，不打开附件或列文件名。",
+    "脚本不提取正文、图片、批注原文、地址/元数据，不做 OCR、渲染、改写或上传。不是 Acrobat 文档清理、安全扫描或脱敏证明。"
+  ]
+}

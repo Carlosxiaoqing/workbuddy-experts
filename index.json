@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T11:43:16+09:00",
+  "updated_at": "2026-12-21T11:53:35+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -760,6 +760,35 @@
       "notes": {
         "guide": "tools/qa/xlsx-handoff-preflight/README.md",
         "listing": "tools/listing/xlsx-handoff-preflight.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "pdf-handoff-preflight",
+      "kind": "skill",
+      "display_name_zh": "PDF 发出前检查",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-21T11:53:12+09:00",
+      "packaged_at_human": "2026-12-21 11:53",
+      "file": "skills/pdf-handoff-preflight/pdf-handoff-preflight-1.0.0.zip",
+      "size_bytes": 11217,
+      "size_human": "11.0 KB",
+      "sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180",
+      "files_count": 6,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/pdf-handoff-preflight/README.md",
+        "listing": "tools/listing/pdf-handoff-preflight.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",

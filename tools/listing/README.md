@@ -20,6 +20,7 @@
 | 字幕交付预检 | Skill | 40 项 | [subtitle-handoff-preflight.md](subtitle-handoff-preflight.md) |
 | Excel 发出前检查 | Skill | 36 项 | [xlsx-handoff-preflight.md](xlsx-handoff-preflight.md) |
 | 项目变更影响核对专家 | Expert | 36 项 | [project-change-impact-reviewer.md](project-change-impact-reviewer.md) |
+| PDF 发出前检查 | Skill | 42 项 | [pdf-handoff-preflight.md](pdf-handoff-preflight.md) |
 
 ## 两套类目不能混填
 
