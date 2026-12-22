@@ -36,7 +36,9 @@
           "file": "experts/game-production-expert-preview/game-production-expert-preview-2.1.0.zip",
           "sha256": "e5a9932429b20688e9f287a6daeefa421d1d0a297a75f4736053a902d91e1bb1",
           "size_bytes": 197695
-        }
+        },
+        "listing": "tools/listing/legacy/game-production-expert-preview.md",
+        "listing_metadata": "static_archive_only"
       },
       "account": "personal",
       "variants": [
@@ -58,7 +60,11 @@
             "target": "WorkBuddy 开放平台 · 专家",
             "category_id": "03-GameSpatial"
           },
-          "account": "enterprise"
+          "account": "enterprise",
+          "notes": {
+            "listing": "tools/listing/legacy/game-production-expert-preview.md",
+            "listing_metadata": "static_archive_only"
+          }
         }
       ]
     },
@@ -83,7 +89,11 @@
         "service_category_suggestion": "工具 - 办公",
         "requires_qualification": false
       },
-      "notes": "花名与职称分开：displayName=小红书工具种草专家，profession=工具种草（平台要求三字段必填且 profession 唯一）。"
+      "notes": {
+        "historical_note": "花名与职称分开：displayName=小红书工具种草专家，profession=工具种草（平台要求三字段必填且 profession 唯一）。",
+        "listing": "tools/listing/legacy/xhs-tool-promoter.md",
+        "listing_metadata": "static_archive_only"
+      }
     },
     {
       "slug": "ashare-daily-recap",
@@ -102,6 +112,10 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "08-FinanceInvestment"
+      },
+      "notes": {
+        "listing": "tools/listing/legacy/ashare-daily-recap.md",
+        "listing_metadata": "static_archive_only"
       }
     },
     {
@@ -121,6 +135,10 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "listing": "tools/listing/legacy/requirement-companion.md",
+        "listing_metadata": "static_archive_only"
       }
     },
     {
@@ -140,6 +158,10 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "02-Engineering"
+      },
+      "notes": {
+        "listing": "tools/listing/legacy/wb-expert-publisher.md",
+        "listing_metadata": "static_archive_only"
       }
     },
     {
@@ -159,6 +181,10 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "05-MarketingGrowth"
+      },
+      "notes": {
+        "listing": "tools/listing/legacy/xhs-review-planner.md",
+        "listing_metadata": "static_archive_only"
       }
     },
     {
@@ -331,9 +357,17 @@
             "target": "WorkBuddy 开放平台 · 专家",
             "category_id": "06-ContentCreative"
           },
-          "account": "enterprise"
+          "account": "enterprise",
+          "notes": {
+            "listing": "tools/listing/legacy/ppt-studio-nqvexa.md",
+            "listing_metadata": "static_archive_only"
+          }
         }
-      ]
+      ],
+      "notes": {
+        "listing": "tools/listing/legacy/ppt-studio-nqvexa.md",
+        "listing_metadata": "static_archive_only"
+      }
     },
     {
       "slug": "project-change-impact-reviewer",
@@ -383,6 +417,10 @@
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
+      },
+      "notes": {
+        "listing": "tools/listing/legacy/course-progress-companion.md",
+        "listing_metadata": "static_archive_only"
       }
     },
     {
