@@ -79,4 +79,4 @@ Linux 和 Chromium 本地验收覆盖元数据、40 份素材、40 项规则测�
 
 ## 上架资料
 
-行业编号 `03-GameSpatial`。专家名称、描述、快捷提示与头像路径在 ZIP 内 .codebuddy-plugin/plugin.json。仓库尚未单独归档 3.2.0 上架卡。索引见 [index.json](../../index.json) 和 [通用上架资料规范](../../tools/listing/README.md)。未提审、未发布。
+[当前归档版本的上架资料：包内字段、文案草稿、权限边界及待核项](../../tools/listing/legacy/game-production-expert-preview.md) · [通用上架规范](../../tools/listing/README.md)。本次只做资料静态核对；不据此判断 WorkBuddy 后台提审、审核或发布，不把历史记录算作新桌面验收。

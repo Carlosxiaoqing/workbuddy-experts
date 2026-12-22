@@ -22,6 +22,8 @@
 | 项目变更影响核对专家 | Expert | 36 项 | [project-change-impact-reviewer.md](project-change-impact-reviewer.md) |
 | PDF 发出前检查 | Skill | 42 项 | [pdf-handoff-preflight.md](pdf-handoff-preflight.md) |
 
+[历史包上架资料（8 个资产、10 个 ZIP）](legacy/README.md)：与上表的本地已验收卡分开；按原包填静态字段与待核项，不列已审、已发布或已实测。
+
 ## 两套类目不能混填
 
 - **专家包行业分类**：在 `plugin.json` 的 `categoryId` 声明。办公文件交付验收官与方案汇报 PPT 制作专家均打包为 `10-ProjectQuality`（项目质量），依据[专家公开规范](https://open.workbuddy.cn/docs/expert)。该规范未为此行业 ID 另列子类目。其他 Skill 不把这套专家行业 ID 写入包内。

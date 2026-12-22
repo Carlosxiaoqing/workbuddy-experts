@@ -53,4 +53,4 @@ PY
 
 ## 上架资料
 
-两包分类均为 `06-ContentCreative`。个人账号标识为 `ppt-studio-nqvexa`，企业账号标识为 `ppt-design-krvxta`。署名、头像和技能目录见对应手册，平台审核和发布状态未核实。
+[当前归档版本的上架资料：包内字段、文案草稿、权限边界及待核项](../../tools/listing/legacy/ppt-studio-nqvexa.md) · [通用上架规范](../../tools/listing/README.md)。本次只做资料静态核对；不据此判断 WorkBuddy 后台提审、审核或发布，不把历史记录算作新桌面验收。

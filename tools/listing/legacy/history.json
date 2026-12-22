@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "scope": "static_archive_only",
+  "assets": [
+    {
+      "slug": "game-production-expert-preview",
+      "readme": "experts/game-production-expert-preview/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "experts/game-production-expert-preview/game-production-expert-preview-3.2.0-个人账号.zip",
+          "slug": "game-production-expert-preview",
+          "version": "3.2.0",
+          "kind": "expert",
+          "account": "personal",
+          "sha256": "2db28ef65cb7bff6fca98d2535d322cab4d7064b0cca9d34434da880a7fc6bfd",
+          "manifest": "game-production-expert-preview/.codebuddy-plugin/plugin.json",
+          "display": {
+            "en": "Mini Game Production Expert",
+            "zh": "小游戏制作专家"
+          },
+          "profession": {
+            "en": "Mini Game Designer and Developer",
+            "zh": "小游戏策划与开发"
+          },
+          "category": "03-GameSpatial",
+          "zh_description_length": 57,
+          "tags_count": 3,
+          "prompts_count": 5,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "game-production-expert-preview/avatars/expert.png",
+            "format": "PNG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 41155
+          },
+          "agent": "game-production-expert-preview/agents/game-production-expert-preview.md",
+          "agent_frontmatter": "fields_match"
+        },
+        {
+          "path": "experts/game-production-expert-preview/game-production-expert-3.2.0-企业账号.zip",
+          "slug": "game-production-expert",
+          "version": "3.2.0",
+          "kind": "expert",
+          "account": "enterprise",
+          "sha256": "0bc08f71d0213d94144131caa0875fdb60f08b083de88f9eea8563ff9fa3e953",
+          "manifest": "game-production-expert/.codebuddy-plugin/plugin.json",
+          "display": {
+            "en": "Mini Game Production Expert",
+            "zh": "小游戏制作专家"
+          },
+          "profession": {
+            "en": "Mini Game Designer and Developer",
+            "zh": "原创小游戏体验设计与制作"
+          },
+          "category": "03-GameSpatial",
+          "zh_description_length": 57,
+          "tags_count": 3,
+          "prompts_count": 5,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "game-production-expert/avatars/expert.png",
+            "format": "PNG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 41155
+          },
+          "agent": "game-production-expert/agents/game-production-expert.md",
+          "agent_frontmatter": "fields_match"
+        }
+      ],
+      "draft": {
+        "title": "小游戏制作专家",
+        "roles": "独立开发者、互动内容设计、游戏原型负责人；适用于本地 H5 小游戏与玩法原型。",
+        "short_zh": "把玩法想法转成可验证的小游戏设计与本地原型，列清核心机制、反馈规则和验收步骤，不代上传或发布游戏。",
+        "short_en": "Turn a game idea into a local mini-game prototype with explicit mechanics, feedback, and acceptance checks.",
+        "long_zh": "从题材、交互目标和约束整理玩法、操作、胜负条件和最小验收用例。合成主题可单独建项目运行；不承诺微信小游戏兼容，不继承已有项目的验证纪录。",
+        "long_en": "Translate a theme and constraints into an interaction plan, a small local prototype, and checks for controls, win conditions, and restart. Platform compatibility and publishing are not assumed.",
+        "triggers": "小游戏原型、玩法设计、胜负与重开",
+        "scope": "只在明确指定的测试目录写合成原型；不打开已有存档，不碰用户工程或调用发布渠道。按需能力以实际宿主权限为准。",
+        "service": "待确认。小游戏制作工具与对外运营游戏并非同一类目，不以包内“游戏空间”替代开放平台服务类目。",
+        "examples": [
+          [
+            "为“雨后茶园”写本地原型的玩法与 3 条验收条件，不沿用真实存档。",
+            "Draft a local Rainy Tea Garden prototype and three acceptance checks without using saved games."
+          ],
+          [
+            "用合成规则检查触屏输入、重开和胜利边界，只列要验证的情况。",
+            "Use synthetic rules to plan checks for touch input, restart, and win conditions."
+          ],
+          [
+            "给一段玩法说明，先拆成核心循环和可选扩展，本轮不发布。",
+            "Split this game concept into a core loop and optional extensions; do not publish."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "xhs-tool-promoter",
+      "readme": "experts/xhs-tool-promoter/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "experts/xhs-tool-promoter/xhs-tool-promoter-1.5.9.zip",
+          "slug": "xhs-tool-promoter",
+          "version": "1.5.9",
+          "kind": "expert",
+          "account": null,
+          "sha256": "f105253a8fc3fb1c7af0f8524f1bd4abaca7cd32597e2c6a14c9925173ab6c05",
+          "manifest": "xhs-tool-promoter/.codebuddy-plugin/plugin.json",
+          "display": {
+            "zh": "Skill 推广",
+            "en": "Skill Promotion"
+          },
+          "profession": {
+            "zh": "小红薯小工具运营专家",
+            "en": "Mini Tool Operations Specialist"
+          },
+          "category": "05-MarketingGrowth",
+          "zh_description_length": 92,
+          "tags_count": 3,
+          "prompts_count": 4,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "xhs-tool-promoter/avatars/expert.png",
+            "format": "PNG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 43863
+          },
+          "agent": "xhs-tool-promoter/agents/xhs-tool-promoter.md",
+          "agent_frontmatter": "fields_match"
+        }
+      ],
+      "draft": {
+        "title": "Skill 推广（小红薯小工具运营专家）",
+        "roles": "已有产品资料的小工具作者、内容运营；适用于产品宣传草稿。",
+        "short_zh": "根据小工具手册整理真实用途和演示要点，生成适合内容运营的中文种草草稿，不虚构试用效果或代发。",
+        "short_en": "Turn a documented mini-tool into a Chinese promotional draft grounded in its actual features and examples.",
+        "long_zh": "根据用户提供的已知功能、约束和演示场景，整理内容角度、标题、说明与分镜。不把免费、价格、效果或平台权限当默认事实；只准备草稿。",
+        "long_en": "Use a supplied feature brief and example workflow to prepare a draft post and storyboard. Keep unverified price, claims, and access out of the copy; publication is separate.",
+        "triggers": "小工具介绍文案、卖点提取、演示分镜",
+        "scope": "只用明确指定的产品资料或合成 brief；不假冒用户体验，不代发笔记，外部账号访问不属于本次验收。",
+        "service": "待确认；纯文案草稿与对外运营/推广服务的资质要求不能互推。",
+        "examples": [
+          [
+            "用虚构的「桌面配色板」手册整理两条可证实卖点并写草稿。",
+            "Draft a post with two provable benefits from a fictional desktop palette tool brief."
+          ],
+          [
+            "把两段功能描述变成三镜头演示，不写价格和下载量。",
+            "Turn the two features into a three-shot demo without price or download claims."
+          ],
+          [
+            "圈出这段介绍中的无凭据承诺并给可验证替代说法。",
+            "Flag unsupported promises in this brief and suggest factual replacements."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "ashare-daily-recap",
+      "readme": "experts/ashare-daily-recap/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip",
+          "slug": "ashare-daily-recap",
+          "version": "1.2.0",
+          "kind": "expert",
+          "account": null,
+          "sha256": "6414c2c77e90ce2817d169556adb4b7b713db418015e9bd4f0956c0ec7521ebc",
+          "manifest": "ashare-daily-recap/.codebuddy-plugin/plugin.json",
+          "display": {
+            "en": "After-Close Recap Officer",
+            "zh": "盘后复盘官"
+          },
+          "profession": {
+            "en": "A-Share Post-Market Recap Interpreter",
+            "zh": "A股盘后复盘解读师"
+          },
+          "category": "08-FinanceInvestment",
+          "zh_description_length": 47,
+          "tags_count": 3,
+          "prompts_count": 3,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "ashare-daily-recap/avatars/expert.png",
+            "format": "PNG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 453301
+          },
+          "agent": "ashare-daily-recap/agents/ashare-daily-recap.md",
+          "agent_frontmatter": "yaml_parse_error",
+          "agent_error_line": 3
+        }
+      ],
+      "draft": {
+        "title": "盘后复盘官（A股盘后复盘解读师）",
+        "roles": "需要理解既有盘后资料的投资者、研究学习者；历史快照解读。",
+        "short_zh": "整理已有的A股盘后快照，按资料日期解释市场指标和现象，明确缺失与来源，不提供交易建议或实时行情。",
+        "short_en": "Explain existing A-share post-market snapshots with source dates and coverage gaps; not real-time quotes or trade advice.",
+        "long_zh": "按输入中的资料日期、市场指标和来源整理盘后现象。缺失字段留空，对时间不一致和资料不可读的情况注明边界。无需查询个股交易指令，更不把旧快照写成当日实时数据。",
+        "long_en": "Summarize the dated evidence already supplied, identify market signals and gaps, and distinguish present records from historical examples. Do not infer missing values or recommend trades.",
+        "triggers": "盘后复盘、历史快照解读、指标口径",
+        "scope": "验收仅使用包内历史种子或合成片段；不刷新实时行情，不使用凭证，不交易。平台展示记录不证明这份 ZIP 版本可解析。",
+        "service": "待确认；包内“金融投资”是专家行业编号，不代表服务类目、主体适用或金融资质。",
+        "examples": [
+          [
+            "按内置历史快照列资料日期、指标类别和缺失字段，不查行情。",
+            "List date, metric groups, and gaps in the bundled historical example without refreshing quotes."
+          ],
+          [
+            "把示例标上已知、未提供和不能判定，不编数。",
+            "Label sample fields as known, missing, or indeterminate; do not invent values."
+          ],
+          [
+            "核对两个合成快照是否同日同口径，不给投资建议。",
+            "Check whether two synthetic snapshots have comparable dates and definitions; give no trading advice."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "requirement-companion",
+      "readme": "experts/requirement-companion/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "experts/requirement-companion/requirement-companion-1.4.0.zip",
+          "slug": "requirement-companion",
+          "version": "1.4.0",
+          "kind": "expert",
+          "account": null,
+          "sha256": "bb04b1475c7888e9fa6c765ed288e49adf31975e559c87bd93c4f7315710141f",
+          "manifest": "requirement-companion/.codebuddy-plugin/plugin.json",
+          "display": {
+            "zh": "需求梳理与代办助手",
+            "en": "Requirements Triage & Action Assistant"
+          },
+          "profession": {
+            "zh": "需求梳理 · 拆解 · 推进 · 代办",
+            "en": "Requirements Triage, Planning and Action"
+          },
+          "category": "10-ProjectQuality",
+          "zh_description_length": 49,
+          "tags_count": 3,
+          "prompts_count": 3,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "requirement-companion/avatars/expert.png",
+            "format": "PNG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 2800
+          },
+          "agent": "requirement-companion/agents/requirement-companion.md",
+          "agent_frontmatter": "fields_match"
+        }
+      ],
+      "draft": {
+        "title": "需求梳理与代办助手",
+        "roles": "项目负责人、产品与执行协作人员；需求澄清、证据清单和推进草案。",
+        "short_zh": "把模糊需求整理成范围、下一步与待确认项，附关键材料出处和复核清单，先形成草案，不代签或擅自提交。",
+        "short_en": "Turn an ambiguous request into a scoped plan with evidence, next steps, and open decisions.",
+        "long_zh": "从明确提供的文字和材料提炼问题、交付物、依赖、待确认与可核对来源。计划和进度表是草案；没有权限或未获明确同意，不能操作页面、审批、签署或发消息。",
+        "long_en": "Organize supplied material into scope, deliverables, dependencies, open questions, and a traceable plan. Do not carry out browser actions, approvals, or submissions without separate authorization.",
+        "triggers": "梳理需求、整理行动单、确认未决项",
+        "scope": "静态验收仅使用合成文本，网页模块只作已存在的声明，不据此承诺连接、编辑或代办权限。",
+        "service": "候选：工具 → 办公，无三级项；仅指材料与需求计划整理，主体和后台待确认。",
+        "examples": [
+          [
+            "用这段合成需求整理目标、验收条件与缺项，不执行代办。",
+            "Turn this synthetic request into goals, acceptance conditions, and gaps; do not take actions."
+          ],
+          [
+            "按 A/B/C 三条材料列证据和待确认，不把猜测当结论。",
+            "List evidence and open questions from materials A, B, and C without treating guesses as findings."
+          ],
+          [
+            "列可逆下一步及需要确认的动作，不修改网站或任务。",
+            "Separate reversible next steps from approvals; do not change websites or tasks."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "wb-expert-publisher",
+      "readme": "experts/wb-expert-publisher/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "experts/wb-expert-publisher/wb-expert-publisher-1.0.2.zip",
+          "slug": "wb-expert-publisher",
+          "version": "1.0.2",
+          "kind": "expert",
+          "account": null,
+          "sha256": "3900d912f0aabdb77133af634e3fd12387b8ac31216c853058f54680da5cf8ae",
+          "manifest": "wb-expert-publisher/.codebuddy-plugin/plugin.json",
+          "display": {
+            "en": "WorkBuddy Expert & Skill Release Officer",
+            "zh": "WorkBuddy 专家 & Skill 自动发布官"
+          },
+          "profession": {
+            "en": "WorkBuddy Expert & Skill Release Engineer",
+            "zh": "WorkBuddy 专家 & Skill 自动发布工程师"
+          },
+          "category": "02-Engineering",
+          "zh_description_length": 46,
+          "tags_count": 3,
+          "prompts_count": 3,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "wb-expert-publisher/avatars/expert.png",
+            "format": "PNG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 383795
+          },
+          "agent": "wb-expert-publisher/agents/wb-expert-publisher.md",
+          "agent_frontmatter": "fields_match"
+        }
+      ],
+      "draft": {
+        "title": "WorkBuddy 专家 & Skill 自动发布官",
+        "roles": "WorkBuddy 能力维护者；历史资产的本地归档与提交包准备。",
+        "short_zh": "检查 WorkBuddy 专家及技能压缩包的字段、结构和资源引用，生成核对清单，不操作发布后台。",
+        "short_en": "Check WorkBuddy expert and skill archives for required metadata, layout, and referenced files; do not operate publishing dashboards.",
+        "long_zh": "建议只在离线预检场景使用：对给定包核对字段、目录和本地资源路径，记录缺项而不改变候选包。历史版本另含后台交互方案，本次未运行也不验收；不能用离线结果代替平台审核。",
+        "long_en": "Use the package as an offline metadata and resource checklist for a specified archive. The historical dashboard workflow is outside this review; local checks do not establish platform acceptance.",
+        "triggers": "离线检查专家包、检查 Skill ZIP、缺字段清单",
+        "scope": "只读或模拟合成草稿的本地信息。禁止登录、代填账号、请求验证码、点提交或启用。历史账号交互范围待另核。",
+        "service": "待确认；本地检查和真实提审工具不能使用同一项未经核实的发布声明。",
+        "examples": [
+          [
+            "给我一份空的合成专家目录，列出缺失的清单和 Agent，不登录。",
+            "List missing metadata and Agent files in an empty synthetic expert directory; do not sign in."
+          ],
+          [
+            "用文本列一个示例 ZIP 的预检项，不执行压缩包里的脚本。",
+            "Build a textual checklist for a sample ZIP; do not execute bundled scripts."
+          ],
+          [
+            "把本地预检结果分为缺项和需人工复核，不到后台提审。",
+            "Separate offline findings from manual checks without visiting a dashboard."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "xhs-review-planner",
+      "readme": "experts/xhs-review-planner/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "experts/xhs-review-planner/xhs-review-planner-0.3.3.zip",
+          "slug": "xhs-review-planner",
+          "version": "0.3.3",
+          "kind": "expert",
+          "account": null,
+          "sha256": "793dc9963bb81d0078876bc838dbbde9d16c31eed8bb35dfc2810a190547739a",
+          "manifest": "xhs-review-planner/.codebuddy-plugin/plugin.json",
+          "display": {
+            "zh": "小红薯账号运营官",
+            "en": "Little Sweet Potato Account Strategist"
+          },
+          "profession": {
+            "zh": "小红薯账号分析、选题与写笔记",
+            "en": "Creator Account Analysis, Review, Content Planning and Note Writing"
+          },
+          "category": "05-MarketingGrowth",
+          "zh_description_length": 54,
+          "tags_count": 3,
+          "prompts_count": 4,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "xhs-review-planner/avatars/expert.png",
+            "format": "PNG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 42177
+          },
+          "agent": "xhs-review-planner/agents/xhs-review-planner.md",
+          "agent_frontmatter": "fields_match"
+        }
+      ],
+      "draft": {
+        "title": "小红薯账号运营官",
+        "roles": "创作者、内容运营；基于现有资料做内容复盘、选题和草稿。",
+        "short_zh": "用明确提供的内容快照整理复盘证据和改进方向，输出下一组选题与笔记草稿，不把缺失数据编成结论。",
+        "short_en": "Review supplied content snapshots, identify evidence and gaps, and prepare the next topic and draft note.",
+        "long_zh": "把已授权输入当作单独时间点的快照，提取可见表现并提出下一步内容假设。样本或指标不足时，先列需补的信息。不保证读完账号，不承诺曝光，也不自动发布。",
+        "long_en": "Use authorized, dated snapshots to separate observed performance from ideas to test. Return topic suggestions and a draft; do not promise access, reach, or publication.",
+        "triggers": "内容复盘、下一组选题、写一篇笔记草稿",
+        "scope": "只在内置合成数据上验收；不登录、不读真实后台、不开浏览器收集私人资料、不发笔记，现场权限待核。",
+        "service": "待确认；账号数据访问、内容创作及经营推广的实际权限和服务类目须分开判断。",
+        "examples": [
+          [
+            "用内置合成快照分开可见证据和待核指标，再给一条下一稿。",
+            "Separate evidence from missing metrics in the bundled snapshot and suggest one next draft."
+          ],
+          [
+            "用虚构的两篇笔记只比较已提供的相同指标，不登录。",
+            "Compare only shared metrics in two fictional posts without signing in."
+          ],
+          [
+            "把某条内容假设写成测试题目，不许诺推荐或曝光。",
+            "Turn one content hypothesis into a topic test without promising distribution."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "ppt-studio-nqvexa",
+      "readme": "experts/ppt-studio-nqvexa/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "experts/ppt-studio-nqvexa/ppt-studio-nqvexa-1.1.6-个人账号.zip",
+          "slug": "ppt-studio-nqvexa",
+          "version": "1.1.6",
+          "kind": "expert",
+          "account": "personal",
+          "sha256": "7056486ef3383ae31c066e29ac280636c66b754ce38bd449aec7cfd1a0af4cc5",
+          "manifest": "ppt-studio-nqvexa/.codebuddy-plugin/plugin.json",
+          "display": {
+            "zh": "PPT制作专家",
+            "en": "PPT Creation Expert"
+          },
+          "profession": {
+            "en": "Presentation Designer",
+            "zh": "PPT 演示设计师"
+          },
+          "category": "06-ContentCreative",
+          "zh_description_length": 49,
+          "tags_count": 3,
+          "prompts_count": 3,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "ppt-studio-nqvexa/avatars/expert.jpg",
+            "format": "JPEG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 37042
+          },
+          "agent": "ppt-studio-nqvexa/agents/ppt-studio-nqvexa.md",
+          "agent_frontmatter": "fields_match"
+        },
+        {
+          "path": "experts/ppt-studio-nqvexa/ppt-design-krvxta-1.1.12-企业账号.zip",
+          "slug": "ppt-design-krvxta",
+          "version": "1.1.12",
+          "kind": "expert",
+          "account": "enterprise",
+          "sha256": "99b9f33cb545b94e80de0630ab427af59445032bd0c97fbff204f61995a2e4be",
+          "manifest": "ppt-design-krvxta/.codebuddy-plugin/plugin.json",
+          "display": {
+            "zh": "PPT设计助手",
+            "en": "PPT Design Assistant"
+          },
+          "profession": {
+            "zh": "PPT全场景创意设计师",
+            "en": "Creative PPT Designer"
+          },
+          "category": "06-ContentCreative",
+          "zh_description_length": 48,
+          "tags_count": 3,
+          "prompts_count": 3,
+          "default_matches_first": true,
+          "plugin_is_name": true,
+          "declares_dependencies": false,
+          "mcp_config": false,
+          "avatar": {
+            "path": "ppt-design-krvxta/avatars/expert.jpg",
+            "format": "JPEG",
+            "dimensions": [
+              512,
+              512
+            ],
+            "size_bytes": 75676
+          },
+          "agent": "ppt-design-krvxta/agents/ppt-design-krvxta.md",
+          "agent_frontmatter": "fields_match"
+        }
+      ],
+      "draft": {
+        "title": "PPT 制作专家 / PPT 设计助手",
+        "roles": "汇报制作、培训、内容设计人员；Windows x64 的指定呈现工作环境。",
+        "short_zh": "根据简报、模板与受众整理演示结构，制作可编辑的汇报或培训幻灯片，明确内容缺项并保留人工复核。",
+        "short_en": "Shape a brief or template into an editable slide deck for reports and training, with explicit content gaps and review.",
+        "long_zh": "用用户授权的简报和模板规划信息结构，再在适配环境生成演示文件供人工编辑。个人和企业 ZIP 有各自名称、作者、资源和版本，不能互换；平台运行、素材授权和兼容性须实测。",
+        "long_en": "Structure a supplied brief and template into editable slides in the supported environment. Keep Personal and Enterprise package versions separate; compatibility and asset permissions must be verified.",
+        "triggers": "制作演示文稿、汇报、培训幻灯片",
+        "scope": "只使用合成简报与指定的新目录，不访问真实项目或旧模板。以对应账号包的手册核对当前运行条件。",
+        "service": "候选：工具 → 办公，无三级项；仅指制作办公演示文件，账号主体与表单待核。",
+        "examples": [
+          [
+            "用合成简报列 5 页汇报结构，只有我提供数据才上图表。",
+            "Outline five slides for a fictional brief; chart only supplied data."
+          ],
+          [
+            "给一份虚构培训主题安排标题、演示步骤和总结页。",
+            "Lay out title, demo, and recap slides for a fictional training topic."
+          ],
+          [
+            "保留原模板，把合成源材料的缺项标待确认，不代发文件。",
+            "Preserve the source template and flag missing synthetic content; do not send the file."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "course-progress-companion",
+      "readme": "skills/course-progress-companion/README.md",
+      "verification": "static_archive_only",
+      "archives": [
+        {
+          "path": "skills/course-progress-companion/course-progress-companion-0.2.17.zip",
+          "slug": "course-progress-companion",
+          "version": "0.2.17",
+          "kind": "skill",
+          "account": null,
+          "sha256": "f59e37ef3122323a33719ae15a645f96672c555c1d1f1274289ceb1c3be57a5a",
+          "manifest": "course-progress-companion/SKILL.md",
+          "display": {
+            "zh": "课程进度助手",
+            "en": "Course Progress Assistant"
+          },
+          "required_fields_missing": [],
+          "examples_count": {
+            "zh": 0,
+            "en": 0
+          },
+          "declares_tool_whitelist": false,
+          "avatar_files_count": 0
+        }
+      ],
+      "draft": {
+        "title": "课程进度助手",
+        "roles": "仅维护者离线复核；在虚构的学习安排中核对进度摘要。",
+        "short_zh": "根据合成文本区分已完成、待人工确认和未知项，不连接真实课程账号，不推进课程。",
+        "short_en": "Summarize progress from fictional text only; do not connect to a course account or advance it.",
+        "long_zh": "以下为离线存档备用文案，不是可上线功能声明。历史包含浏览器与自动配置入口，不能以离线合成示例证明其真实行为，不能代修课程、考试、签到或变更服务器进度。",
+        "long_en": "These are archival notes for an offline sample, not a listing claim about automated course activity. Historical browser and setup entry points were not run; do not sign in or change real course progress.",
+        "triggers": "仅限模拟学习进度汇总，不触发历史自动化",
+        "scope": "不要运行历史浏览器、配置和课程操作脚本；不要关联真实课程、考试、签到或账号。未验证宿主安全与权限。",
+        "service": "留档、暂不建议提报。公开教育信息展示类目不证明允许课程自动化；具体主体、用途与合规边界待核。",
+        "examples": [
+          [
+            "只用虚构文本「A 已完成，B 待复查」，做两行汇总。",
+            "Summarize the fictional text 'A complete, B needs review' without tool calls."
+          ],
+          [
+            "把示例中状态未知的 C 单独标记，不读取其他资料。",
+            "List unknown item C on its own; do not read any other material."
+          ],
+          [
+            "根据三条模拟状态写人工复核提示，不打开浏览器。",
+            "Draft a manual review note from three made-up statuses; do not open a browser."
+          ]
+        ]
+      }
+    }
+  ]
+}

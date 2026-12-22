@@ -44,4 +44,4 @@ python3 -m zipfile -t requirement-companion-1.4.0.zip
 
 ## 上架资料
 
-仓库未见对此版本单独归档的上架资料卡。包内专家行业编号为 `10-ProjectQuality`；可参考[仓库索引](../../index.json)和[通用上架资料规范](../../tools/listing/README.md)，不能据此推断已提审、审核通过或已发布。
+[当前归档版本的上架资料：包内字段、文案草稿、权限边界及待核项](../../tools/listing/legacy/requirement-companion.md) · [通用上架规范](../../tools/listing/README.md)。本次只做资料静态核对；不据此判断 WorkBuddy 后台提审、审核或发布，不把历史记录算作新桌面验收。
