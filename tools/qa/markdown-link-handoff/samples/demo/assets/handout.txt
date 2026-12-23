@@ -1,0 +1,1 @@
+Synthetic only. The checker does not open this referenced file.
