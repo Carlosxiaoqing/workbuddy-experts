@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "synthetic_demo": true,
+  "documents": [
+    {
+      "id": "D001",
+      "state": "review",
+      "counts": {
+        "anchor_only": 1,
+        "case_or_unicode_mismatch": 1,
+        "external_skipped": 1,
+        "file_present": 6,
+        "html_not_checked": 1,
+        "missing_path": 1,
+        "outside_root": 1,
+        "wrong_type": 1
+      },
+      "entries": [
+        {
+          "kind": "link",
+          "block_lines": [
+            3,
+            3
+          ],
+          "state": "file_present",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "image",
+          "block_lines": [
+            5,
+            5
+          ],
+          "state": "file_present",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "image",
+          "block_lines": [
+            7,
+            7
+          ],
+          "state": "case_or_unicode_mismatch",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "image",
+          "block_lines": [
+            9,
+            9
+          ],
+          "state": "missing_path",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "link",
+          "block_lines": [
+            11,
+            11
+          ],
+          "state": "file_present",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "link",
+          "block_lines": [
+            13,
+            13
+          ],
+          "state": "file_present",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "link",
+          "block_lines": [
+            17,
+            17
+          ],
+          "state": "outside_root",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "link",
+          "block_lines": [
+            19,
+            19
+          ],
+          "state": "external_skipped",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "link",
+          "block_lines": [
+            21,
+            21
+          ],
+          "state": "anchor_only",
+          "anchor_unchecked": true,
+          "query_unchecked": false
+        },
+        {
+          "kind": "link",
+          "block_lines": [
+            23,
+            23
+          ],
+          "state": "file_present",
+          "anchor_unchecked": true,
+          "query_unchecked": false
+        },
+        {
+          "kind": "link",
+          "block_lines": [
+            25,
+            25
+          ],
+          "state": "file_present",
+          "anchor_unchecked": false,
+          "query_unchecked": true
+        },
+        {
+          "kind": "image",
+          "block_lines": [
+            27,
+            27
+          ],
+          "state": "wrong_type",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        },
+        {
+          "kind": "html",
+          "block_lines": [
+            35,
+            35
+          ],
+          "state": "html_not_checked",
+          "anchor_unchecked": false,
+          "query_unchecked": false
+        }
+      ],
+      "unverified": []
+    }
+  ],
+  "limitations": [
+    "只解析指定的 Markdown，不打开被引用的文件、外部网页、本地网页或图片。",
+    "按 GitHub 文档口径，斜杠开头的链接以选定目录为根；不访问 GitHub、不读取 Git 历史，也不模拟网站路由。",
+    "只核对本地路径存在性和精确写法。锚点、查询参数、HTML、Wiki 链接、未解析的引用式文本以及内容有效性均未检查。",
+    "只给文档号、块行范围、类型、计数与状态。正文、链接标题、文件路径、域名、锚点和查询参数不写入报告。"
+  ]
+}
