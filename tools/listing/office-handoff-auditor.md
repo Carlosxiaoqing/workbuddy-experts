@@ -4,7 +4,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 资产与版本 | 专家 · office-handoff-auditor · 1.0.0 |
+| 资产与版本 | 专家 · office-handoff-auditor · 1.0.1 |
 | 中文展示名 | 办公文件交付验收官 |
 | 英文展示名 | Office Handoff Auditor |
 | 专家行业分类 | 10-ProjectQuality，项目质量；已写入此版本专家包，官方未列此 ID 的子类目。 |
@@ -17,7 +17,7 @@
 | 输出 | 本地综合 HTML 或 JSON，按文件说明核对状态和优先问题。 |
 | 权限与限制 | 只读明确文件；不扫描整个目录、不拆嵌套包、不外发。 |
 | 图标和封面 | [头像/图标 PNG](assets/office-handoff-auditor.png)。专家包内必备原图：原创 PNG，512×512，≤500 KB。 额外封面/演示图要求待后台确认。 |
-| 验收 | macOS Python 3.9.6 和 3.11.9 各 22 项通过。另核对官方专家模板结构和三模块来源指纹 桌面待用户验收。 |
+| 验收 | Linux Python 3.12 和 3.13 各 27 项通过。另核对官方专家模板结构和三模块来源指纹 桌面待用户验收。 |
 
 ## 可填写描述
 
@@ -37,6 +37,8 @@
 
 ## 交付文件
 
-- [原 ZIP](../../experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip) · SHA-256：419832dcbac3d4a340a63082a7a736f0b4132b74f9cebe23d90cde75f1cc5f4d
+- [原 ZIP](../../experts/office-handoff-auditor/office-handoff-auditor-1.0.1.zip) · SHA-256：94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1
 - [验收步骤和合成数据](../qa/office-handoff-auditor/README.md)
 - [类目与上架规范总表](README.md)
+
+本版集成 CSV 导入保真检查 1.0.1；ZIP/PPTX 两组件保持 1.0.0。复测含 16 位有效数字小数、合法带符号小数、疑似公式、三个格式混合及 HTML 不回显原始数值；不是在线或桌面端验收。

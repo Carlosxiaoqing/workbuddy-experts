@@ -13,8 +13,8 @@ import zipfile
 QA=Path(__file__).resolve().parent
 REPO=QA.parents[2]
 SLUG="office-handoff-auditor"
-ZIP=REPO/"experts"/SLUG/(SLUG+"-1.0.0.zip")
-SHA="419832dcbac3d4a340a63082a7a736f0b4132b74f9cebe23d90cde75f1cc5f4d"
+ZIP=REPO/"experts"/SLUG/(SLUG+"-1.0.1.zip")
+SHA="94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1"
 
 
 class AuditQA(unittest.TestCase):
@@ -34,6 +34,32 @@ class AuditQA(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+    def test_23_csv_upstream_release_and_script(self):
+        record=json.loads((self.references/'components.json').read_text())
+        self.assertEqual(record,json.loads((QA/'components.json').read_text()))
+        self.assertEqual(record['csv']['version'],'1.0.1')
+        self.assertEqual([record[k]['version'] for k in ('zip','pptx')],['1.0.0','1.0.0'])
+        src=REPO/'skills/csv-import-fidelity/csv-import-fidelity-1.0.1.zip'
+        self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(),record['csv']['source_archive_sha256'])
+        with zipfile.ZipFile(src) as z:
+            self.assertEqual(z.read('csv-import-fidelity/scripts/check.py'),(self.skill/'scripts/csv_check.py').read_bytes())
+
+    def test_24_fractional_high_precision_review(self):
+        f=self.csv_file('id,amount\nsynthetic,12345678901234.56\n')
+        r=self.invoke([{'path':f}]);self.assertEqual(r['counts']['review'],1);self.assertNotIn('12345678901234.56',str(r))
+
+    def test_25_signed_decimal_literals_not_formulas(self):
+        f=self.csv_file('id,amount\nsynthetic,-.25\nsynthetic,+.5\n')
+        self.assertEqual(self.invoke([{'path':f}])['counts']['clear'],1)
+
+    def test_26_suspicious_formula_still_held(self):
+        f=self.csv_file('id,amount\nsynthetic,=1+2\n');r=self.invoke([{'path':f}]);self.assertEqual(r['counts']['review'],1);self.assertNotIn('=1+2',str(r))
+
+    def test_27_mixed_end_to_end_privacy(self):
+        f=self.csv_file('id,amount\nsynthetic,12345678901234.56\n')
+        t=self.invoke([{'path':f},{'path':str(self.references/'demo-delivery.zip'),'required':str(self.references/'required.txt')},{'path':str(self.references/'demo-handoff.pptx')}],as_html=True)
+        self.assertNotIn('12345678901234.56',t);self.assertIn('需复核 3',t)
+
     def setUp(self):
         self.wd=self.root/self._testMethodName
         self.wd.mkdir()

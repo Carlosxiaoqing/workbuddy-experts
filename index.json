@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:19:51+08:00",
+  "updated_at": "2026-12-24T20:19:57+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -192,13 +192,13 @@
       "kind": "expert",
       "display_name_zh": "办公文件交付验收官",
       "profession_zh": "办公文件交付验收官",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:28:56+08:00",
-      "packaged_at_human": "2026-12-16 07:28",
-      "file": "experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip",
-      "size_bytes": 36000,
-      "size_human": "35.2 KB",
-      "sha256": "419832dcbac3d4a340a63082a7a736f0b4132b74f9cebe23d90cde75f1cc5f4d",
+      "version": "1.0.1",
+      "packaged_at": "2026-12-24T20:19:57+08:00",
+      "packaged_at_human": "2026-12-24 20:19",
+      "file": "experts/office-handoff-auditor/office-handoff-auditor-1.0.1.zip",
+      "size_bytes": 36197,
+      "size_human": "35.3 KB",
+      "sha256": "94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1",
       "files_count": 15,
       "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
