@@ -13,8 +13,16 @@ import unittest
 import zipfile
 
 SLUG="rename-plan-preflight"
-SHA="87093025d8864a174a967e5d0e37f2eece6efa1b8004be4b0740b6d7a4233dd6"
-PKG=Path(__file__).resolve().parents[3]/"skills"/SLUG/(SLUG+"-1.0.0.zip")
+SHA="32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6"
+PKG=Path(__file__).resolve().parents[3]/"skills"/SLUG/(SLUG+"-1.0.1.zip")
+
+
+def valid_depth(name):
+    # The upload parser allows root/file or root/secondary/file. Check directory entries too.
+    directory=name.endswith("/")
+    parts=name.rstrip("/").split("/")
+    return (parts[0]==SLUG and all(p not in {"",".",".."} for p in parts) and
+            "\\" not in name and (1<=len(parts)<=2 if directory else 2<=len(parts)<=3))
 
 
 class Preflight(unittest.TestCase):
@@ -25,7 +33,8 @@ class Preflight(unittest.TestCase):
         assert hashlib.sha256(PKG.read_bytes()).hexdigest()==SHA
         with zipfile.ZipFile(PKG) as z:
             assert z.testzip() is None and len(z.namelist())==13 and len(set(z.namelist()))==13
-            assert all(re.fullmatch(r"rename-plan-preflight/(?:SKILL\.md|release\.json|scripts/preflight\.py|references/(?:demo\.csv|spec\.md|sample/(?:[A-G]|occupied)\.txt))",n) for n in z.namelist())
+            assert all(re.fullmatch(r"rename-plan-preflight/(?:SKILL\.md|release\.json|scripts/preflight\.py|references/(?:demo\.csv|spec\.md)|templates/(?:[A-G]|occupied)\.txt)",n) for n in z.namelist())
+            assert all(valid_depth(n) for n in z.namelist())
             z.extractall(cls.root)
         cls.skill=cls.root/SLUG
         cls.script=cls.skill/"scripts/preflight.py"
@@ -77,7 +86,7 @@ class Preflight(unittest.TestCase):
         self.assertEqual(rows[0]["status"],"需复核")
         self.assertIn(want,"/".join(rows[0]["issues"]))
     def test_01_demo(self):
-        out=self.run_case(folder=self.demo/"sample",source=self.demo/"demo.csv")
+        out=self.run_case(folder=self.skill/"templates",source=self.demo/"demo.csv")
         self.assertEqual(out["counts"],{"可行候选":1,"需复核":5,"无变化":1})
         self.assertIn("交换或循环",out["rows"][0]["issues"][0])
         self.assertEqual(out["rows"][-1]["to"],"归档 G.txt")
@@ -158,6 +167,33 @@ class Preflight(unittest.TestCase):
         self.assertIn("真实目录",self.run_case([("A.txt","z.txt")],folder=link,error=True))
     def test_32_trailing_space(self):
         self.issue([("A.txt","spaced.txt\u00a0")],"规范化")
+
+
+    def test_33_depth_negative_control(self):
+        self.assertFalse(valid_depth(SLUG+"/references/sample/A.txt"))
+        self.assertFalse(valid_depth(SLUG+"/references/sample/"))
+        self.assertFalse(valid_depth(SLUG+"/templates/../A.txt"))
+        self.assertTrue(valid_depth(SLUG+"/templates/A.txt"))
+        self.assertTrue(valid_depth(SLUG+"/templates/"))
+    def test_34_exact_demo_files(self):
+        self.assertEqual(sorted(x.name for x in (self.skill/"templates").iterdir()),[c+".txt" for c in "ABCDEFG"]+["occupied.txt"])
+        self.assertEqual((self.demo/"demo.csv").read_bytes(),(Path(__file__).parent/"demo.csv").read_bytes())
+    def test_35_documented_path_runs_html(self):
+        import shlex
+        doc=(self.skill/"SKILL.md").read_text()
+        cmd=shlex.split(next(line for line in doc.splitlines() if line.startswith("python3 -I -B ")))
+        args=[s.replace("/技能目录",str(self.skill)).replace("/任务目录",str(self.wd)) for s in cmd[1:]]
+        before={p.name:p.read_bytes() for p in (self.skill/"templates").iterdir()}
+        r=subprocess.run([sys.executable,*args],capture_output=True,text=True,timeout=10)
+        self.assertEqual(r.returncode,0,r.stderr)
+        report=(self.wd/"改名预检.html").read_text()
+        self.assertIn("归档 G.txt",report);self.assertIn("需复核",report)
+        self.assertEqual({p.name:p.read_bytes() for p in (self.skill/"templates").iterdir()},before)
+    def test_36_no_old_paths_or_stale_version_in_bundle(self):
+        import json
+        doc=(self.skill/"SKILL.md").read_text()
+        self.assertNotIn("references/sample",doc);self.assertIn('version: "1.0.1"',doc)
+        self.assertEqual(json.loads((self.skill/"release.json").read_text())["version"],"1.0.1")
 
 
 if __name__=="__main__":

@@ -4,7 +4,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 资产与版本 | Skill · rename-plan-preflight · 1.0.0 |
+| 资产与版本 | Skill · rename-plan-preflight · 1.0.1 |
 | 中文展示名 | 批量改名预检 |
 | 英文展示名 | Batch Rename Preflight |
 | 专家行业分类 | 不适用；本资产是 Skill，不写入专家行业 ID。 |
@@ -17,7 +17,7 @@
 | 输出 | 本地 HTML 或 JSON，列出可行候选、需复核、无变化。 |
 | 权限与限制 | 只看目录名称和类型；不移动、删除、重命名或改内容。 |
 | 图标和封面 | [头像/图标 PNG](assets/rename-plan-preflight.png)。可选原创 PNG，512×512。官方公开的 Skill 包规范未给独立图标/封面必填要求；待后台表单确认。 额外封面/演示图要求待后台确认。 |
-| 验收 | macOS Python 3.9.6 和 3.11.9 各 32 项通过。 桌面待用户验收。 |
+| 验收 | 1.0.1 最终 ZIP 在 Linux Python 3.12/3.13 各 36 项通过；已修旧版的上传目录层级错误，新版平台解析待验。 桌面待用户验收。 |
 
 ## 可填写描述
 
@@ -37,6 +37,6 @@
 
 ## 交付文件
 
-- [原 ZIP](../../skills/rename-plan-preflight/rename-plan-preflight-1.0.0.zip) · SHA-256：87093025d8864a174a967e5d0e37f2eece6efa1b8004be4b0740b6d7a4233dd6
+- [原 ZIP](../../skills/rename-plan-preflight/rename-plan-preflight-1.0.1.zip) · SHA-256：32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6
 - [验收步骤和合成数据](../qa/rename-plan-preflight/README.md)
 - [类目与上架规范总表](README.md)

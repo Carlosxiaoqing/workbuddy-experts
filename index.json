@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:07:38+08:00",
+  "updated_at": "2026-12-24T20:14:16+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -494,13 +494,13 @@
       "kind": "skill",
       "display_name_zh": "批量改名预检",
       "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:09:34+08:00",
-      "packaged_at_human": "2026-12-16 07:09",
-      "file": "skills/rename-plan-preflight/rename-plan-preflight-1.0.0.zip",
-      "size_bytes": 8828,
-      "size_human": "8.6 KB",
-      "sha256": "87093025d8864a174a967e5d0e37f2eece6efa1b8004be4b0740b6d7a4233dd6",
+      "version": "1.0.1",
+      "packaged_at": "2026-12-24T20:14:16+08:00",
+      "packaged_at_human": "2026-12-24 20:14",
+      "file": "skills/rename-plan-preflight/rename-plan-preflight-1.0.1.zip",
+      "size_bytes": 8702,
+      "size_human": "8.5 KB",
+      "sha256": "32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6",
       "files_count": 13,
       "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
@@ -510,7 +510,7 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/rename-plan-preflight/README.md",
-        "offline_qa": "32 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "offline_qa": "1.0.1 最终 ZIP Linux Python 3.12/3.13 各 36 项；深度校验和演示入口通过，平台解析仍待新版复验",
         "listing": "tools/listing/rename-plan-preflight.md",
         "state": {
           "offline_qa": "passed",
