@@ -1,8 +1,8 @@
-# 办公文件交付验收官 v1.0.0 · 验收
+# 办公文件交付验收官 v1.0.1 · 验收
 
 **本地自测通过；待用户做 WorkBuddy 桌面验收；未提审、未发布。**
 
-- [专家 ZIP](../../../experts/office-handoff-auditor/office-handoff-auditor-1.0.0.zip) · [验收脚本](verify_auditor.py) · [预期报告](expected.json) · [内置模块来源指纹](components.json)
+- [专家 ZIP](../../../experts/office-handoff-auditor/office-handoff-auditor-1.0.1.zip) · [验收脚本](verify_auditor.py) · [预期报告](expected.json) · [内置模块来源指纹](components.json)
 - ZIP 按官方专家模板结构提供 `.codebuddy-plugin/plugin.json`、Agent、512px 原创头像及内置 Skill。三个内置检查器分别来自本仓库同版本的 ZIP 材料、CSV 导入和 PPTX 检查包，脚本指纹相同，不需要另外安装这三个单点 Skill。
 
 ## 桌面端验收
@@ -23,6 +23,8 @@
 python3 -I -B tools/qa/office-handoff-auditor/verify_auditor.py
 ```
 
-Windows 可用 `py -3`。预期 `Ran 22 tests` 与 `OK`。本地在 macOS Python 3.9.6、3.11.9 各 22 项通过，包含专家 ZIP 元数据、原创头像尺寸、三模块来源指纹、组合实际调用、部分失败仍显示和输出不覆盖。不能用脚本通过替代桌面端专家导入与调用验证。
+Windows 可用 `py -3`。预期 `Ran 27 tests` 与 `OK`。本地在 macOS Python 3.9.6、3.11.9 各 27 项通过，包含专家 ZIP 元数据、原创头像尺寸、三模块来源指纹、组合实际调用、部分失败仍显示和输出不覆盖。不能用脚本通过替代桌面端专家导入与调用验证。
 
 参考：[WorkBuddy 官方专家 ZIP 规范和模板](https://open.workbuddy.cn/docs/expert)、[官方资料库 ZIP 说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library/Content-Management)；只对照官方模板布局，未复制其中实现或头像。
+
+本版集成 CSV 导入保真检查 1.0.1；ZIP/PPTX 两组件保持 1.0.0。复测含 16 位有效数字小数、合法带符号小数、疑似公式、三个格式混合及 HTML 不回显原始数值；不是在线或桌面端验收。

@@ -7,9 +7,9 @@
   },
   "csv": {
     "name": "csv-import-fidelity",
-    "version": "1.0.0",
-    "source_archive_sha256": "b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1",
-    "script_sha256": "6ac35dfdb1b01f7498987c94220a6554fcf6641b8537363fa2626af6c30e4727"
+    "version": "1.0.1",
+    "source_archive_sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
+    "script_sha256": "07f673a070831a5ab76779c9188d544307c575cffa05184e02068c1c89bd595e"
   },
   "pptx": {
     "name": "pptx-handoff-check",

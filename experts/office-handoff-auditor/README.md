@@ -1,6 +1,6 @@
-# 办公文件交付验收官 · 1.0.0
+# 办公文件交付验收官 · 1.0.1
 
-**Expert · [下载同目录 ZIP：office-handoff-auditor-1.0.0.zip](office-handoff-auditor-1.0.0.zip)**
+**Expert · [下载同目录 ZIP：office-handoff-auditor-1.0.1.zip](office-handoff-auditor-1.0.1.zip)**
 
 **解决什么：** 在一份本地报告里复核已点名的 ZIP、CSV/TSV、PPTX 文件。分别显示未完成、需复核和规则范围内无提醒。
 
@@ -29,12 +29,14 @@
 python3 -I -B tools/qa/office-handoff-auditor/verify_auditor.py
 ```
 
-应看到 `Ran 22 tests` 与 `OK`。脚本解压仓库中对应的实际 ZIP 到临时目录，用合成数据调用。见[自测脚本](../../tools/qa/office-handoff-auditor/verify_auditor.py) / [完整验收指南](../../tools/qa/office-handoff-auditor/README.md) / [预期组合报告](../../tools/qa/office-handoff-auditor/expected.json) / [模块来源](../../tools/qa/office-handoff-auditor/components.json)。
+应看到 `Ran 27 tests` 与 `OK`。脚本解压仓库中对应的实际 ZIP 到临时目录，用合成数据调用。见[自测脚本](../../tools/qa/office-handoff-auditor/verify_auditor.py) / [完整验收指南](../../tools/qa/office-handoff-auditor/README.md) / [预期组合报告](../../tools/qa/office-handoff-auditor/expected.json) / [模块来源](../../tools/qa/office-handoff-auditor/components.json)。
 
 ## 验证范围
 
-原交付记录：macOS Python 3.9.6 和 3.11.9 分别通过 22 项合成自测。**未实测 WorkBuddy 桌面导入与召唤**；本次核对相邻说明、测试入口、链接与原 ZIP 指纹，不代表市场审核或发布。
+本版终包：Linux Python 3.12 和 3.13 分别通过 27 项合成自测。**未实测 WorkBuddy 桌面导入与召唤**；本次从最终 ZIP 运行真实组合专家入口并与 CSV 1.0.1 源包比对脚本指纹，不代表市场审核或发布。
 
 ## 上架资料
 
 [该版本上架资料与原始分类](../../tools/listing/office-handoff-auditor.md)。目录已收录，不等同市场审核或发布。
+
+本版集成 CSV 导入保真检查 1.0.1；ZIP/PPTX 两组件保持 1.0.0。复测含 16 位有效数字小数、合法带符号小数、疑似公式、三个格式混合及 HTML 不回显原始数值；不是在线或桌面端验收。
