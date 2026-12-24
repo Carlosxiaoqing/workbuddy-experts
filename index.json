@@ -100,22 +100,29 @@
       "kind": "expert",
       "display_name_zh": "盘后复盘官",
       "profession_zh": "A股盘后复盘解读师",
-      "version": "1.2.0",
-      "packaged_at": "2026-12-13T08:52:27+08:00",
-      "packaged_at_human": "2026-12-13 08:52",
-      "file": "experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip",
-      "size_bytes": 508932,
-      "size_human": "497.0 KB",
-      "sha256": "6414c2c77e90ce2817d169556adb4b7b713db418015e9bd4f0956c0ec7521ebc",
+      "version": "1.2.1",
+      "packaged_at": "2026-12-24T20:12:43+08:00",
+      "packaged_at_human": "2026-12-24 20:12",
+      "file": "experts/ashare-daily-recap/ashare-daily-recap-1.2.1.zip",
+      "size_bytes": 510149,
+      "size_human": "498.2 KB",
+      "sha256": "4786c4ead2aa380758f285ff830f19a82dd8c91d4393f42e3f82418baaf43b50",
       "files_count": 11,
-      "status": "待提报",
+      "status": "本地离线回归通过；桌面、联网与实际推送未测；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "08-FinanceInvestment"
       },
       "notes": {
         "listing": "tools/listing/legacy/ashare-daily-recap.md",
-        "listing_metadata": "static_archive_only"
+        "listing_metadata": "static_archive_only",
+        "guide": "tools/qa/ashare-daily-recap/README.md",
+        "previous_release": {
+          "version": "1.2.0",
+          "commit": "ccede67f5a81bd743aad7d644bd8fe1ea382ccb1",
+          "sha256": "6414c2c77e90ce2817d169556adb4b7b713db418015e9bd4f0956c0ec7521ebc"
+        },
+        "offline_qa": "从 1.2.1 最终 ZIP 验收；详见指南，不代表平台召唤"
       }
     },
     {

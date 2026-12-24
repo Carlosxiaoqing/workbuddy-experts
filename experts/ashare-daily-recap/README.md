@@ -1,6 +1,6 @@
-# A股盘后复盘解读师 · 1.2.0
+# A股盘后复盘解读师 · 1.2.1
 
-**Expert · [下载同目录 ZIP：ashare-daily-recap-1.2.0.zip](ashare-daily-recap-1.2.0.zip)**
+**Expert · [下载同目录 ZIP：ashare-daily-recap-1.2.1.zip](ashare-daily-recap-1.2.1.zip)**
 
 **解决什么：** 读取已有的盘后日报、周报与历史快照，解释涨停梯队、市场情绪、板块和小盘风格等记录。无数据时按包的约定提示时效，不现编行情。
 
@@ -23,23 +23,18 @@
 
 ## 本地验收
 
-从下载文件所在目录执行下列 **仅检查压缩档、不会运行包内代码** 的命令（Python 3 标准库，Windows 可用 `py -3`）：
+从仓库根目录运行（Python 3.10+，验收依赖 PyYAML，包内取数脚本仅依赖标准库）：
 
-```bash
-python3 -m zipfile -t ashare-daily-recap-1.2.0.zip
+```sh
+python3 -I -B tools/qa/ashare-daily-recap/verify.py
 ```
 
-解压后在专家同名根目录用 `python3 -m json.tool skills/ashare-recap-feed/data/seed/latest.json` 校验样例 JSON。只需要 Python 3，不导入或运行专家脚本。包内另外有 `skills/ashare-recap-feed/scripts/fetch_recap.py`；其在线校验会访问服务，这次未运行。
-
-包内已核对的文件路径（从解压后的同名目录算起）：
-
-- `skills/ashare-recap-feed/data/seed/latest.json`
-- `skills/ashare-recap-feed/scripts/fetch_recap.py`
+想手工看输出，可从新 ZIP 解压，在 `ashare-daily-recap/skills/ashare-recap-feed` 下运行 `python3 -I -B scripts/fetch_recap.py --offline --brief-json`。stdout 是 JSON；stderr 是数据来源，必须一起看。内置种子日期 2026-12-11，不是当日行情。仅选内置种子时用空的 `ASHARE_RECAP_CACHE` 目录，避免读取自己的缓存。HTML 仅写新文件，不会覆盖现有文件。[完整验收指南和边界](../../tools/qa/ashare-daily-recap/README.md)。
 
 ## 验证范围
 
-核对到 manifest、内置快照和脚本路径；未运行历史脚本、未核实时情、缓存降级或 WorkBuddy 召唤。 本次仅为资料回填和 ZIP 静态校验；没有把历史记录标成这次的 WorkBuddy 桌面实测。
+1.2.1 修复主 Agent YAML 解析错误，并区分离线索引、历史周次和机器可读 JSON。已用最终 ZIP 在 Linux Python 3.12 和 3.13 测试。未访问真实数据服务、创建定时推送、测试通知送达、WorkBuddy 桌面导入或市场审核。
 
 ## 上架资料
 
-[当前归档版本的上架资料：包内字段、文案草稿、权限边界及待核项](../../tools/listing/legacy/ashare-daily-recap.md) · [通用上架规范](../../tools/listing/README.md)。本次只做资料静态核对；不据此判断 WorkBuddy 后台提审、审核或发布，不把历史记录算作新桌面验收。
+[当前版本的字段、资料和待核项](../../tools/listing/legacy/ashare-daily-recap.md)；[取回旧版 1.2.0](https://github.com/Carlosxiaoqing/workbuddy-experts/blob/ccede67f5a81bd743aad7d644bd8fe1ea382ccb1/experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip)。本次只合并仓库，不提交 WorkBuddy。
