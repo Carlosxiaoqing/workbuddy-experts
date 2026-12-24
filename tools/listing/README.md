@@ -22,6 +22,7 @@
 | 项目变更影响核对专家 | Expert | 36 项 | [project-change-impact-reviewer.md](project-change-impact-reviewer.md) |
 | PDF 发出前检查 | Skill | 42 项 | [pdf-handoff-preflight.md](pdf-handoff-preflight.md) |
 | Markdown 交付链接核对专家 | Expert | 45 项 | [markdown-link-handoff.md](markdown-link-handoff.md) |
+| 跨时区会议时间核对 | Skill | 52 项 | [meeting-timezone-preflight.md](meeting-timezone-preflight.md) |
 
 [历史包上架资料（8 个资产、10 个 ZIP）](legacy/README.md)：与上表的本地已验收卡分开；按原包填静态字段与待核项，不列已审、已发布或已实测。
 

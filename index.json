@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:30:31+09:00",
+  "updated_at": "2026-12-24T11:49:50+09:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -856,6 +856,35 @@
       "notes": {
         "guide": "tools/qa/pdf-handoff-preflight/README.md",
         "listing": "tools/listing/pdf-handoff-preflight.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "meeting-timezone-preflight",
+      "kind": "skill",
+      "display_name_zh": "跨时区会议时间核对",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-24T11:48:27+09:00",
+      "packaged_at_human": "2026-12-24 11:48",
+      "file": "skills/meeting-timezone-preflight/meeting-timezone-preflight-1.0.0.zip",
+      "size_bytes": 10327,
+      "size_human": "10.1 KB",
+      "sha256": "ca8bf0ac9debbce3af7463a84d0d195095627ea5d52a22405bb25b608ad45cf3",
+      "files_count": 6,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/meeting-timezone-preflight/README.md",
+        "listing": "tools/listing/meeting-timezone-preflight.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",

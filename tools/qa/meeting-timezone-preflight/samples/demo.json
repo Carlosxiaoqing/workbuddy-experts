@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "source_zone": "Asia/Shanghai",
+      "local_start": "2026-12-24T09:30",
+      "duration_minutes": 60,
+      "views": [
+        {
+          "zone": "America/Los_Angeles",
+          "window": {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "from": "09:00",
+            "to": "18:00"
+          },
+          "expected": {
+            "local_start": "2026-12-24T17:30"
+          }
+        },
+        {
+          "zone": "Asia/Singapore",
+          "window": {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "from": "09:00",
+            "to": "18:00"
+          },
+          "expected": {
+            "local_start": "2026-12-24T09:30",
+            "utc_offset": "+08:00"
+          }
+        }
+      ]
+    },
+    {
+      "source_zone": "America/New_York",
+      "local_start": "2026-11-01T01:30",
+      "duration_minutes": 45,
+      "views": [
+        {
+          "zone": "Etc/UTC"
+        }
+      ]
+    },
+    {
+      "source_zone": "America/New_York",
+      "local_start": "2026-11-01T01:30",
+      "duration_minutes": 30,
+      "fold_choice": "later",
+      "views": [
+        {
+          "zone": "America/New_York",
+          "expected": {
+            "local_start": "2026-11-01T01:30",
+            "utc_offset": "-05:00"
+          }
+        },
+        {
+          "zone": "Europe/London"
+        }
+      ]
+    },
+    {
+      "source_zone": "America/New_York",
+      "local_start": "2026-03-08T02:15",
+      "duration_minutes": 45,
+      "views": [
+        {
+          "zone": "Asia/Singapore"
+        }
+      ]
+    }
+  ]
+}
