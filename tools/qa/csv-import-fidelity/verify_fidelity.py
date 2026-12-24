@@ -11,8 +11,8 @@ import zipfile
 
 QA=Path(__file__).resolve().parent
 SLUG="csv-import-fidelity"
-ZIP=QA.parents[2]/"skills"/SLUG/(SLUG+"-1.0.0.zip")
-SHA="b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1"
+ZIP=QA.parents[2]/"skills"/SLUG/(SLUG+"-1.0.1.zip")
+SHA="8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5"
 
 
 class Check(unittest.TestCase):
@@ -123,6 +123,30 @@ class Check(unittest.TestCase):
         self.assertEqual(out["columns"][0]["risks"][0]["examples"],[[3,3]])
     def test_25_long_cell(self):
         self.assertIn("long cell",self.types("ID,Detail\nA,"+"M"*33000+"\n"))
+
+
+    def test_26_signed_small_decimal_not_formula(self):
+        self.assertEqual(self.types("a,b,c,d\n-.25,+.5,+.9%,-3.\n"),set())
+    def test_27_decimal_16_significant(self):
+        self.assertIn("decimal precision",self.types("p\n12345678901234.56\n"))
+    def test_28_leading_fractional_zeros(self):
+        self.assertNotIn("decimal precision",self.types("p\n0.0000000000000000123456789012345\n"))
+    def test_29_trailing_zeros_do_not_inflate_precision(self):
+        self.assertNotIn("decimal precision",self.types("p\n12345678901234.500000\n"))
+    def test_30_scientific_decimal_mantissa(self):
+        self.assertEqual(self.types("p\n-1.234567890123456e-20\n"),{"scientific-looking","decimal precision"})
+    def test_31_arithmetic_not_numeric_literal(self):
+        self.assertIn("formula prefix",self.types("p\n-2+3\n"))
+    def test_32_sensitive_precision_value_not_in_html(self):
+        src="12345678901234.56"
+        h=self.call("p\n"+src+"\n",as_html=True)
+        self.assertNotIn(src,h);self.assertIn("可能丢精度",h)
+    def test_33_multiline_and_gap_keep_physical_rows(self):
+        r=self.call('a,p\n"alpha\nbeta",-.25\nmissing\nnext,0.1234567890123456\n')
+        self.assertEqual(r["bad_width_examples"],[{"start":4,"end":4,"actual":1}])
+        self.assertEqual(r["columns"][1]["risks"][0]["examples"],[[5,5]])
+    def test_34_long_percentage(self):
+        self.assertEqual(self.types("p\n-.1234567890123456%\n"),{"decimal precision"})
 
 
 if __name__=="__main__":

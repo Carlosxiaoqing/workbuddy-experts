@@ -4,7 +4,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 资产与版本 | Skill · csv-import-fidelity · 1.0.0 |
+| 资产与版本 | Skill · csv-import-fidelity · 1.0.1 |
 | 中文展示名 | CSV 导入保真检查 |
 | 英文展示名 | CSV Import Fidelity Check |
 | 专家行业分类 | 不适用；本资产是 Skill，不写入专家行业 ID。 |
@@ -17,7 +17,7 @@
 | 输出 | 本地 HTML 或 JSON，含问题量、列名、物理行。 |
 | 权限与限制 | 只分析指定 CSV/TSV；不开 Excel、不执行公式、不返回原始单元格内容。 |
 | 图标和封面 | [头像/图标 PNG](assets/csv-import-fidelity.png)。可选原创 PNG，512×512。官方公开的 Skill 包规范未给独立图标/封面必填要求；待后台表单确认。 额外封面/演示图要求待后台确认。 |
-| 验收 | macOS Python 3.9.6 和 3.11.9 各 25 项通过。 桌面待用户验收。 |
+| 验收 | 本版 Linux Python 3.12/3.13 各 34 项通过。 桌面待用户验收。 |
 
 ## 可填写描述
 
@@ -25,7 +25,7 @@
 
 **此版本 SKILL.md 的 zh 短文案（与上方提交建议分开）**：从源 CSV 查找导入 Excel 时可能变形的值，给出文本候选列和需修复的行。
 
-**详细描述**：对原始 CSV/TSV 作只读导入预检。提醒前导零、16 位及以上整数、容易变成日期或科学计数的编码、结构错位等，给出文本候选列和物理源行。报告不展示单元格原值，不实际导入或修改表格，也不恢复之前已经丢失的字符。
+**详细描述**：对原始 CSV/TSV 作只读导入预检。提醒前导零、16 位及以上整数、超过 15 位有效数字的小数及百分数、容易变成日期或科学计数的编码、结构错位等，给出文本候选列和物理源行。报告不展示单元格原值，不实际导入或修改表格，也不恢复之前已经丢失的字符。
 
 ## 示例
 
@@ -37,6 +37,6 @@
 
 ## 交付文件
 
-- [原 ZIP](../../skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip) · SHA-256：b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1
+- [原 ZIP](../../skills/csv-import-fidelity/csv-import-fidelity-1.0.1.zip) · SHA-256：8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5
 - [验收步骤和合成数据](../qa/csv-import-fidelity/README.md)
 - [类目与上架规范总表](README.md)
