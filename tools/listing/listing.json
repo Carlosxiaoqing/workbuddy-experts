@@ -308,7 +308,7 @@
       "slug": "csv-import-fidelity",
       "kind": "skill",
       "short": "CSV 导入 Excel 前检查编号前导零、长数字、日期样式和列宽错位。",
-      "long": "对原始 CSV/TSV 作只读导入预检。提醒前导零、16 位及以上整数、容易变成日期或科学计数的编码、结构错位等，给出文本候选列和物理源行。报告不展示单元格原值，不实际导入或修改表格，也不恢复之前已经丢失的字符。",
+      "long": "对原始 CSV/TSV 作只读导入预检。提醒前导零、16 位及以上整数、超过 15 位有效数字的小数及百分数、容易变成日期或科学计数的编码、结构错位等，给出文本候选列和物理源行。报告不展示单元格原值，不实际导入或修改表格，也不恢复之前已经丢失的字符。",
       "roles": [
         "数据运营",
         "财务文员",
@@ -328,15 +328,15 @@
       "inputs": "1 份 UTF-8 CSV/TSV；可指定分隔符及文本列名。",
       "outputs": "本地 HTML 或 JSON，含问题量、列名、物理行。",
       "scope": "只分析指定 CSV/TSV；不开 Excel、不执行公式、不返回原始单元格内容。",
-      "cases": 25,
-      "version": "1.0.0",
+      "cases": 34,
+      "version": "1.0.1",
       "display_name": {
         "zh": "CSV 导入保真检查",
         "en": "CSV Import Fidelity Check"
       },
       "package_display_short_zh": "从源 CSV 查找导入 Excel 时可能变形的值，给出文本候选列和需修复的行。",
-      "package_file": "skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip",
-      "sha256": "b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1",
+      "package_file": "skills/csv-import-fidelity/csv-import-fidelity-1.0.1.zip",
+      "sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
       "qa_guide": "tools/qa/csv-import-fidelity/README.md",
       "icon_path": "tools/listing/assets/csv-import-fidelity.png",
       "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",

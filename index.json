@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T11:49:50+09:00",
+  "updated_at": "2026-12-24T20:07:38+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -679,13 +679,13 @@
       "kind": "skill",
       "display_name_zh": "CSV 导入保真检查",
       "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:25:55+08:00",
-      "packaged_at_human": "2026-12-16 07:25",
-      "file": "skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip",
-      "size_bytes": 7993,
-      "size_human": "7.8 KB",
-      "sha256": "b4d8ad3969b1441acd87496fd777dff5d2e74ad0836263f5cda699359e138ab1",
+      "version": "1.0.1",
+      "packaged_at": "2026-12-24T20:07:38+08:00",
+      "packaged_at_human": "2026-12-24 20:07",
+      "file": "skills/csv-import-fidelity/csv-import-fidelity-1.0.1.zip",
+      "size_bytes": 8537,
+      "size_human": "8.3 KB",
+      "sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
       "files_count": 5,
       "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
       "platform": {
@@ -695,7 +695,7 @@
       "notes": {
         "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
         "guide": "tools/qa/csv-import-fidelity/README.md",
-        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "offline_qa": "最终 1.0.1 ZIP：Linux Python 3.12/3.13，各 34 项；桌面未测",
         "listing": "tools/listing/csv-import-fidelity.md",
         "state": {
           "offline_qa": "passed",

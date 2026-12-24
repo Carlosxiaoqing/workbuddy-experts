@@ -10,7 +10,7 @@
 | 会议催办前核对 | Skill | 28 项 × 2 版本 | [meeting-action-proof.md](meeting-action-proof.md) |
 | Word 模板证据填充 | Skill | 25 项 × 2 版本 | [word-template-confirmed.md](word-template-confirmed.md) |
 | ZIP 材料齐套核对 | Skill | 25 项 × 2 版本 | [zip-delivery-inventory.md](zip-delivery-inventory.md) |
-| CSV 导入保真检查 | Skill | 25 项 × 2 版本 | [csv-import-fidelity.md](csv-import-fidelity.md) |
+| CSV 导入保真检查 | Skill | 34 项 × 2 版本 | [csv-import-fidelity.md](csv-import-fidelity.md) |
 | 办公文件交付验收官 | 专家 | 22 项 × 2 版本 | [office-handoff-auditor.md](office-handoff-auditor.md) |
 | 报价版本差异核对 | Skill | 24 项 × 2 版本 | [quote-revision-diff.md](quote-revision-diff.md) |
 | 供应商报价复核官 | 专家 | 22 项 × 2 版本 | [supplier-quote-reviewer.md](supplier-quote-reviewer.md) |

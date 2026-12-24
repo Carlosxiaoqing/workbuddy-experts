@@ -1,8 +1,8 @@
-# CSV 导入保真检查 v1.0.0 · 验收
+# CSV 导入保真检查 v1.0.1 · 验收
 
 **本地自测通过；待用户做 WorkBuddy 桌面验收；未提审、未发布。**
 
-- [技能 ZIP](../../../skills/csv-import-fidelity/csv-import-fidelity-1.0.0.zip)
+- [技能 ZIP](../../../skills/csv-import-fidelity/csv-import-fidelity-1.0.1.zip)
 - [模拟 CSV](demo.csv) · [预期结果](expected.json) · [自动验收脚本](verify_fidelity.py)
 
 ## WorkBuddy 桌面验收
@@ -23,6 +23,6 @@
 python3 -I -B tools/qa/csv-import-fidelity/verify_fidelity.py
 ```
 
-Windows 可用 `py -3`。预期 `Ran 25 tests`、`OK`。macOS Python 3.9.6 / 3.11.9 各通过 25 项，重点覆盖前导零、长编号、区域相关样式、跨行字段、列宽错位和报告不暴露单元格值。不等同于实际 Excel 或 WorkBuddy 桌面实测。
+Windows 可用 `py -3`。预期 `Ran 34 tests`、`OK`。本版 Linux Python 3.12 / 3.13 各通过 34 项，重点覆盖前导零、长编号、小数及百分数的 15 位有效数字边界、普通正负小数与表达式区分、区域相关样式、跨行字段、列宽错位和报告不暴露单元格值。不等同于实际 Excel 或 WorkBuddy 桌面实测。
 
 选题依据：2026-12-16（北京时间）[腾讯 SkillHub 办公效率列表](https://api.skillhub.cn/api/skills?category=office-efficiency&sortBy=downloads&pageSize=14)中 Excel / XLSX 条目显示 568,226 次下载（不是 WorkBuddy 原生榜单）。转换行为参考[微软官方 Excel 数据导入说明](https://support.microsoft.com/en-us/excel/data-import-and-analysis-options-in-excel)与[保留前导零和长数字](https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers)。
