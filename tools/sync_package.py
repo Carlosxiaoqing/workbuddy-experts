@@ -67,6 +67,33 @@ def read_plugin_json(zip_path):
         return plugin, len([n for n in z.namelist() if not n.endswith("/")])
 
 
+def validate_skill_layout(zip_path):
+    """Check the standalone Skill importer layout before touching the repository."""
+    with zipfile.ZipFile(zip_path) as z:
+        names, roots = set(), set()
+        for entry in z.infolist():
+            raw = entry.filename
+            parts = (raw[:-1] if entry.is_dir() else raw).split("/")
+            if (raw in names or any(part in ("", ".", "..") for part in parts)
+                    or any("\\" in part or ":" in part for part in parts)):
+                raise ValueError("Skill ZIP 路径异常或重复")
+            roots.add(parts[0]); names.add(raw)
+            levels = len(parts) if entry.is_dir() else len(parts)-1
+            if levels > 2:
+                raise ValueError("Skill ZIP 目录层级超限（根目录/二级目录/文件）: "+raw)
+        if len(roots) != 1 or next(iter(roots))+"/SKILL.md" not in names:
+            raise ValueError("Skill ZIP 须有唯一根目录及其直接下属的 SKILL.md")
+
+
+def validate_expert_display_name(plugin):
+    name = plugin.get("displayName", {})
+    zh = name.get("zh") if isinstance(name, dict) else None
+    if not isinstance(zh, str) or not zh.strip():
+        raise ValueError("专家中文展示名称不能为空")
+    if len(zh.encode("utf-16-le")) // 2 > 15:
+        raise ValueError("专家中文展示名称超过 15 字")
+
+
 def sha256_of(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -164,6 +191,8 @@ def render_readme(index):
 
 ## 怎么使用
 
+[现有专家与技能迭代清单](tools/maintenance/README.md)：逐项查看优先级、已确认问题、验收重点和无法在本地验证的环节。
+
 打开资产目录里的 **README.md**；每份都直接链接同目录的 ZIP，并写明 WorkBuddy 导入或启用、可复制的合成示例、预期结果和本地验收。桌面实测、GitHub 合并和市场发布是不同状态。历史包的本地验证记录按实际版本注明，不演示真实账号动作。
 
 ## 提交规范
@@ -244,8 +273,18 @@ def cmd_sync(args, index):
     if not os.path.isfile(zip_path):
         sys.exit(f"[x] 文件不存在: {zip_path}")
 
+    if args.kind == "skill":
+        try:
+            validate_skill_layout(zip_path)
+        except (OSError, ValueError, zipfile.BadZipFile) as exc:
+            sys.exit(f"[x] {exc}；未归档或替换文件")
     bucket = KINDS[args.kind]
     plugin, file_count = read_plugin_json(zip_path)
+    if args.kind == "expert":
+        try:
+            validate_expert_display_name(plugin)
+        except ValueError as exc:
+            sys.exit(f"[x] {exc}；未归档或替换文件")
     slug = args.slug or plugin.get("name")
     version = plugin.get("version")
     if plugin.get("__source") == "release.json" and not args.slug:

@@ -1,0 +1,164 @@
+{
+  "ashare-daily-recap": {
+    "priority": "P0",
+    "state": "1.2.1 离线复测通过",
+    "evidence_or_scope": "修复 1.2.0 代理说明 YAML 解析、指定周参数和旧离线资料误称当期；JSON 输出与来源警告分离。",
+    "acceptance": "最终包在两种 Python 下各 25 项通过，覆盖合成缓存和历史种子；实时接口、桌面、实际推送未验。"
+  },
+  "game-production-expert-preview": {
+    "priority": "冻结",
+    "state": "所有版本只读，禁止修改",
+    "evidence_or_scope": "个人、企业两包的中文展示描述各 57 字符、各 5 条快捷提示；公开规范为 40–50 字、3 条。",
+    "acceptance": "个人、企业包及同目录一切文件保留原样。不修复、不换包、不更新目录文档。"
+  },
+  "xhs-tool-promoter": {
+    "priority": "P1",
+    "state": "规范偏差已测",
+    "evidence_or_scope": "中文展示描述 92 字符、4 条快捷提示；现版只做了归档元数据静态校验。",
+    "acceptance": "缩短且不扩大能力承诺；离线跑工具推广素材案例，区分准备文案与实际发布。"
+  },
+  "xhs-review-planner": {
+    "priority": "P1",
+    "state": "规范偏差已测",
+    "evidence_or_scope": "中文展示描述 54 字符、4 条快捷提示；现版仅留档校验。",
+    "acceptance": "按实际能力修名称/描述与快捷提示；以合成内容验证运营计划，不登作者账户。"
+  },
+  "wb-expert-publisher": {
+    "priority": "P0",
+    "state": "名称长度超限（静态）",
+    "evidence_or_scope": "1.0.2 包内中文展示名含空格及英文，共 26 个字符；另一个 Expert 的真实上传表单当前上限为 15，当前包未实际上传。",
+    "acceptance": "缩短 displayName 并同步 Agent 与资料，隔离场景核对，不启用、不提交到平台。"
+  },
+  "requirement-companion": {
+    "priority": "P1",
+    "state": "待专项复核",
+    "evidence_or_scope": "需要明确需求转任务时的缺字段、重复和确认边界。",
+    "acceptance": "用含相同标题不同负责人的合成需求验收，模糊负责人不被自动确定。"
+  },
+  "ppt-studio-nqvexa": {
+    "priority": "冻结",
+    "state": "所有版本只读，禁止修改",
+    "evidence_or_scope": "个人/企业版本独立，不能用一个版本的验证代替另一版。",
+    "acceptance": "个人、企业包及同目录一切文件保留原样。不修复、不换包、不更新目录文档。"
+  },
+  "douyin-account-recut-coach": {
+    "priority": "P1",
+    "state": "待专项复核",
+    "evidence_or_scope": "历史交付是脱敏导入，不是实时账号绑定。",
+    "acceptance": "覆盖账号总量、缺页、重复作品和不同时点快照；无法取得的数据不能出现在结论里。"
+  },
+  "office-handoff-auditor": {
+    "priority": "P0",
+    "state": "1.0.1 平台审核中",
+    "evidence_or_scope": "原版仍内置 CSV 1.0.0。新组件脚本逐字节与已测 CSV 1.0.1 匹配，不改 ZIP/PPTX 两组件。",
+    "acceptance": "两种 Python 终包组合入口各 27 项；12 月 24 日提交方确认新版已提交审核。非审核通过或上架。"
+  },
+  "supplier-quote-reviewer": {
+    "priority": "P1",
+    "state": "待专项复核",
+    "evidence_or_scope": "报价优先级受规格、税率、币种及缺少运费影响。",
+    "acceptance": "同价不同口径、币种不一致和未确认项保持待核；不虚构最低价。"
+  },
+  "decision-brief-deck": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "可编辑决策汇报及来源说明，不等同 Office 真机试放。",
+    "acceptance": "用长中文、缺数据、超宽表和来源缺失复核 PPTX；分开记录文件验证与视觉验证。"
+  },
+  "project-change-impact-reviewer": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "依赖台账中的循环、不完整及方向错误，可能影响结论。",
+    "acceptance": "为同一变更构造上下游与循环、未知节点，以人工预期图核对影响集。"
+  },
+  "markdown-link-handoff": {
+    "priority": "P0",
+    "state": "1.0.1 平台审核中",
+    "evidence_or_scope": "旧名在实际上传表单报 17/15 字；新名 Markdown链接核对 12 字，包内、资料和召唤入口一致。",
+    "acceptance": "最终 ZIP 双环境各 47 项；12 月 24 日提交方确认新名称已通过后台解析并进入审核中。不等于审核通过或上架。"
+  },
+  "csv-import-fidelity": {
+    "priority": "P1",
+    "state": "1.0.1 平台审核中",
+    "evidence_or_scope": "1.0.0 把 -.25 误报公式，16 位有效数字小数却无风险提示。",
+    "acceptance": "1.0.1 最终 ZIP 在 Linux Python 3.12/3.13 各通过 34 项，桌面和 Excel 导入仍待验收。 12 月 24 日提交方回报新版已进入审核中，非审核通过或上架。"
+  },
+  "course-progress-companion": {
+    "priority": "留档",
+    "state": "仅保留档案",
+    "evidence_or_scope": "不建议操作真实课程或将旧包直接上架。",
+    "acceptance": "仅核对文档、用途和旧版本来源；如后续重做，限用户自行录入学习记录的离线工具。"
+  },
+  "quote-basis-check": {
+    "priority": "P1",
+    "state": "待专项复核",
+    "evidence_or_scope": "报价基准币种、税口径或包装单位存在错配风险。",
+    "acceptance": "以同币异税、不同单位、未知税率及部分缺项测试，保持不能比较就不排名。"
+  },
+  "rename-plan-preflight": {
+    "priority": "P0",
+    "state": "1.0.1 平台审核中",
+    "evidence_or_scope": "1.0.0 的 8 个演示文件多嵌套一层，被实际上传解析器拒绝；现移到二级 templates，保留 8 个文件的原内容。",
+    "acceptance": "同一终包两个 Python 版本各 36 项；12 月 24 日提交方回报平台已接收新版并显示审核中，非审核通过或上架。"
+  },
+  "pptx-handoff-check": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "PPT 发出前的结构风险不等于真实放映效果。",
+    "acceptance": "合成项目检查隐藏页、讲者备注和外链；输出实际覆盖与需人工检查的部分。"
+  },
+  "meeting-action-proof": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "姓名、截止时间和承诺归属易被系统猜补。",
+    "acceptance": "用两名同名参与者、未定日期和条件式承诺验证，不实际发催办。"
+  },
+  "word-template-confirmed": {
+    "priority": "P1",
+    "state": "待专项复核",
+    "evidence_or_scope": "向 Word 写入字段，需要原证据与模板定位同时成立。",
+    "acceptance": "同名占位符、表格中缺来源和未确认值均测试；不得误回填，原件保持不变。"
+  },
+  "zip-delivery-inventory": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "材料齐套与仅有同名文件是两个不同结论。",
+    "acceptance": "用空文件/重名/子目录与缺失条目组合验证，报告来源和待人工核对项。"
+  },
+  "quote-revision-diff": {
+    "priority": "P1",
+    "state": "待专项复核",
+    "evidence_or_scope": "报价修订若行顺序变化，不应按位置强行对齐。",
+    "acceptance": "测试调序、同 SKU 两条、缺少对照、单位变更，对齐不确定时不产伪差值。"
+  },
+  "eml-evidence-index": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "本地邮件清点不等于访问邮箱、拆附件或自动回复。",
+    "acceptance": "合成多层 MIME、同名附件、缺标题；验证有限摘要和禁止泄露原始邮件正文。"
+  },
+  "subtitle-handoff-preflight": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "断句不同的双轨字幕不应强制逐句算偏移。",
+    "acceptance": "合成重叠、跨段、边界和错分轨，验证部分不可比说明。"
+  },
+  "xlsx-handoff-preflight": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "隐藏区域和外链检测不代表文件已脱敏。",
+    "acceptance": "构造相邻可见/隐藏区域、无外链文件、多个关系类型，检查报告不含值和地址。"
+  },
+  "pdf-handoff-preflight": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "包含图像资源不等于扫描件，附件声明不等于安全。",
+    "acceptance": "混合文本与图像、附件和空页面回归；不提取私有正文、不修改文件。"
+  },
+  "meeting-timezone-preflight": {
+    "priority": "P2",
+    "state": "待专项复核",
+    "evidence_or_scope": "多地跨日、夏令时重复或缺失时刻，必须按所用 tzdata 验收。",
+    "acceptance": "保留已有 52 项特征，复核跨午夜、夏令时与版本误差；桌面导入独立验收。"
+  }
+}
