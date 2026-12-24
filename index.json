@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:19:57+08:00",
+  "updated_at": "2026-12-24T20:32:29+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -789,13 +789,13 @@
       "kind": "skill",
       "display_name_zh": "字幕交付预检",
       "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-18T11:44:22+09:00",
-      "packaged_at_human": "2026-12-18 11:44",
-      "file": "skills/subtitle-handoff-preflight/subtitle-handoff-preflight-1.0.0.zip",
-      "size_bytes": 12573,
-      "size_human": "12.3 KB",
-      "sha256": "20a01365795487c79d14e8922ef9bdf86bfb5db7d665ff37756c1ed39a86c049",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-24T20:32:29+08:00",
+      "packaged_at_human": "2026-12-24 20:32",
+      "file": "skills/subtitle-handoff-preflight/subtitle-handoff-preflight-1.1.0.zip",
+      "size_bytes": 13427,
+      "size_human": "13.1 KB",
+      "sha256": "157830ebee669d325af7c7f56aaf7f14a1543ba0a0132e1a60250f8cf7d5a1ce",
       "files_count": 7,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "platform": {

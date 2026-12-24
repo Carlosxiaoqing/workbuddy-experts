@@ -1,0 +1,122 @@
+[
+  {
+    "id": "V01",
+    "setting": "",
+    "issue": null
+  },
+  {
+    "id": "V02",
+    "setting": "align:start",
+    "issue": null
+  },
+  {
+    "id": "V03",
+    "setting": "align:left",
+    "issue": null
+  },
+  {
+    "id": "V04",
+    "setting": "align:right",
+    "issue": null
+  },
+  {
+    "id": "V05",
+    "setting": "align:end",
+    "issue": null
+  },
+  {
+    "id": "V06",
+    "setting": "align:center",
+    "issue": null
+  },
+  {
+    "id": "V07",
+    "setting": "vertical:rl",
+    "issue": null
+  },
+  {
+    "id": "V08",
+    "setting": "vertical:lr",
+    "issue": null
+  },
+  {
+    "id": "V09",
+    "setting": "size:0%",
+    "issue": null
+  },
+  {
+    "id": "V10",
+    "setting": "size:100%",
+    "issue": null
+  },
+  {
+    "id": "V11",
+    "setting": "size:12.5%",
+    "issue": null
+  },
+  {
+    "id": "V12",
+    "setting": "line:-1 align:end",
+    "issue": null
+  },
+  {
+    "id": "I01",
+    "setting": "align:centre",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I02",
+    "setting": "align:middle",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I03",
+    "setting": "align:Center",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I04",
+    "setting": "vertical:tb",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I05",
+    "setting": "vertical:RL",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I06",
+    "setting": "size:120%",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I07",
+    "setting": "size:-1%",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I08",
+    "setting": "size:30",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I09",
+    "setting": "size:12x%",
+    "issue": "vtt_basic_layout_value"
+  },
+  {
+    "id": "I10",
+    "setting": "align:start align:end",
+    "issue": "vtt_basic_layout_duplicate"
+  },
+  {
+    "id": "I11",
+    "setting": "vertical:rl vertical:lr",
+    "issue": "vtt_basic_layout_duplicate"
+  },
+  {
+    "id": "I12",
+    "setting": "size:25% size:35%",
+    "issue": "vtt_basic_layout_duplicate"
+  }
+]

@@ -42,7 +42,7 @@ P2 | [会议催办前核对](../../skills/meeting-action-proof/README.md) | 待�
 P2 | [跨时区会议时间核对](../../skills/meeting-timezone-preflight/README.md) | 待专项复核 | 多地跨日、夏令时重复或缺失时刻，必须按所用 tzdata 验收。 | 保留已有 52 项特征，复核跨午夜、夏令时与版本误差；桌面导入独立验收。
 P2 | [PDF 发出前检查](../../skills/pdf-handoff-preflight/README.md) | 待专项复核 | 包含图像资源不等于扫描件，附件声明不等于安全。 | 混合文本与图像、附件和空页面回归；不提取私有正文、不修改文件。
 P2 | [PPT 发出前检查](../../skills/pptx-handoff-check/README.md) | 待专项复核 | PPT 发出前的结构风险不等于真实放映效果。 | 合成项目检查隐藏页、讲者备注和外链；输出实际覆盖与需人工检查的部分。
-P2 | [字幕交付预检](../../skills/subtitle-handoff-preflight/README.md) | 待专项复核 | 断句不同的双轨字幕不应强制逐句算偏移。 | 合成重叠、跨段、边界和错分轨，验证部分不可比说明。
+P2 | [字幕交付预检](../../skills/subtitle-handoff-preflight/README.md) | 1.1.0 离线验收完成；新版未提审 | WebVTT 对齐、竖排和框宽度的 12 个无效或重复设置：1.0.0 检出 0/12 → 1.1.0 检出 12/12；12 个合法例两版均零误报。 | [固定 benchmark、两版逐例结果及命令](../qa/subtitle-handoff-preflight/layout-benchmark/README.md)；Linux Python 3.12/3.13 每版 48 项回归；不丢时间条及错分轨不强制配对。桌面与实际播放未测。
 P2 | [Excel 发出前检查](../../skills/xlsx-handoff-preflight/README.md) | 待专项复核 | 隐藏区域和外链检测不代表文件已脱敏。 | 构造相邻可见/隐藏区域、无外链文件、多个关系类型，检查报告不含值和地址。
 P2 | [ZIP 材料齐套核对](../../skills/zip-delivery-inventory/README.md) | 待专项复核 | 材料齐套与仅有同名文件是两个不同结论。 | 用空文件/重名/子目录与缺失条目组合验证，报告来源和待人工核对项。
 留档 | [course-progress-companion](../../skills/course-progress-companion/README.md) | 仅保留档案 | 不建议操作真实课程或将旧包直接上架。 | 仅核对文档、用途和旧版本来源；如后续重做，限用户自行录入学习记录的离线工具。

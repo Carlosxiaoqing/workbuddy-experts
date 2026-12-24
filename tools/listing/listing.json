@@ -678,7 +678,7 @@
       "slug": "subtitle-handoff-preflight",
       "kind": "skill",
       "short": "只读检查 SRT、WebVTT 时间轴、重叠和可读性；明确两轨逐条对应后，定位时间码偏移。",
-      "long": "在交付 SRT 或 WebVTT 字幕前，按原件指纹和行号发现时间倒序、重叠、抄错时间格式、空条目、文字过挤或已知视频时长外的 cue。两个语言版本明确同切分时分别比较起止偏移，不自动猜配对或修改。只输出本地检查报告，不读视频、不上传或认定平台验收。",
+      "long": "在交付 SRT 或 WebVTT 字幕前，按原件指纹和行号发现时间倒序、重叠、抄错时间格式、空条目、文字过挤或已知视频时长外的 cue。两个语言版本明确同切分时分别比较起止偏移，不自动猜配对或修改。WebVTT 增查 align、vertical、size 的取值及重复声明，仅提示复核，不判定播放失败。只输出本地检查报告，不读视频、不上传或认定平台验收。",
       "roles": [
         "视频剪辑",
         "字幕译者",
@@ -698,14 +698,14 @@
       "inputs": "1 个明确指定的本地 UTF-8 SRT/WebVTT，可另附 1 个参考轨和已知成片时长。",
       "outputs": "本地 report.md 和 report.json，按条和行号列时间、可读性与可比偏移。",
       "scope": "只读明确字幕文件，只写新目录。无第三方依赖、不改稿、不打开媒体或连接器、不上传或发布。",
-      "cases": 40,
-      "version": "1.0.0",
+      "cases": 48,
+      "version": "1.1.0",
       "display_name": {
         "zh": "字幕交付预检",
         "en": "Subtitle Handoff Preflight"
       },
       "package_display_short_zh": "只读检查 SRT、WebVTT 时间轴、重叠和可读性；明确两轨逐条对应后，定位时间码偏移。",
-      "package_file": "skills/subtitle-handoff-preflight/subtitle-handoff-preflight-1.0.0.zip",
+      "package_file": "skills/subtitle-handoff-preflight/subtitle-handoff-preflight-1.1.0.zip",
       "qa_guide": "tools/qa/subtitle-handoff-preflight/README.md",
       "icon_path": "tools/listing/assets/subtitle-handoff-preflight.png",
       "marketplace_tags": [],
@@ -722,7 +722,7 @@
       "marketplace_published": false,
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "20a01365795487c79d14e8922ef9bdf86bfb5db7d665ff37756c1ed39a86c049"
+      "sha256": "157830ebee669d325af7c7f56aaf7f14a1543ba0a0132e1a60250f8cf7d5a1ce"
     },
     {
       "slug": "xlsx-handoff-preflight",
