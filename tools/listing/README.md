@@ -5,7 +5,7 @@
 | 资产 | 类型 | 本地自测 | 上架资料 |
 |---|---|---|---|
 | 采购报价口径核对 | Skill | 45 项 × 2 版本 | [quote-basis-check.md](quote-basis-check.md) |
-| 批量改名预检 | Skill | 32 项 × 2 版本 | [rename-plan-preflight.md](rename-plan-preflight.md) |
+| 批量改名预检 | Skill | 36 项 × 2 版本 | [rename-plan-preflight.md](rename-plan-preflight.md) |
 | PPT 发出前检查 | Skill | 24 项 × 2 版本 | [pptx-handoff-check.md](pptx-handoff-check.md) |
 | 会议催办前核对 | Skill | 28 项 × 2 版本 | [meeting-action-proof.md](meeting-action-proof.md) |
 | Word 模板证据填充 | Skill | 25 项 × 2 版本 | [word-template-confirmed.md](word-template-confirmed.md) |

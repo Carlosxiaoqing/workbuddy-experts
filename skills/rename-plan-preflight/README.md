@@ -1,6 +1,6 @@
-# 批量改名预检 · 1.0.0
+# 批量改名预检 · 1.0.1
 
-**Skill · [下载同目录 ZIP：rename-plan-preflight-1.0.0.zip](rename-plan-preflight-1.0.0.zip)**
+**Skill · [下载同目录 ZIP：rename-plan-preflight-1.0.1.zip](rename-plan-preflight-1.0.1.zip)**
 
 **解决什么：** 批量改名前核对目标占用、同名、循环、大小写或 Unicode 冲突与扩展名变化，生成对照报告但不执行改名。
 
@@ -29,11 +29,11 @@
 python3 -I -B tools/qa/rename-plan-preflight/verify_preflight.py
 ```
 
-应看到 `Ran 32 tests` 与 `OK`。脚本解压仓库中对应的实际 ZIP 到临时目录，用合成数据调用。见[自测脚本](../../tools/qa/rename-plan-preflight/verify_preflight.py) / [完整验收指南](../../tools/qa/rename-plan-preflight/README.md) / [模拟改名清单](../../tools/qa/rename-plan-preflight/demo.csv)。
+应看到 `Ran 36 tests` 与 `OK`。脚本解压仓库中对应的实际 ZIP 到临时目录，用合成数据调用。见[自测脚本](../../tools/qa/rename-plan-preflight/verify_preflight.py) / [完整验收指南](../../tools/qa/rename-plan-preflight/README.md) / [模拟改名清单](../../tools/qa/rename-plan-preflight/demo.csv)。
 
 ## 验证范围
 
-原交付记录：macOS Python 3.9.6 和 3.11.9 分别通过 32 项合成自测。**未实测 WorkBuddy 桌面导入与召唤**；本次核对相邻说明、测试入口、链接与原 ZIP 指纹，不代表市场审核或发布。
+原版 1.0.0 在真实上传解析环节被拒绝，返回“目录层级超限”，并非已提审。本版将 8 个模拟文件从三级样例目录移至标准二级目录 `templates/`，同步修改示例命令。实际新版 ZIP 在 Linux Python 3.12 和 3.13 分别通过 36 项（原 32 项 + 4 项打包/入口回归）。新版平台解析仍待验证。**未实测 WorkBuddy 桌面导入与召唤**；改名执行逻辑未改变，不代表市场审核或发布。
 
 ## 上架资料
 
