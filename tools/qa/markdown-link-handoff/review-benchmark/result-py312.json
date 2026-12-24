@@ -1,0 +1,112 @@
+{
+  "python": "3.12.16",
+  "platform": "linux",
+  "fixture_sha256": "de6a528964350ca739c99b09ae2cadd19ccca18d46925a17de74472d146af670",
+  "old_zip_sha256": "0e78e1b885240a29082f10fd329fa5e2473ae93d45410f5b9df71547ff3cb161",
+  "new_zip_sha256": "4d58d958a05af4caef161201fdeabd17a9976a7cf17cdfd1ae0bccfc3157cac1",
+  "results": {
+    "old_no_installed_dependencies": {
+      "cli_exit": 0,
+      "report_pair": true,
+      "documents": 1,
+      "entries": 0,
+      "unverified": [
+        "missing_dependency"
+      ],
+      "parser": null,
+      "anchor_results": [],
+      "anchor_matches": 0,
+      "entry_coverage_matches": 0,
+      "sections": [],
+      "section_matches": 0,
+      "writeback": null
+    },
+    "old_preinstalled_exact_dependencies": {
+      "cli_exit": 0,
+      "report_pair": true,
+      "documents": 1,
+      "entries": 5,
+      "unverified": [],
+      "parser": null,
+      "anchor_results": [
+        "not_implemented",
+        "not_implemented",
+        "not_implemented",
+        "not_implemented",
+        "not_implemented"
+      ],
+      "anchor_matches": 0,
+      "entry_coverage_matches": 0,
+      "sections": [],
+      "section_matches": 0,
+      "writeback": null
+    },
+    "new_no_installed_dependencies": {
+      "cli_exit": 0,
+      "report_pair": true,
+      "documents": 1,
+      "entries": 5,
+      "unverified": [],
+      "parser": "bundled_verified",
+      "anchor_results": [
+        "found",
+        "found",
+        "missing",
+        "unchecked",
+        "unchecked"
+      ],
+      "anchor_matches": 5,
+      "entry_coverage_matches": 5,
+      "sections": [
+        "checked",
+        "partial",
+        "not_checked"
+      ],
+      "section_matches": 3,
+      "writeback": null
+    },
+    "default_inputs_unchanged": true,
+    "old_explicit_writeback": {
+      "cli_exit": 2,
+      "report_pair": false,
+      "documents": 0,
+      "entries": 0,
+      "unverified": null,
+      "parser": null,
+      "anchor_results": [],
+      "anchor_matches": 0,
+      "entry_coverage_matches": 0,
+      "sections": [],
+      "section_matches": 0,
+      "writeback": null
+    },
+    "new_explicit_writeback": {
+      "cli_exit": 0,
+      "report_pair": true,
+      "documents": 1,
+      "entries": 5,
+      "unverified": [],
+      "parser": "bundled_verified",
+      "anchor_results": [
+        "found",
+        "found",
+        "missing",
+        "unchecked",
+        "unchecked"
+      ],
+      "anchor_matches": 5,
+      "entry_coverage_matches": 5,
+      "sections": [
+        "checked",
+        "partial",
+        "not_checked"
+      ],
+      "section_matches": 3,
+      "writeback": "written"
+    },
+    "new_annotations": 5,
+    "new_original_bytes_preserved": true,
+    "other_targets_preserved": true,
+    "gate": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "synthetic": true,
+  "source_relative": "docs/entry.md",
+  "source_utf8_bom_crlf_lines": [
+    "# 快速开始",
+    "",
+    "[同文](#快速开始)",
+    "",
+    "[他文](guide.md#api-v2)",
+    "",
+    "# 进阶",
+    "",
+    "[标题缺失](guide.md#not-there)",
+    "",
+    "[非文档锚点](data.pdf#page=2)",
+    "",
+    "# 收尾",
+    "",
+    "[外部](https://example.invalid/#remote)"
+  ],
+  "target_markdown": "# API v2\n\n## **重复** 标题\n\n## 重复 标题\n",
+  "nonmarkdown_content": "synthetic not open",
+  "expected_anchors": [
+    "found",
+    "found",
+    "missing",
+    "unchecked",
+    "unchecked"
+  ],
+  "expected_cover": [
+    "checked",
+    "checked",
+    "checked",
+    "partial",
+    "not_checked"
+  ],
+  "expected_sections": [
+    "checked",
+    "partial",
+    "not_checked"
+  ],
+  "expected_writeback_annotations": 5
+}

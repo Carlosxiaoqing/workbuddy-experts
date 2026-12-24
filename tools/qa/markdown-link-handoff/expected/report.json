@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "synthetic_demo": true,
   "documents": [
     {
@@ -23,8 +23,10 @@
             3
           ],
           "state": "file_present",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "image",
@@ -33,8 +35,10 @@
             5
           ],
           "state": "file_present",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "image",
@@ -43,8 +47,10 @@
             7
           ],
           "state": "case_or_unicode_mismatch",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "image",
@@ -53,8 +59,10 @@
             9
           ],
           "state": "missing_path",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "link",
@@ -63,8 +71,10 @@
             11
           ],
           "state": "file_present",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "link",
@@ -73,8 +83,10 @@
             13
           ],
           "state": "file_present",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "link",
@@ -83,8 +95,10 @@
             17
           ],
           "state": "outside_root",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "link",
@@ -93,8 +107,10 @@
             19
           ],
           "state": "external_skipped",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "not_checked"
         },
         {
           "kind": "link",
@@ -103,8 +119,10 @@
             21
           ],
           "state": "anchor_only",
+          "anchor_state": "unchecked",
           "anchor_unchecked": true,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "not_checked"
         },
         {
           "kind": "link",
@@ -113,8 +131,10 @@
             23
           ],
           "state": "file_present",
+          "anchor_state": "unchecked",
           "anchor_unchecked": true,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "partial"
         },
         {
           "kind": "link",
@@ -123,8 +143,10 @@
             25
           ],
           "state": "file_present",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": true
+          "query_unchecked": true,
+          "coverage": "partial"
         },
         {
           "kind": "image",
@@ -133,8 +155,10 @@
             27
           ],
           "state": "wrong_type",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "checked"
         },
         {
           "kind": "html",
@@ -143,17 +167,34 @@
             35
           ],
           "state": "html_not_checked",
+          "anchor_state": "not_applicable",
           "anchor_unchecked": false,
-          "query_unchecked": false
+          "query_unchecked": false,
+          "coverage": "not_checked"
         }
       ],
-      "unverified": []
+      "unverified": [],
+      "sections": [
+        {
+          "heading_line": 1,
+          "level": 1,
+          "entry_count": 13,
+          "coverage_counts": {
+            "checked": 8,
+            "partial": 2,
+            "not_checked": 3
+          },
+          "coverage": "partial"
+        }
+      ],
+      "parser": "bundled_verified",
+      "source_sha256": "311e524d091cca0096083c33bed4d24b6530dc5459dd31d7f42f53080a6617d5"
     }
   ],
   "limitations": [
-    "只解析指定的 Markdown，不打开被引用的文件、外部网页、本地网页或图片。",
+    "只解析指定的 Markdown；本地相对锚点仅额外读取根目录内精确匹配的普通 Markdown 标题，非 Markdown 目标只检查路径；不联网。",
     "按 GitHub 文档口径，斜杠开头的链接以选定目录为根；不访问 GitHub、不读取 Git 历史，也不模拟网站路由。",
-    "只核对本地路径存在性和精确写法。锚点、查询参数、HTML、Wiki 链接、未解析的引用式文本以及内容有效性均未检查。",
-    "只给文档号、块行范围、类型、计数与状态。正文、链接标题、文件路径、域名、锚点和查询参数不写入报告。"
+    "锚点采用 GitHub 文档基本标题规则：Unicode 小写、保留字母/数字/组合标记/下划线/连字符，空格变连字符，去标点，处理重复标题。自定义 HTML ID、复杂渲染标题、查询参数、Wiki 链接、网页可用性未验。每份仅核最多 16 个引用目标 Markdown，超量/无法读取待核。",
+    "报告默认只给文件编号、小节标题行、链接块行、状态与计数。仅明确请求 --show-section-titles 时输出小节标题纯文本；原链接、域名、目标锚点、正文、内部路径始终不输出。默认不修改源文件；仅 --write-back 明确指定且与核对源一致时尝试受限状态注释写回。"
   ]
 }

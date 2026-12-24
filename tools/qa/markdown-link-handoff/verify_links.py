@@ -2,6 +2,9 @@
 """Exercise the user CLI, only after extracting the exact release ZIP."""
 import json
 import os
+import re
+import hashlib
+import shutil
 from pathlib import Path
 import stat
 import subprocess
@@ -13,12 +16,13 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[3]
 SLUG="markdown-link-handoff"
 CORE=f"{SLUG}/skills/markdown-link-core"
-ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.0.1.zip")
+ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.1.0.zip")
 QA=Path(__file__).resolve().parent
 MEMBERS={f"{SLUG}/.codebuddy-plugin/plugin.json",f"{SLUG}/agents/{SLUG}.md",
          f"{SLUG}/README.md",f"{SLUG}/avatars/expert.png",f"{CORE}/SKILL.md",
          f"{CORE}/scripts/check_links.py",f"{CORE}/references/requirements.txt",
-         f"{CORE}/references/scope.md",
+         f"{CORE}/references/scope.md",f"{CORE}/references/VENDORED.md",
+         f"{CORE}/references/markdown_it_py-4.4.0-py3-none-any.whl",f"{CORE}/references/mdurl-0.1.2-py3-none-any.whl",
          *(f"{CORE}/fixtures/demo/{x}" for x in (
              "manual/guide.md","assets/handout.txt","assets/Logo.svg","assets/示例 卡.txt"))}
 
@@ -101,7 +105,7 @@ class Package(unittest.TestCase):
         path=self.temp/SLUG/".codebuddy-plugin"/"plugin.json"
         m=json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(m["name"],SLUG)
-        self.assertEqual(m["version"],"1.0.1")
+        self.assertEqual(m["version"],"1.1.0")
         self.assertEqual(m["plugin"],m["name"])
         self.assertEqual(m["defaultInitPrompt"],m["quickPrompts"][0])
         self.assertEqual(len(m["tags"]),3)
@@ -202,7 +206,8 @@ class Package(unittest.TestCase):
     def test_empty_and_anchor_only(self):
         d=self.single("[a]()\n\n[b](#SYNTHETIC-ANCHOR)")
         self.assertEqual(self.states(d),["empty_target","anchor_only"])
-        self.assertTrue(d["entries"][1]["anchor_unchecked"])
+        self.assertEqual(d["entries"][1]["anchor_state"],"missing")
+        self.assertFalse(d["entries"][1]["anchor_unchecked"])
 
     def test_query_fragment_are_opaque(self):
         d=self.single("[a](/file.txt?q=SYNTHETIC-X#SYNTHETIC-Y)",**{"file.txt":"synthetic"})
@@ -272,6 +277,136 @@ class Package(unittest.TestCase):
     def test_utf8_bom(self):
         self.content(self.source,b"\xef\xbb\xbf[bad](missing)")
         self.assertEqual(self.states(self.report()[0]["documents"][0]),["missing_path"])
+
+    def test_same_doc_utf8_heading_marks(self):
+        d=self.single("# Résumé **版本**\n\n[good](#résumé-版本)\n\n[bad](#missing)\n")
+        self.assertEqual([e["anchor_state"] for e in d["entries"]],["found","missing"])
+        self.assertEqual(d["state"],"review")
+        self.assertEqual(d["sections"][0]["coverage"],"checked")
+
+    def test_duplicate_heading_collision_and_setext(self):
+        d=self.single("# X\n# X-1\n# X\n\n**中文**   Example\n-----\n\n[a](#x-2) [b](#x-1) [c](#中文---example)")
+        self.assertEqual([e["anchor_state"] for e in d["entries"]],["found"]*3)
+
+    def test_target_markdown_titles_inlined_and_percent_decode(self):
+        d=self.single("[a](other.md#api-中文-v2) [b](other.md#caf%C3%A9) [c](other.md#API-中文-v2)",
+                      **{"manual/other.md":"# API [中文](docs.md) `v2`!\n\n## Café"})
+        self.assertEqual([e["anchor_state"] for e in d["entries"]],["found","found","missing"])
+
+    def test_linked_non_md_not_opened_for_anchors(self):
+        d=self.single("[a](../item.txt#title)",**{"item.txt":"# title"})
+        self.assertEqual(d["entries"][0]["anchor_state"],"unchecked")
+        self.assertEqual(d["entries"][0]["coverage"],"partial")
+
+    def test_html_custom_id_is_not_guessed_but_known_heading_found(self):
+        d=self.single("# standard\n\nSome <a id='custom'></a> text.\n\n[a](#custom) [b](#standard)")
+        links=[e for e in d["entries"] if e["kind"]=="link"]
+        self.assertEqual([e["anchor_state"] for e in links],["unchecked","found"])
+
+    def test_complex_heading_unknown_not_guessed(self):
+        d=self.single("# normal\n# ![pic](art.png) complex\n\n[a](#normal) [b](#complex)")
+        links=[e for e in d["entries"] if e["kind"]=="link"]
+        self.assertEqual([e["anchor_state"] for e in links],["found","unchecked"])
+
+    def test_section_coverage_and_title_opt_in(self):
+        self.src("# 快速开始\n\n[a](#快速开始) [b](other.md#intro)\n\n# 进阶\n\n[c](other.md#not-there) [d](x.txt#h)\n\n# 收尾\n\n[e](https://example.invalid)")
+        self.content("manual/other.md","# Intro")
+        self.content("manual/x.txt","x")
+        p=self.run_cli("--root",self.root,"--md",self.source,"--show-section-titles","--output-dir",self.out)
+        self.assertEqual(p.returncode,0,p.stderr)
+        d=json.loads((self.out/"report.json").read_text())["documents"][0]
+        self.assertEqual([(e["title"],e["coverage"]) for e in d["sections"]],[("快速开始","checked"),("进阶","partial"),("收尾","not_checked")])
+
+    def test_anchor_file_bound_and_no_hidden(self):
+        for i in range(17):self.content("manual/a%d.md"%i,"# title")
+        d=self.single(" ".join("[x](a%d.md#title)"%i for i in range(17))+" [hidden](/.private/foo.md#title)",
+                      **{".private/foo.md":"# title"})
+        self.assertEqual(sum(e["anchor_state"]=="found" for e in d["entries"]),16)
+        self.assertEqual(d["entries"][16]["anchor_state"],"unchecked")
+        self.assertEqual(d["entries"][17]["state"],"hidden_path_skipped")
+
+    def test_offline_bundle_is_used_with_isolated_python(self):
+        d=self.single("# Heading\n\n[a](#heading)")
+        self.assertEqual(d["parser"],"bundled_verified")
+        self.assertEqual(d["entries"][0]["anchor_state"],"found")
+
+    def test_writeback_default_off_and_one_file_only_bom_crlf(self):
+        orig=b"\xef\xbb\xbf"+("# Heading\r\n\r\n[good](#heading)\r\n\r\n[bad](missing.txt)\r\n").encode()
+        p=self.src(orig);other=self.content("manual/untouched.md","[a](none)")
+        before=other.read_bytes()
+        self.assertEqual(self.run_cli("--root",self.root,"--md",self.source,"--md","manual/untouched.md","--output-dir",self.out).returncode,0)
+        self.assertEqual(p.read_bytes(),orig);self.assertEqual(other.read_bytes(),before)
+        self.out=self.dir/"result2"
+        run=self.run_cli("--root",self.root,"--md",self.source,"--md","manual/untouched.md","--write-back",self.source,"--output-dir",self.out)
+        self.assertEqual(run.returncode,0,run.stderr)
+        d=json.loads((self.out/"report.json").read_text())["documents"][0]
+        self.assertEqual(d["writeback"],"written")
+        self.assertEqual(other.read_bytes(),before)
+        result=p.read_bytes()
+        self.assertIn(b"path=missing_path",result)
+        self.assertEqual(re.sub(br"\r\n<!-- workbuddy-link-audit:v1 [^\r\n]* -->\r\n\r\n",b"",result),orig)
+
+    def test_no_final_line_ending_keeps_previous_crlf_style(self):
+        orig=b"# Heading\r\n\r\n[good](#heading)"
+        p=self.src(orig)
+        run=self.run_cli("--root",self.root,"--md",self.source,"--write-back",self.source,"--output-dir",self.out)
+        self.assertEqual(run.returncode,0,run.stderr)
+        result=p.read_bytes()
+        self.assertTrue(result.startswith(orig+b"\r\n"))
+        self.assertNotIn(b"\n",result.replace(b"\r\n",b""))
+        self.assertEqual(json.loads((self.out/"report.json").read_text())["documents"][0]["writeback"],"written")
+
+    def test_writeback_other_target_rejected(self):
+        p=self.src("[a](missing)");other=self.content("manual/b.md","[b](missing)")
+        old=(p.read_bytes(),other.read_bytes())
+        r=self.run_cli("--root",self.root,"--md",self.source,"--write-back","manual/b.md","--output-dir",self.out)
+        self.assertNotEqual(r.returncode,0);self.assertEqual((p.read_bytes(),other.read_bytes()),old)
+        self.assertFalse(self.out.exists())
+
+    @unittest.skipUnless(hasattr(os,"link"),"hard-link support needed")
+    def test_writeback_shared_hard_link_refused(self):
+        p=self.src("[a](missing)")
+        try:os.link(p,self.dir/"outside.md")
+        except OSError:self.skipTest("hard links unavailable")
+        r=self.run_cli("--root",self.root,"--md",self.source,"--write-back",self.source,"--output-dir",self.out)
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual(json.loads((self.out/"report.json").read_text())["documents"][0]["writeback"],"not_written_shared_file")
+        self.assertEqual(p.read_text(),"[a](missing)")
+
+    def test_writeback_does_not_change_links_or_repeat_annotation(self):
+        p=self.src("# Heading\n\n[a](#heading)\n")
+        self.assertEqual(self.run_cli("--root",self.root,"--md",self.source,"--write-back",self.source,"--output-dir",self.out).returncode,0)
+        first=p.read_bytes()
+        self.out=self.dir/"second"
+        self.assertEqual(self.run_cli("--root",self.root,"--md",self.source,"--write-back",self.source,"--output-dir",self.out).returncode,0)
+        d=json.loads((self.out/"report.json").read_text())["documents"][0]
+        self.assertEqual(len(d["entries"]),1);self.assertEqual(d["entries"][0]["anchor_state"],"found")
+        self.assertEqual(d["writeback"],"not_written_existing_annotations");self.assertEqual(p.read_bytes(),first)
+
+    def test_writeback_markup_change_safely_refused(self):
+        p=self.src("- [x](other)\n- second item\n");original=p.read_bytes()
+        r=self.run_cli("--root",self.root,"--md",self.source,"--write-back",self.source,"--output-dir",self.out)
+        self.assertEqual(r.returncode,0,r.stderr)
+        d=json.loads((self.out/"report.json").read_text())["documents"][0]
+        self.assertEqual(d["writeback"],"not_written_markup_would_change")
+        self.assertEqual(p.read_bytes(),original)
+
+    def test_missing_or_tampered_bundled_dependency_fails_closed(self):
+        broken=self.dir/"broken"
+        shutil.copytree(self.temp/CORE,broken)
+        (broken/"references"/"mdurl-0.1.2-py3-none-any.whl").write_bytes(b"corrupt")
+        p=self.src("# Heading\n\n[a](#heading)")
+        # Force package lookup to be empty, even if test interpreter has the old dependencies.
+        env=self.dir/"without-site"
+        import venv
+        venv.EnvBuilder(with_pip=False).create(env)
+        py=env/("Scripts/python.exe" if os.name=="nt" else "bin/python")
+        r=subprocess.run([str(py),"-I","-B",str(broken/"scripts/check_links.py"),"--root",str(self.root),"--md",self.source,"--output-dir",str(self.out)],capture_output=True,timeout=30)
+        self.assertEqual(r.returncode,0,r.stderr)
+        d=json.loads((self.out/"report.json").read_text())["documents"][0]
+        self.assertEqual(d["unverified"],["missing_dependency"])
+        self.assertEqual(d["entries"],[])
+        self.assertEqual(p.read_text(),"# Heading\n\n[a](#heading)")
 
     def test_max_source_bytes_plus_one(self):
         self.content(self.source,b"a"*524289)

@@ -885,8 +885,8 @@
     {
       "slug": "markdown-link-handoff",
       "kind": "expert",
-      "short": "核对 Markdown 交付中的本地链接、图片和路径写法，标出缺失或未核位置，不联网也不改原件。",
-      "long": "对明确授权的 Markdown 做搬迁和交付前的本地路径核对，标记缺失、命名错配、目录类型、越界与未查部分。只写匿名报告，不打开目标或网页、不改原文、不验证锚点或渲染。",
+      "short": "核对 Markdown 本地链接、图片和标题锚点，按小节列覆盖与异常，可经授权写回状态。",
+      "long": "检查明确本地根内路径、标题锚点和分节覆盖；按证据区分已核、部分检查和未核。默认只读，明确授权可安全注释写回点名源。外站或实际渲染不验。",
       "roles": [
         "文档负责人",
         "研发交付",
@@ -902,19 +902,19 @@
       "examples": [
         "跑自带的合成交付目录，只告诉我哪些行块的路径缺失、写法不一致或没有检查。",
         "核对刚搬到手册目录的两个 Markdown，只查我点名的文件和本地相对路径，不贴原文。",
-        "复核这份 Markdown 的本地图片和参考链接，跳过网站、锚点和符号链接，不改文件。"
+        "核对我指定文档的路径和标题锚点，按小节统计已核、部分检查、未核；默认只生成报告。"
       ],
-      "inputs": "一个明确本地根与 1–12 个点名的 UTF-8 Markdown；单文件 512 KiB。",
-      "outputs": "根外新目录中的匿名 Markdown 与 JSON；文档号、行块、类型、状态和覆盖。",
-      "scope": "只读点名 Markdown 与目标目录元数据，不联网或打开目标内容。不编辑、不发布，不把路径存在当可渲染。",
-      "cases": 47,
-      "version": "1.0.1",
+      "inputs": "一个明确本地根与 1–12 个点名 UTF-8 Markdown；512 KiB/文件。可另明确授权一个已点名源写回。",
+      "outputs": "根外新本地 Markdown/JSON：标题行（名称按需）、链接块行、锚点、路径事实和小节覆盖；授权时加审计注释。",
+      "scope": "离线 CommonMark；仅根内确切匹配 Markdown 标题可读，隐藏/外链/符号链接不读取。默认只读，明确单源授权才写回；不上传、发布或渲染。",
+      "cases": 63,
+      "version": "1.1.0",
       "display_name": {
         "zh": "Markdown链接核对",
         "en": "Markdown Handoff Link Reviewer"
       },
-      "package_display_short_zh": "核对 Markdown 交付中的本地链接、图片和路径写法，标出缺失或未核位置，不联网也不改原件。",
-      "package_file": "experts/markdown-link-handoff/markdown-link-handoff-1.0.1.zip",
+      "package_display_short_zh": "核对 Markdown 本地链接、图片和标题锚点，按小节列覆盖与异常，可经授权写回状态。",
+      "package_file": "experts/markdown-link-handoff/markdown-link-handoff-1.1.0.zip",
       "qa_guide": "tools/qa/markdown-link-handoff/README.md",
       "icon_path": "tools/listing/assets/markdown-link-handoff.png",
       "marketplace_tags": [
@@ -935,7 +935,7 @@
       "marketplace_published": false,
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "0e78e1b885240a29082f10fd329fa5e2473ae93d45410f5b9df71547ff3cb161"
+      "sha256": "4d58d958a05af4caef161201fdeabd17a9976a7cf17cdfd1ae0bccfc3157cac1"
     },
     {
       "slug": "meeting-timezone-preflight",

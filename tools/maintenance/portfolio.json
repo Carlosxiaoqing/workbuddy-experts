@@ -73,9 +73,9 @@
   },
   "markdown-link-handoff": {
     "priority": "P0",
-    "state": "1.0.1 平台审核中",
-    "evidence_or_scope": "旧名在实际上传表单报 17/15 字；新名 Markdown链接核对 12 字，包内、资料和召唤入口一致。",
-    "acceptance": "最终 ZIP 双环境各 47 项；12 月 24 日提交方确认新名称已通过后台解析并进入审核中。不等于审核通过或上架。"
+    "state": "1.1.0 离线修复验收完成；新版未提审",
+    "evidence_or_scope": "先前审核反馈缺标题锚点核验、依赖缺失与授权写回。本版离线内置解析器、逐项锚点/小节覆盖及安全注释写回。",
+    "acceptance": "[固定五链接三小节 benchmark](../qa/markdown-link-handoff/review-benchmark/README.md)；旧有依赖路径 5 条但锚点及小节 0；新版空环境 5/5 锚点、3/3 小节、5 条实际写回；双环境各 63 项通过。桌面与平台审核未测。"
   },
   "csv-import-fidelity": {
     "priority": "P1",
