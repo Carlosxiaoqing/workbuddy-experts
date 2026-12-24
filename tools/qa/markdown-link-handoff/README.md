@@ -12,7 +12,7 @@ python3 -m venv .markdown-qa-env
 .markdown-qa-env/bin/python -I -B tools/qa/markdown-link-handoff/verify_links.py
 ```
 
-[验收脚本](verify_links.py)先核实 ZIP 精确成员名称、CRC、演示样本，再从实际解包调用。预期 `Ran 45 tests` 和 `OK`。依赖固定为 [markdown-it-py 4.4.0](https://pypi.org/project/markdown-it-py/4.4.0/) 和 [mdurl 0.1.2](https://pypi.org/project/mdurl/0.1.2/)，库不随 ZIP 分发，初次安装之外运行不需网络。
+[验收脚本](verify_links.py)先核实 ZIP 精确成员名称、CRC、演示样本，再从实际解包调用。预期 `Ran 47 tests` 和 `OK`。依赖固定为 [markdown-it-py 4.4.0](https://pypi.org/project/markdown-it-py/4.4.0/) 和 [mdurl 0.1.2](https://pypi.org/project/mdurl/0.1.2/)，库不随 ZIP 分发，初次安装之外运行不需网络。
 
 ## 只有 ZIP 时：直接执行
 
@@ -40,3 +40,5 @@ python3 -m venv .markdown-local-env
 ```
 
 检查的定义详见 [scope.md](scope.md)。WorkBuddy Expert 导入与实际宿主权限待实机；Windows 命令见[同级说明](../../../experts/markdown-link-handoff/README.md)。
+
+本版修复上传名称上限：中文显示名用 `Markdown链接核对`（12 字，含英文）。包内代理、市场资料与召唤名称一致；平台旧版拒绝的字段已在最终 ZIP 复核，新版实际上传解析/审核仍须另验。

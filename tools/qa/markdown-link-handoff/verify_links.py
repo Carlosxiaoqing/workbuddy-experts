@@ -13,7 +13,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[3]
 SLUG="markdown-link-handoff"
 CORE=f"{SLUG}/skills/markdown-link-core"
-ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.0.0.zip")
+ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.0.1.zip")
 QA=Path(__file__).resolve().parent
 MEMBERS={f"{SLUG}/.codebuddy-plugin/plugin.json",f"{SLUG}/agents/{SLUG}.md",
          f"{SLUG}/README.md",f"{SLUG}/avatars/expert.png",f"{CORE}/SKILL.md",
@@ -39,6 +39,20 @@ class Package(unittest.TestCase):
                 p.write_bytes(z.read(name))
         cls.entry=cls.temp/CORE/"scripts"/"check_links.py"
         cls.demo=cls.temp/CORE/"fixtures"/"demo"
+
+    def test_display_name_platform_length(self):
+        label=json.loads((self.temp/SLUG/'.codebuddy-plugin/plugin.json').read_text())['displayName']['zh']
+        self.assertEqual(label,'Markdown链接核对')
+        self.assertEqual(len(label),12)
+        self.assertLessEqual(len(label.encode('utf-16-le'))//2,15)
+        self.assertGreater(len('Markdown 交付链接核对专家'),15)
+
+    def test_current_name_across_user_entry_and_listing(self):
+        label='Markdown链接核对'
+        for p in (self.temp/SLUG/'README.md', self.temp/SLUG/'agents'/(SLUG+'.md'), ROOT/'experts'/SLUG/'README.md', ROOT/'tools/listing'/(SLUG+'.md')):
+            self.assertIn(label,p.read_text(encoding='utf-8'))
+        ix=json.loads((ROOT/'index.json').read_text()); self.assertEqual(next(r for r in ix['experts'] if r['slug']==SLUG)['display_name_zh'],label)
+        self.assertEqual(next(r for r in json.loads((ROOT/'tools/listing/listing.json').read_text())['assets'] if r['slug']==SLUG)['display_name']['zh'],label)
 
     def setUp(self):
         d=tempfile.TemporaryDirectory(dir=self.temp,prefix="case-")
@@ -87,7 +101,7 @@ class Package(unittest.TestCase):
         path=self.temp/SLUG/".codebuddy-plugin"/"plugin.json"
         m=json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(m["name"],SLUG)
-        self.assertEqual(m["version"],"1.0.0")
+        self.assertEqual(m["version"],"1.0.1")
         self.assertEqual(m["plugin"],m["name"])
         self.assertEqual(m["defaultInitPrompt"],m["quickPrompts"][0])
         self.assertEqual(len(m["tags"]),3)
