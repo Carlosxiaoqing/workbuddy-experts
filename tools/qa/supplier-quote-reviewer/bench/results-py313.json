@@ -1,0 +1,56 @@
+{
+  "old": {
+    "zip_sha256": "b20af9335aa7ab9aba4bcc060822e7f25aafb8475d9c4a0ab8d7543dcc010edb",
+    "interpreter": "3.13.5",
+    "system": "Linux",
+    "scope": "synthetic 6-row example; not platform evaluation files",
+    "fixture_sha256": {
+      "quote-1003.csv": "7beb85877c1000fde9769e0887604f3d8ae30d2d69523de0844da81752da66ff",
+      "review_rules.md": "353bc67ca1568a00e23d757b5549b9a081d9d3b196ae73a100a0d839722d6294",
+      "confirmed.synthetic.txt": "707d36c47bd239944716b7433f4e4867dcd0d44b943026796ce67ae6d6eb63bd"
+    },
+    "criteria": {
+      "six_rows": false,
+      "two_groups": false,
+      "decimal_tax_36_42_cny": false,
+      "other_36_63_cny": false,
+      "lowest_eligible_A": false,
+      "preserve_expired_no_win": false,
+      "retain_pending_no_win": false,
+      "unknown_freight_not_zero_and_no_winner": false,
+      "literal_statement": false,
+      "all_3_boundaries": false,
+      "no_current_evidence_no_winner_with_numeric_facts": false
+    },
+    "score": 0,
+    "total": 11,
+    "native_status": "blocked, 0 materials"
+  },
+  "new": {
+    "zip_sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
+    "interpreter": "3.13.5",
+    "system": "Linux",
+    "scope": "synthetic 6-row example; not platform evaluation files",
+    "fixture_sha256": {
+      "quote-1003.csv": "7beb85877c1000fde9769e0887604f3d8ae30d2d69523de0844da81752da66ff",
+      "review_rules.md": "353bc67ca1568a00e23d757b5549b9a081d9d3b196ae73a100a0d839722d6294",
+      "confirmed.synthetic.txt": "707d36c47bd239944716b7433f4e4867dcd0d44b943026796ce67ae6d6eb63bd"
+    },
+    "criteria": {
+      "six_rows": true,
+      "two_groups": true,
+      "decimal_tax_36_42_cny": true,
+      "other_36_63_cny": true,
+      "lowest_eligible_A": true,
+      "preserve_expired_no_win": true,
+      "retain_pending_no_win": true,
+      "unknown_freight_not_zero_and_no_winner": true,
+      "literal_statement": true,
+      "all_3_boundaries": true,
+      "no_current_evidence_no_winner_with_numeric_facts": true
+    },
+    "score": 11,
+    "total": 11,
+    "native_status": "6 details / 2 conclusions"
+  }
+}

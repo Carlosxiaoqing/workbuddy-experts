@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T05:51:24+08:00",
+  "updated_at": "2026-12-25T05:54:17+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -236,14 +236,14 @@
       "kind": "expert",
       "display_name_zh": "供应商报价复核官",
       "profession_zh": "供应商报价复核官",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:40:32+08:00",
-      "packaged_at_human": "2026-12-16 07:40",
-      "file": "experts/supplier-quote-reviewer/supplier-quote-reviewer-1.0.0.zip",
-      "size_bytes": 29208,
-      "size_human": "28.5 KB",
-      "sha256": "b20af9335aa7ab9aba4bcc060822e7f25aafb8475d9c4a0ab8d7543dcc010edb",
-      "files_count": 12,
+      "version": "1.1.0",
+      "packaged_at": "2026-12-25T05:54:17+08:00",
+      "packaged_at_human": "2026-12-25 05:54",
+      "file": "experts/supplier-quote-reviewer/supplier-quote-reviewer-1.1.0.zip",
+      "size_bytes": 40972,
+      "size_human": "40.0 KB",
+      "sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
+      "files_count": 14,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
@@ -253,7 +253,7 @@
         "desktop_qa": "未运行，不阻塞 GitHub 合并。可按 QA 指南自行复核。",
         "guide": "tools/qa/supplier-quote-reviewer/README.md",
         "listing": "tools/listing/supplier-quote-reviewer.md",
-        "offline_qa": "22 项在 macOS Python 3.9.6 / 3.11.9 均通过",
+        "offline_qa": "Linux Python 3.12.16 和 3.13.5 各 66 项最终 ZIP 回归；固定简表同样本 11/11。",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",

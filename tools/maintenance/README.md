@@ -20,7 +20,7 @@ P0 | [办公文件交付验收官](../../experts/office-handoff-auditor/README.m
 P0 | [WorkBuddy 专家 & Skill 自动发布工程师](../../experts/wb-expert-publisher/README.md) | 名称长度超限（静态） | 1.0.2 包内中文展示名含空格及英文，共 26 个字符；另一个 Expert 的真实上传表单当前上限为 15，当前包未实际上传。 | 缩短 displayName 并同步 Agent 与资料，隔离场景核对，不启用、不提交到平台。
 P1 | [短视频数据复盘与剪辑指导](../../experts/douyin-account-recut-coach/README.md) | 待专项复核 | 历史交付是脱敏导入，不是实时账号绑定。 | 覆盖账号总量、缺页、重复作品和不同时点快照；无法取得的数据不能出现在结论里。
 P1 | [需求梳理 · 拆解 · 推进 · 代办](../../experts/requirement-companion/README.md) | 待专项复核 | 需要明确需求转任务时的缺字段、重复和确认边界。 | 用含相同标题不同负责人的合成需求验收，模糊负责人不被自动确定。
-P1 | [供应商报价复核官](../../experts/supplier-quote-reviewer/README.md) | 待专项复核 | 报价优先级受规格、税率、币种及缺少运费影响。 | 同价不同口径、币种不一致和未确认项保持待核；不虚构最低价。
+P1 | [供应商报价复核官](../../experts/supplier-quote-reviewer/README.md) | 1.1.0 离线修复验收完成；新版未提审 | 实际审核反馈简表入口、税率小数及确认来源问题；新版本支持原简表/规则、独立用户确认原件与指纹绑定、明确结果降级，保留未知金额。 | [冻结简表 6 行 2 组 benchmark](../qa/supplier-quote-reviewer/bench/README.md)：指标 0/11 → 11/11；双环境各 66 项回归。未获真实平台测试附件，不宣称平台复跑；身份及桌面未验证。
 P1 | [小红薯账号分析、选题与写笔记](../../experts/xhs-review-planner/README.md) | 规范偏差已测 | 中文展示描述 54 字符、4 条快捷提示；现版仅留档校验。 | 按实际能力修名称/描述与快捷提示；以合成内容验证运营计划，不登作者账户。
 P1 | [小红薯小工具运营专家](../../experts/xhs-tool-promoter/README.md) | 规范偏差已测 | 中文展示描述 92 字符、4 条快捷提示；现版只做了归档元数据静态校验。 | 缩短且不扩大能力承诺；离线跑工具推广素材案例，区分准备文案与实际发布。
 P2 | [项目决策汇报制作](../../experts/decision-brief-deck/README.md) | 待专项复核 | 可编辑决策汇报及来源说明，不等同 Office 真机试放。 | 用长中文、缺数据、超宽表和来源缺失复核 PPTX；分开记录文件验证与视觉验证。
