@@ -936,6 +936,57 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "9b51b3fdf0f3285d52dfa92c3d12dd572d7af14fbc82923c5fb7c5bae8ff905c"
+    },
+    {
+      "slug": "meeting-timezone-preflight",
+      "kind": "skill",
+      "short": "在发会议通知前核对各地日期、当地时间和已声明工时，标明夏令时歧义与错写时间，不查日历或发邀请。",
+      "long": "以明确提供的当地时间、IANA 地区名、时长和已知工时复核跨时区会议草稿，发现日期偏移、时间抄错与夏令时歧义。没有确认就不选，也不声称知道日历忙闲。不创建或发送邀请。",
+      "roles": [
+        "跨区会议组织者",
+        "项目交付",
+        "行政",
+        "跨境协作"
+      ],
+      "industry": "跨行业远程团队与会议通知校对",
+      "triggers": [
+        "跨时区会议核对",
+        "会议通知校对",
+        "夏令时歧义和当地工时"
+      ],
+      "examples": [
+        "跑内置会议样例，指出哪一地是前一天、哪条公告时间错写，以及夏令时重复或不存在的时刻。",
+        "用我确认的脱敏 JSON 核对各地会议信息，只写本地报告，不查日历或代发邀请。",
+        "这个本地开始时间遇到夏令时回拨。若有两个 UTC 候选就同时列出来，不替我选择。"
+      ],
+      "inputs": "一个明确的本地脱敏 JSON，最多12个时间草稿；不用姓名、邮箱或日历资料。",
+      "outputs": "新目录下的 Markdown 与 JSON，包含匿名场次、当地日期/偏移、工时和待核条件。",
+      "scope": "不联网、读指定草稿只写新结果目录、不读取或修改日历、不查真实忙闲或节假日、不发邀请。",
+      "cases": 52,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "跨时区会议时间核对",
+        "en": "Cross-Time-Zone Meeting Check"
+      },
+      "package_display_short_zh": "在发会议通知前核对各地日期、当地时间和已声明工时，标明夏令时歧义与错写时间，不查日历或发邀请。",
+      "package_file": "skills/meeting-timezone-preflight/meeting-timezone-preflight-1.0.0.zip",
+      "qa_guide": "tools/qa/meeting-timezone-preflight/README.md",
+      "icon_path": "tools/listing/assets/meeting-timezone-preflight.png",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "ca8bf0ac9debbce3af7463a84d0d195095627ea5d52a22405bb25b608ad45cf3"
     }
   ]
 }
