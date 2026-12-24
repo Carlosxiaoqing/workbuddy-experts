@@ -907,14 +907,14 @@
       "inputs": "一个明确本地根与 1–12 个点名的 UTF-8 Markdown；单文件 512 KiB。",
       "outputs": "根外新目录中的匿名 Markdown 与 JSON；文档号、行块、类型、状态和覆盖。",
       "scope": "只读点名 Markdown 与目标目录元数据，不联网或打开目标内容。不编辑、不发布，不把路径存在当可渲染。",
-      "cases": 45,
-      "version": "1.0.0",
+      "cases": 47,
+      "version": "1.0.1",
       "display_name": {
-        "zh": "Markdown 交付链接核对专家",
+        "zh": "Markdown链接核对",
         "en": "Markdown Handoff Link Reviewer"
       },
       "package_display_short_zh": "核对 Markdown 交付中的本地链接、图片和路径写法，标出缺失或未核位置，不联网也不改原件。",
-      "package_file": "experts/markdown-link-handoff/markdown-link-handoff-1.0.0.zip",
+      "package_file": "experts/markdown-link-handoff/markdown-link-handoff-1.0.1.zip",
       "qa_guide": "tools/qa/markdown-link-handoff/README.md",
       "icon_path": "tools/listing/assets/markdown-link-handoff.png",
       "marketplace_tags": [
@@ -935,7 +935,7 @@
       "marketplace_published": false,
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "9b51b3fdf0f3285d52dfa92c3d12dd572d7af14fbc82923c5fb7c5bae8ff905c"
+      "sha256": "0e78e1b885240a29082f10fd329fa5e2473ae93d45410f5b9df71547ff3cb161"
     },
     {
       "slug": "meeting-timezone-preflight",
