@@ -157,6 +157,9 @@ def render_card(entry):
     out=[f"# {spec['title']} · 历史上架资料","","**留档，不表示可直接提交。** "+UNKNOWN,
          "",f"[同级使用与验收说明](../../../{entry['readme']}) · [历史资料总表](README.md)",
          "","## 原包静态核对",""]
+    if "revision_qa" in entry:
+        qa=entry["revision_qa"]
+        out += [f"当前包另有独立的[离线验收记录]({qa})。本卡只核对上架字段，旧版的未验证状态不代表新版的离线测试结果。",""]
     for row in entry["archives"]:
         kind="Expert" if row["kind"]=="expert" else "Skill"
         version={"personal":"个人版", "enterprise":"企业版"}.get(row["account"],"仓库当前版本")
@@ -188,13 +191,13 @@ def render_card(entry):
 
 
 def render_home(records):
-    out=["# 历史包上架资料","","这些是已归档包的**静态字段和可填写文案**，不是上架就绪清单，也不代表已经提审、通过或发布。未替换任何 ZIP。双账号项分别核实各包，不能跨用版本。",
+    out=["# 历史包上架资料","","这些是已归档包的**静态字段和可填写文案**，不是上架就绪清单，也不代表已经提审、通过或发布。上架资料本身不运行包；后续迭代的版本和离线测试见各卡。双账号项分别核实各包，不能跨用版本。",
          "",f"{len(records)} 个资产目录，{sum(len(e['archives']) for e in records)} 份 ZIP。正式后台字段、主体资质、账号权限、素材使用权和 WorkBuddy 运行均未核实。",
          "","| 资产 | 归档版本 | 资料 |","|---|---|---|"]
     for e in records:
         archives=" / ".join(x["version"]+{"personal":"（个人）","enterprise":"（企业）"}.get(x["account"],"") for x in e["archives"])
         out.append(f"| {e['draft']['title']} | {archives} | [填写草稿和静态差距]({e['slug']}.md) |")
-    out += ["","静态复核：小游戏两份、Skill 推广和小红薯账号运营的包内中文描述及提示条数不符当前公开规范；A 股 1.2.0 的 Agent YAML 静态解析失败；课程进度助手仅作离线留档，不建议照旧包上传或操作真实课程。详见各卡，不能据此判断平台是否曾审核。",
+    out += ["","静态复核：小游戏两份、Skill 推广和小红薯账号运营的包内中文描述及提示条数不符当前公开规范；A 股原 1.2.0 的 Agent YAML 静态解析失败，1.2.1 已修复并另附离线回归；课程进度助手仅作离线留档，不建议照旧包上传或操作真实课程。详见各卡，不能据此判断平台是否曾审核。",
             "","## 如何只读复核","","在仓库根目录准备 Python 3.10+（独立虚拟环境），然后运行：","",
             "\x60\x60\x60sh","python3 -m venv .listing-qa",
             ".listing-qa/bin/python -m pip install -r tools/listing/legacy/requirements.txt",

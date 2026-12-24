@@ -180,12 +180,12 @@
       "verification": "static_archive_only",
       "archives": [
         {
-          "path": "experts/ashare-daily-recap/ashare-daily-recap-1.2.0.zip",
+          "path": "experts/ashare-daily-recap/ashare-daily-recap-1.2.1.zip",
           "slug": "ashare-daily-recap",
-          "version": "1.2.0",
+          "version": "1.2.1",
           "kind": "expert",
           "account": null,
-          "sha256": "6414c2c77e90ce2817d169556adb4b7b713db418015e9bd4f0956c0ec7521ebc",
+          "sha256": "4786c4ead2aa380758f285ff830f19a82dd8c91d4393f42e3f82418baaf43b50",
           "manifest": "ashare-daily-recap/.codebuddy-plugin/plugin.json",
           "display": {
             "en": "After-Close Recap Officer",
@@ -213,8 +213,7 @@
             "size_bytes": 453301
           },
           "agent": "ashare-daily-recap/agents/ashare-daily-recap.md",
-          "agent_frontmatter": "yaml_parse_error",
-          "agent_error_line": 3
+          "agent_frontmatter": "fields_match"
         }
       ],
       "draft": {
@@ -225,7 +224,7 @@
         "long_zh": "按输入中的资料日期、市场指标和来源整理盘后现象。缺失字段留空，对时间不一致和资料不可读的情况注明边界。无需查询个股交易指令，更不把旧快照写成当日实时数据。",
         "long_en": "Summarize the dated evidence already supplied, identify market signals and gaps, and distinguish present records from historical examples. Do not infer missing values or recommend trades.",
         "triggers": "盘后复盘、历史快照解读、指标口径",
-        "scope": "验收仅使用包内历史种子或合成片段；不刷新实时行情，不使用凭证，不交易。平台展示记录不证明这份 ZIP 版本可解析。",
+        "scope": "仅用内置历史种子和合成缓存做本地验收；不验证线上行情、通知送达、桌面或真实账户。",
         "service": "待确认；包内“金融投资”是专家行业编号，不代表服务类目、主体适用或金融资质。",
         "examples": [
           [
@@ -241,7 +240,8 @@
             "Check whether two synthetic snapshots have comparable dates and definitions; give no trading advice."
           ]
         ]
-      }
+      },
+      "revision_qa": "../../qa/ashare-daily-recap/README.md"
     },
     {
       "slug": "requirement-companion",
