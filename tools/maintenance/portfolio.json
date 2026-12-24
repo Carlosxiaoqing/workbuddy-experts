@@ -139,9 +139,9 @@
   },
   "subtitle-handoff-preflight": {
     "priority": "P2",
-    "state": "待专项复核",
-    "evidence_or_scope": "断句不同的双轨字幕不应强制逐句算偏移。",
-    "acceptance": "合成重叠、跨段、边界和错分轨，验证部分不可比说明。"
+    "state": "1.1.0 离线验收完成；新版未提审",
+    "evidence_or_scope": "WebVTT 对齐、竖排和框宽度的 12 个无效或重复设置：1.0.0 检出 0/12 → 1.1.0 检出 12/12；12 个合法例两版均零误报。",
+    "acceptance": "[固定 benchmark、两版逐例结果及命令](../qa/subtitle-handoff-preflight/layout-benchmark/README.md)；Linux Python 3.12/3.13 每版 48 项回归；不丢时间条及错分轨不强制配对。桌面与实际播放未测。"
   },
   "xlsx-handoff-preflight": {
     "priority": "P2",

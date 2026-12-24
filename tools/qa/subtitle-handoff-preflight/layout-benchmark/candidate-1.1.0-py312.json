@@ -1,0 +1,253 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "version_archive_sha256": "157830ebee669d325af7c7f56aaf7f14a1543ba0a0132e1a60250f8cf7d5a1ce",
+  "corpus_sha256": "0c3501f215f51cc988a32d0a6afdf6602b1f4c5f89eeab7931d19a6b5388d205",
+  "score": {
+    "valid": "12/12",
+    "invalid": "12/12"
+  },
+  "gate": true,
+  "cases": [
+    {
+      "id": "V01",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V02",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V03",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V04",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V05",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V06",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V07",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V08",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V09",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V10",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V11",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "V12",
+      "expected": "no_indicators",
+      "observed": "no_indicators",
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I01",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I02",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I03",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I04",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I05",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I06",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I07",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I08",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I09",
+      "expected": "vtt_basic_layout_value",
+      "observed": [
+        "vtt_basic_layout_value"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I10",
+      "expected": "vtt_basic_layout_duplicate",
+      "observed": [
+        "vtt_basic_layout_duplicate"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I11",
+      "expected": "vtt_basic_layout_duplicate",
+      "observed": [
+        "vtt_basic_layout_duplicate"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    },
+    {
+      "id": "I12",
+      "expected": "vtt_basic_layout_duplicate",
+      "observed": [
+        "vtt_basic_layout_duplicate"
+      ],
+      "verdict_match": true,
+      "cue_preserved": true,
+      "input_unchanged": true,
+      "privacy": true
+    }
+  ]
+}

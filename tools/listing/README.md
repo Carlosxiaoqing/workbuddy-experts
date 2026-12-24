@@ -17,7 +17,7 @@
 | 方案汇报 PPT 制作专家 | 专家 | 34 项（含 PDF） | [decision-brief-deck.md](decision-brief-deck.md) |
 | 抖音账号复盘与剪辑教练 | 专家 | 38 项（含复测） | [douyin-account-recut-coach.md](douyin-account-recut-coach.md) |
 | 本地 EML 邮件清点 | Skill | 36 项 | [eml-evidence-index.md](eml-evidence-index.md) |
-| 字幕交付预检 | Skill | 40 项 | [subtitle-handoff-preflight.md](subtitle-handoff-preflight.md) |
+| 字幕交付预检 | Skill | 48 项＋24 例基准 | [subtitle-handoff-preflight.md](subtitle-handoff-preflight.md) |
 | Excel 发出前检查 | Skill | 36 项 | [xlsx-handoff-preflight.md](xlsx-handoff-preflight.md) |
 | 项目变更影响核对专家 | Expert | 36 项 | [project-change-impact-reviewer.md](project-change-impact-reviewer.md) |
 | PDF 发出前检查 | Skill | 42 项 | [pdf-handoff-preflight.md](pdf-handoff-preflight.md) |

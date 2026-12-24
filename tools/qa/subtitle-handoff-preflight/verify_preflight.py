@@ -6,7 +6,7 @@ from zipfile import ZipFile
 
 SLUG="subtitle-handoff-preflight"
 ROOT=Path(__file__).resolve().parents[3]
-ZIP=ROOT/"skills"/SLUG/(SLUG+"-1.0.0.zip")
+ZIP=ROOT/"skills"/SLUG/(SLUG+"-1.1.0.zip")
 SRT="1\n00:00:00,000 --> 00:00:02,000\nAccepted sample.\n"
 VTT="WEBVTT\n\nmy-private-cue-id\n00:00.000 --> 00:02.000 align:start\nAccepted sample.\n"
 REFS=("demo-localized.srt","demo-source.vtt","demo-with-issues.srt")
@@ -63,9 +63,46 @@ class Ship(unittest.TestCase):
     def test_01_metadata(self):
         a=json.loads((self.pkg/"release.json").read_bytes())
         b=(self.pkg/"SKILL.md").read_text().split("---\n")[1]
-        self.assertEqual(a["version"],"1.0.0");self.assertEqual(a["name"],SLUG)
+        self.assertEqual(a["version"],"1.1.0");self.assertEqual(a["name"],SLUG)
         self.assertIn("display_name: 字幕交付预检",b);self.assertIn("description_zh:",b);self.assertIn("examples_zh:",b)
         self.assertNotIn("allowed-tools",b)
+
+    def test_41_layout_two_cues_do_not_share_seen_settings(self):
+        v="WEBVTT\n\n00:00.000 --> 00:01.000 align:end size:099.99%\nA\n\n00:01.000 --> 00:02.000 align:start size:0100.000%\nB\n"
+        t=self.qa(self.file(v,".vtt"));self.assertEqual(t["state"],"no_indicators");self.assertEqual(t["cue_count"],2)
+
+    def test_42_layout_multiple_settings_do_not_leak_values(self):
+        v=VTT.replace("align:start","align:PRIVATE_SETTING_19\talign:bad size:101%")
+        t=self.qa(self.file(v,".vtt"));q=t["issues"]
+        self.assertEqual(sorted((x["code"],x["setting"]) for x in q),[("vtt_basic_layout_duplicate","align"),("vtt_basic_layout_value","align"),("vtt_basic_layout_value","size")])
+        self.assertTrue(all((x["line"],x["cue"],x["severity"])==(4,1,"review") for x in q))
+        self.assertTrue(t["structural_complete"])
+        self.assertNotIn("PRIVATE_SETTING_19", (self.out/"report.json").read_text()+(self.out/"report.md").read_text())
+
+    def test_43_extreme_percentage_exact_no_float_rounding(self):
+        val="100."+"0"*6000+"1%"
+        t=self.qa(self.file(VTT.replace("align:start","size:"+val)," .vtt".strip()))
+        self.assertEqual([x["code"] for x in t["issues"]],["vtt_basic_layout_value"])
+
+    def test_44_controls_do_not_parse_layout_in_note_text_or_srt(self):
+        v=VTT.replace("WEBVTT\n\n","WEBVTT\n\nNOTE align:middle\nsize:101%\n\n").replace("Accepted sample.","vertical:tb")
+        t=self.qa(self.file(v,".vtt"));self.assertFalse(self.codes(t))
+
+    def test_45_srt_timing_tails_remain_srt_not_vtt(self):
+        v=SRT.replace("02,000","02,000 align:middle");t=self.qa(self.file(v))
+        self.assertEqual(self.codes(t),{"srt_extra_timing"})
+
+    def test_46_out_of_scope_layout_not_claimed_as_error(self):
+        v=VTT.replace("align:start","line:-1 position:50%,line-left region:demo x-example:PRIVATE_EXTENSION")
+        t=self.qa(self.file(v,".vtt"));self.assertEqual(t["state"],"no_indicators")
+
+    def test_47_layout_warning_keeps_confirmed_timing_pairs(self):
+        a=self.file(VTT.replace("align:start","vertical:tb"),".vtt");b=self.file(VTT,".vtt")
+        self.assertEqual(self.pair(a,b)["state"],"within_tolerance")
+
+    def test_48_builtin_percent_not_scientific_or_unicode(self):
+        v=VTT.replace("align:start","size:２% align:center vertical:lr")
+        t=self.qa(self.file(v,".vtt"));self.assertEqual(self.codes(t),{"vtt_basic_layout_value"})
 
     def test_02_demo_exact_380_both_edges(self):
         r=self.run_ok(demo=True);p=r["comparison"]

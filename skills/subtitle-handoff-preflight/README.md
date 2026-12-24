@@ -1,10 +1,14 @@
-# 字幕交付预检 · 1.0.0
+# 字幕交付预检 · 1.1.0
 
-**Skill · [下载同目录 ZIP：subtitle-handoff-preflight-1.0.0.zip](subtitle-handoff-preflight-1.0.0.zip)** · [双轨合成预览](../../tools/qa/subtitle-handoff-preflight/expected/pair/report.md) · [异常示例报告](../../tools/qa/subtitle-handoff-preflight/expected/issues/report.md)
+**Skill · [下载同目录 ZIP：subtitle-handoff-preflight-1.1.0.zip](subtitle-handoff-preflight-1.1.0.zip)** · [双轨合成预览](../../tools/qa/subtitle-handoff-preflight/expected/pair/report.md) · [异常示例报告](../../tools/qa/subtitle-handoff-preflight/expected/issues/report.md)
 
-**解决什么：** 交字幕文件前先检查 SRT/WebVTT 时间码和读速。定位重叠、已知片长外的字幕、字幕太挤等；两个语言版本确实逐条对应时，还能看整体晚了多少，或仅部分条目偏移。
+**解决什么：** 交字幕文件前先检查 SRT/WebVTT 时间码和读速。定位重叠、已知片长外的字幕、字幕太挤；WebVTT 的对齐、竖排方向、字幕框宽度写错或重复时，指出时间行和对应设置。两个语言版本确实逐条对应时，还能看整体晚了多少，或仅部分条目偏移。
 
 **适用／不适用：** 适合短视频、课程、讲座及本地化交接。只比较字幕文件，不自动生成/翻译字幕，不开视频、不验声画同步、不修原件、不代上传，不是播放/无障碍验收。
+
+## 1.1.0 新增：字幕位置为什么没有按设置显示？
+
+例如 `00:00.000 --> 00:02.000 align:middle size:120%` 时间没有错，但两个布局参数不符合 WebVTT 写法；播放器可能忽略它们并采用默认值。新版本给出 **“需复核”＋时间行＋设置名**，不丢掉这条字幕，不中断两轨时码比较，也不擅自改写。可把这行连同一条非敏感测试字幕交给专家，应该看到 2 个布局提醒。改成 `align:center size:80%` 后，这两个提醒应消失。仅检查 align / vertical / size，不承诺播放器实际渲染效果。
 
 ## 导入与启用
 
@@ -33,7 +37,7 @@ python3 -I -B tools/qa/subtitle-handoff-preflight/verify_preflight.py
 
 ## 验证范围
 
-Linux Python 3.12.16 上，最终 ZIP 解包实际入口 40 个合成测试通过（格式、编码、边界、时长、分段不匹配、双轨偏移、敏感内容不输出）。**未实测 WorkBuddy 桌面、剪辑器或视频平台；未登录、未提审、未上架。** 只有本地脚本不联网，不能替宿主或模型保证数据留存方式。
+Linux Python 3.12.16 和 3.13.5 上，最终 ZIP 先后通过原有 40 项与 8 项新增边界回归（每个版本 48/48）（格式、编码、边界、时长、分段不匹配、双轨偏移、敏感内容不输出）。独立[固定布局 benchmark](../../tools/qa/subtitle-handoff-preflight/layout-benchmark/README.md) 的 12 个布局问题，旧版提示 0 个，新版提示 12 个；12 个合规样例两版均无误报。这是合成语法检查，不是线上样本通过率。**1.1.0 未实测 WorkBuddy 桌面或播放器，此版未提审、未上架。** 只有本地脚本不联网，不能替宿主或模型保证数据留存方式。
 
 ## 上架资料
 
