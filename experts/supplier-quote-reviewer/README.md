@@ -1,40 +1,30 @@
-# 供应商报价复核官 · 1.0.0
+# 供应商报价复核官 · 1.1.0
 
-**Expert · [下载同目录 ZIP：supplier-quote-reviewer-1.0.0.zip](supplier-quote-reviewer-1.0.0.zip)**
+**Expert｜[下载完整 ZIP](supplier-quote-reviewer-1.1.0.zip)**
 
-**解决什么：** 先复核当前报价轮和可选旧版，只有口径明确、未漏关键供应商的物料才比含税到货总额。
+**解决什么：** 用原规则和原始报价表审核可确认的金额及轮次证据。
 
-**适用／不适用：** 适合采购报价复核与修订留档；不选中标商、不下单、不联系供应商。
+**适用／不适用：** 适合 用户给一份简化报价 CSV/TSV 和复核规则 Markdown，想先得到逐行、精确到分的含税到货总额，再看哪些供应商可以比。支持标准表、纯值 XLSX、已确认的新旧两版比较。**不适合：** 解释任意行话、猜缺失税费、代替采购定标或发单。
 
 ## 导入与启用
-
-1. 下载上面这个 **专家 ZIP**。打开 WorkBuddy 的「专家·技能·连接器 → 专家 → 我的专家」。如果你的版本提供本地专家导入/安装入口，用它选择 ZIP；不要传到「添加技能」，也不要用提审代替导入。若没有本地导入入口，保留 ZIP，先按下方本地验收走。
-2. 在空白测试工作区新建任务，从专家入口选择并召唤「供应商报价复核官」，再粘贴示例。若不确定官方入口或权限，请先看[专家中心说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Expert-Center)和[专家包规范](https://open.workbuddy.cn/docs/expert)。
+在 WorkBuddy 桌面“专家”入口选择完整专家 ZIP（若当前账号有本地导入），不是“上传技能”。若没有本地专家导入入口，不必为测试提审：解压后在 `supplier-quote-reviewer/skills/supplier-quote-review-core` 下用 Python 3.9+，不需要联网或安装依赖。真实文件用绝对路径和新的报告路径：
+```sh
+python3 -I -B scripts/review.py --current "/工作/报价.csv" --rules "/工作/review_rules.md" --out "/工作/新报告.txt"
+```
+没有当前轮证据不妨碍先列金额。用户已有可核验的确认原件时，再传 `--round-source "/工作/用户确认原件.txt"`；旧的 --current-confirmed 或文件名“1003”都不是依据。确认须来自用户，专家不得代写。[支持的规则、映射与原件格式](../../tools/qa/supplier-quote-reviewer/scope.md)。
 
 ## 直接复制的合成示例
-
-**需要准备：** 你确认的当前轮报价（纯值 XLSX 或 UTF-8 CSV/TSV）；要核上一轮时，两版均提供同字段 CSV/TSV 并给明确标签。
-
+准备[六行模拟报价](../../tools/qa/supplier-quote-reviewer/bench/quote-1003.csv)、[规则](../../tools/qa/supplier-quote-reviewer/bench/review_rules.md)，放入同一测试任务。复制这段：
 ```text
-召唤「供应商报价复核官」，跑内置模拟新旧报价，给我本地 HTML。缺运费或上一轮供应商不见的物料暂停比价，不代表报价撤回、不做采购决定。
+用我附的简表和规则给采购部演示，只列明细和结论。逐行显示可确定的含税到货总额、币种和原始行号，保留过期与待补录，找不到我对轮次的确认就别选最低。
 ```
-
-**预期结果：** A、D 两项可比；A 的模拟乙最低 ¥212.00。B 缺当前运费、C 上一版供应商在当前版缺席，都暂停，不输出排名。
+预期 6 行、2 个物料结论，可算合成甲 CNY 36.42，但不能在无确认时宣布当前轮最低。仅在这个**合成测试**追加[对应的确认样例](../../tools/qa/supplier-quote-reviewer/bench/confirmed.synthetic.txt)后，A 的有效候选中合成甲最低，B 运费未明，不给赢家。真实业务绝不能复用样例确认。
 
 ## 本地验收
-
-进入**本仓库根目录**（应看见 `index.json` 与 `tools/`），使用本机 Python **3.9+**，无需安装第三方库。Windows 可把 `python3` 换成 `py -3`。只有单个下载的 ZIP 时，先[下载完整仓库](https://github.com/Carlosxiaoqing/workbuddy-experts/archive/refs/heads/main.zip)或克隆，再运行：
-
-```bash
-python3 -I -B tools/qa/supplier-quote-reviewer/verify_reviewer.py
-```
-
-应看到 `Ran 22 tests` 与 `OK`。脚本解压仓库中对应的实际 ZIP 到临时目录，用合成数据调用。见[自测脚本](../../tools/qa/supplier-quote-reviewer/verify_reviewer.py) / [完整验收指南](../../tools/qa/supplier-quote-reviewer/README.md) / [模拟旧表](../../tools/qa/supplier-quote-reviewer/demo-previous.csv) / [模拟当前轮](../../tools/qa/supplier-quote-reviewer/demo-current.csv) / [预期报告](../../tools/qa/supplier-quote-reviewer/expected.json)。
+完整仓库根目录运行 `python3 -I -B tools/qa/supplier-quote-reviewer/verify_reviewer.py`。[完整对照基准、例子及命令](../../tools/qa/supplier-quote-reviewer/bench/README.md) / [桌面怎么测](../../tools/qa/supplier-quote-reviewer/README.md)。
 
 ## 验证范围
-
-原交付记录：macOS Python 3.9.6 和 3.11.9 分别通过 22 项合成自测。**未实测 WorkBuddy 桌面导入与召唤**；本次核对相邻说明、测试入口、链接与原 ZIP 指纹，不代表市场审核或发布。
+从最终 ZIP 的真正入口，Linux Python 3.12.16 / 3.13.5 各 66 项回归通过，冻结简表基准 0/11 → 11/11。旧版合成标准表与已确认新旧版功能保留。身份/签名不是本地程序能核验的事实；不支持的规则或运费不明不会硬排。尚未实测本版本 WorkBuddy 桌面、Windows/macOS、平台私有评测或真实报价；1.1.0 未提审/未发布。
 
 ## 上架资料
-
-[该版本上架资料与原始分类](../../tools/listing/supplier-quote-reviewer.md)。目录已收录，不等同市场审核或发布。
+[类别、文案、权限与素材](../../tools/listing/supplier-quote-reviewer.md)。ZIP SHA-256：`11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2`。

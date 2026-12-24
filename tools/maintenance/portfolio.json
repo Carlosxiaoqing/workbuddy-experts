@@ -55,9 +55,9 @@
   },
   "supplier-quote-reviewer": {
     "priority": "P1",
-    "state": "待专项复核",
-    "evidence_or_scope": "报价优先级受规格、税率、币种及缺少运费影响。",
-    "acceptance": "同价不同口径、币种不一致和未确认项保持待核；不虚构最低价。"
+    "state": "1.1.0 离线修复验收完成；新版未提审",
+    "evidence_or_scope": "实际审核反馈简表入口、税率小数及确认来源问题；新版本支持原简表/规则、独立用户确认原件与指纹绑定、明确结果降级，保留未知金额。",
+    "acceptance": "[冻结简表 6 行 2 组 benchmark](../qa/supplier-quote-reviewer/bench/README.md)：指标 0/11 → 11/11；双环境各 66 项回归。未获真实平台测试附件，不宣称平台复跑；身份及桌面未验证。"
   },
   "decision-brief-deck": {
     "priority": "P2",

@@ -1,9 +1,10 @@
 {
   "basis": {
     "name": "quote-basis-check",
-    "version": "1.0.0",
+    "version": "1.0.0+embedded.1",
     "source_archive_sha256": "02e10569d43b98f8e6f22f02aae2644affaf6c319125268a4fd8d0709f8b8a39",
-    "script_sha256": "86447becf3aac76783c1edfa92d934b943350336238954101baf1c36ba1a5202"
+    "script_sha256": "2bc02b3566f4d4d5d04331fbb22d1b8478a8097338dee87d1594bc028113ccd9",
+    "upstream_script_sha256": "86447becf3aac76783c1edfa92d934b943350336238954101baf1c36ba1a5202"
   },
   "revisions": {
     "name": "quote-revision-diff",

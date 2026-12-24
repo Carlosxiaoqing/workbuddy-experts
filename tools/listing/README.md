@@ -13,7 +13,7 @@
 | CSV 导入保真检查 | Skill | 34 项 × 2 版本 | [csv-import-fidelity.md](csv-import-fidelity.md) |
 | 办公文件交付验收官 | 专家 | 27 项 × 2 版本 | [office-handoff-auditor.md](office-handoff-auditor.md) |
 | 报价版本差异核对 | Skill | 24 项 × 2 版本 | [quote-revision-diff.md](quote-revision-diff.md) |
-| 供应商报价复核官 | 专家 | 22 项 × 2 版本 | [supplier-quote-reviewer.md](supplier-quote-reviewer.md) |
+| 供应商报价复核官 | 专家 | 66 项＋11 指标固定基准 × 2 版本 | [supplier-quote-reviewer.md](supplier-quote-reviewer.md) |
 | 方案汇报 PPT 制作专家 | 专家 | 34 项（含 PDF） | [decision-brief-deck.md](decision-brief-deck.md) |
 | 抖音账号复盘与剪辑教练 | 专家 | 38 项（含复测） | [douyin-account-recut-coach.md](douyin-account-recut-coach.md) |
 | 本地 EML 邮件清点 | Skill | 36 项 | [eml-evidence-index.md](eml-evidence-index.md) |
