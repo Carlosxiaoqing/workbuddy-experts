@@ -15,7 +15,7 @@
 优先级 | 项目 | 维护状态 | 已发现的问题或验证范围 | 验收重点
 ---|---|---|---|---
 P0 | [A股盘后复盘解读师](../../experts/ashare-daily-recap/README.md) | 1.2.1 离线复测通过 | 修复 1.2.0 代理说明 YAML 解析、指定周参数和旧离线资料误称当期；JSON 输出与来源警告分离。 | 最终包在两种 Python 下各 25 项通过，覆盖合成缓存和历史种子；实时接口、桌面、实际推送未验。
-P0 | [Markdown 本地引用与交付核对](../../experts/markdown-link-handoff/README.md) | 1.0.1 平台审核中 | 旧名在实际上传表单报 17/15 字；新名 Markdown链接核对 12 字，包内、资料和召唤入口一致。 | 最终 ZIP 双环境各 47 项；12 月 24 日提交方确认新名称已通过后台解析并进入审核中。不等于审核通过或上架。
+P0 | [Markdown 本地引用与交付核对](../../experts/markdown-link-handoff/README.md) | 1.1.0 离线修复验收完成；新版未提审 | 先前审核反馈缺标题锚点核验、依赖缺失与授权写回。本版离线内置解析器、逐项锚点/小节覆盖及安全注释写回。 | [固定五链接三小节 benchmark](../qa/markdown-link-handoff/review-benchmark/README.md)；旧有依赖路径 5 条但锚点及小节 0；新版空环境 5/5 锚点、3/3 小节、5 条实际写回；双环境各 63 项通过。桌面与平台审核未测。
 P0 | [办公文件交付验收官](../../experts/office-handoff-auditor/README.md) | 1.0.1 平台审核中 | 原版仍内置 CSV 1.0.0。新组件脚本逐字节与已测 CSV 1.0.1 匹配，不改 ZIP/PPTX 两组件。 | 两种 Python 终包组合入口各 27 项；12 月 24 日提交方确认新版已提交审核。非审核通过或上架。
 P0 | [WorkBuddy 专家 & Skill 自动发布工程师](../../experts/wb-expert-publisher/README.md) | 名称长度超限（静态） | 1.0.2 包内中文展示名含空格及英文，共 26 个字符；另一个 Expert 的真实上传表单当前上限为 15，当前包未实际上传。 | 缩短 displayName 并同步 Agent 与资料，隔离场景核对，不启用、不提交到平台。
 P1 | [短视频数据复盘与剪辑指导](../../experts/douyin-account-recut-coach/README.md) | 待专项复核 | 历史交付是脱敏导入，不是实时账号绑定。 | 覆盖账号总量、缺页、重复作品和不同时点快照；无法取得的数据不能出现在结论里。
