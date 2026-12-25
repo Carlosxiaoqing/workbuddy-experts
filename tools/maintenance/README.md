@@ -1,6 +1,6 @@
 # 现有专家与技能：迭代与验收
 
-当前登记 **15 个专家、16 个独立技能、33 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
+当前登记 **15 个专家、15 个独立技能、32 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
 
 分工：代理 K 持续维护现有项目；代理 D 只探索新需求、从零开发新专家或技能。两个既有目录 `experts/ppt-studio-nqvexa`、`experts/game-production-expert-preview` 包括其全部版本与文件一律禁止修改；此处只记录状态。
 
@@ -36,7 +36,6 @@ P2 | [项目变更评审与依赖复核](../../experts/project-change-impact-rev
 ---|---|---|---|---
 P0 | [批量改名预检](../../skills/rename-plan-preflight/README.md) | 1.0.1 平台审核中 | 1.0.0 的 8 个演示文件多嵌套一层，被实际上传解析器拒绝；现移到二级 templates，保留 8 个文件的原内容。 | 同一终包两个 Python 版本各 36 项；12 月 24 日提交方回报平台已接收新版并显示审核中，非审核通过或上架。
 P1 | [CSV 导入保真检查](../../skills/csv-import-fidelity/README.md) | 1.0.1 平台审核中 | 1.0.0 把 -.25 误报公式，16 位有效数字小数却无风险提示。 | 1.0.1 最终 ZIP 在 Linux Python 3.12/3.13 各通过 34 项，桌面和 Excel 导入仍待验收。 12 月 24 日提交方回报新版已进入审核中，非审核通过或上架。
-P1 | [采购报价口径核对](../../skills/quote-basis-check/README.md) | 待专项复核 | 报价基准币种、税口径或包装单位存在错配风险。 | 以同币异税、不同单位、未知税率及部分缺项测试，保持不能比较就不排名。
 P1 | [报价版本差异核对](../../skills/quote-revision-diff/README.md) | 待专项复核 | 报价修订若行顺序变化，不应按位置强行对齐。 | 测试调序、同 SKU 两条、缺少对照、单位变更，对齐不确定时不产伪差值。
 P1 | [Word 模板证据填充](../../skills/word-template-confirmed/README.md) | 待专项复核 | 向 Word 写入字段，需要原证据与模板定位同时成立。 | 同名占位符、表格中缺来源和未确认值均测试；不得误回填，原件保持不变。
 P2 | [本地 EML 邮件清点](../../skills/eml-evidence-index/README.md) | 1.0.1 日期校验离线验收通过；未提审 | RFC 5322 邮件头中，老版把 10 条星期/时区分钟错误的输入全部换算成貌似确定的 UTC 日期。 | [固定日期 benchmark](../qa/eml-evidence-index/date-benchmark/README.md)：错误报为待复核 0/10 → 10/10；10 个对照均保持正确。Linux 双版本各通过原有 36 项；无真实邮件、桌面及平台验收。
@@ -63,4 +62,4 @@ P2 | [ZIP 材料齐套核对](../../skills/zip-delivery-inventory/README.md) | �
 
 ## 复核
 
-从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 16 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。
+从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 15 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。

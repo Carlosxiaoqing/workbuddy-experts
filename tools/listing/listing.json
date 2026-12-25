@@ -2,57 +2,6 @@
   "scope": "D 已交付资产的上架资料。未混入其他历史资产。",
   "assets": [
     {
-      "slug": "quote-basis-check",
-      "kind": "skill",
-      "short": "复核同一张报价表的含税到货总额；缺税率、运费或起订量不一致时暂停比价。",
-      "long": "将纯值 Excel、CSV 或 TSV 中的供应商单价按需求数量、税率和本行含税运费换算，并保留金额差异与原表行号。规格、单位、币种不一致，或者有重复报价、报价缺项时标记待复核。只做报价表复核，不抓取商品价格、不换汇、不决定采购或中标。",
-      "roles": [
-        "采购专员",
-        "行政采购",
-        "成本复核人员"
-      ],
-      "industry": "制造业、商贸供应链、行政采购；跨行业通用",
-      "category_alt": "工具 → 报价/比价（官方类目存在；如后台按价格比较功能分类，提交前核实选用）",
-      "triggers": [
-        "供应商同口径比价",
-        "含税到货成本",
-        "这三家报价差在哪里"
-      ],
-      "examples": [
-        "用内置模拟报价显示加税加运费后谁低。",
-        "复核我给的询价工作表；缺税率或超过起订量就暂停。",
-        "输出含税到货总额和原表行号，不做中标建议。"
-      ],
-      "inputs": "1 份纯值 XLSX、UTF-8 CSV 或 TSV；多表 XLSX 指定表名。",
-      "outputs": "本地 HTML 核对单或 JSON，含金额口径和原行号。",
-      "scope": "只读指定表；写指定的新报告。不能代替财务或采购审批。",
-      "cases": 45,
-      "version": "1.0.0",
-      "display_name": {
-        "zh": "采购报价口径核对",
-        "en": "Supplier Quote Check"
-      },
-      "package_display_short_zh": "多家报价先对口径再比价。缺税率、规格冲突或重复报价时暂停该项比较，并标明原表行号。",
-      "package_file": "skills/quote-basis-check/quote-basis-check-1.0.0.zip",
-      "sha256": "02e10569d43b98f8e6f22f02aae2644affaf6c319125268a4fd8d0709f8b8a39",
-      "qa_guide": "tools/qa/quote-basis-check/README.md",
-      "icon_path": "tools/listing/assets/quote-basis-check.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
-      "marketplace_tags": [],
-      "expert_category_id": null,
-      "expert_category_name": null,
-      "suggested_service_category": {
-        "top": "工具",
-        "subcategory": "办公",
-        "third_level": null,
-        "ui_confirmed": false
-      },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
-      "desktop_verified": false
-    },
-    {
       "slug": "rename-plan-preflight",
       "kind": "skill",
       "short": "批量改名先查重名、循环和扩展名变化；只生成核对单，不执行改名。",
