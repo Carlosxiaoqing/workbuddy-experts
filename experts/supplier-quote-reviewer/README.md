@@ -24,7 +24,7 @@ python3 -I -B scripts/review.py --current "/工作/报价.csv" --rules "/工作/
 完整仓库根目录运行 `python3 -I -B tools/qa/supplier-quote-reviewer/verify_reviewer.py`。[完整对照基准、例子及命令](../../tools/qa/supplier-quote-reviewer/bench/README.md) / [桌面怎么测](../../tools/qa/supplier-quote-reviewer/README.md)。
 
 ## 验证范围
-从最终 ZIP 的真正入口，Linux Python 3.12.16 / 3.13.5 各 66 项回归通过，冻结简表基准 0/11 → 11/11。旧版合成标准表与已确认新旧版功能保留。身份/签名不是本地程序能核验的事实；不支持的规则或运费不明不会硬排。尚未实测本版本 WorkBuddy 桌面、Windows/macOS、平台私有评测或真实报价；1.1.0 待发布。
+从最终 ZIP 的真正入口，Linux Python 3.12.16 / 3.13.5 各 66 项回归通过，冻结简表基准 0/11 → 11/11。旧版合成标准表与已确认新旧版功能保留。身份/签名不是本地程序能核验的事实；不支持的规则或运费不明不会硬排。尚未实测本版本 WorkBuddy 桌面、Windows/macOS、平台私有评测或真实报价；1.1.0 已发布。
 
 ## 上架资料
 [类别、文案、权限与素材](../../tools/listing/supplier-quote-reviewer.md)。ZIP SHA-256：`11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2`。

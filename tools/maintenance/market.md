@@ -8,7 +8,9 @@
 | 两份系统导出的 CSV | 对同一个订单号找漏单、重单、金额差异 | [订单与名单对账](../../experts/csv-list-reconciliation/README.md) |
 | 多家供应商或两轮报价 | 统一报价口径，查本轮变动 | [供应商报价复核官](../../experts/supplier-quote-reviewer/README.md) |
 | 发给客户前的文件包 | 核对清单，定位表格与演示稿风险 | [办公文件交付验收官](../../experts/office-handoff-auditor/README.md) |
-| 评审数据、选项和决策点 | 有来源、能编辑的 7 页简报 | [项目决策汇报制作](../../experts/decision-brief-deck/README.md) |
+| 门店销售表或项目简报 | 两期经营对比与下滑门店，或带来源的项目评审稿 | [经营与决策汇报](../../experts/decision-brief-deck/README.md) |
+| 教案、年级、课时 | 生成练习与答案分离的可编辑课件 | [教案转课件](../../experts/lesson-plan-deck/README.md) |
+| 旧 PPTX 文字页 | 重排指定页，按确认过的原句改稿 | [PPT美化与改稿](../../skills/pptx-text-restyle/README.md) |
 
 WorkBuddy 5.13.2 技能市场按安装量排序时，Excel 表格处理、PPT 演示文稿、Word 文档处理位居前三。专家最热页也有 PPT 制作、数据分析和电商运营。榜单是大类信号。验证具体场景时，先用两份合成门店数据展示交付物，检查用户能否从上传文件走到可编辑结果。外部参考包括 [X 办公技能选用讨论](https://x.com/Morry4AI/status/2124005408377586034) 和 [GitHub 多表合并与来源追踪案例](https://github.com/lucas-cr-dev/excel-batch-tool)。本库合并脚本独立实现。
 
@@ -20,7 +22,7 @@ WorkBuddy 5.13.2 技能市场按安装量排序时，Excel 表格处理、PPT �
 | quote-revision-diff | supplier-quote-reviewer | 内置 revisions.py，跨版本差异 |
 | zip-delivery-inventory | office-handoff-auditor | 内置 zip_check.py，交付缺件 |
 
-原始归档可从 [5e0b53c](https://github.com/Carlosxiaoqing/workbuddy-experts/tree/5e0b53cb0dddb134acc83254af0cf93e0bcd0ac8/skills) 恢复。合并依据是功能重叠。仓库调整不改变线上存量用户的安装。CSV 导入保真和 PPT 外发检查仍支持独立使用，先验证用户是否单独调用。
+原始归档可从 [5e0b53c](https://github.com/Carlosxiaoqing/workbuddy-experts/tree/5e0b53cb0dddb134acc83254af0cf93e0bcd0ac8/skills) 恢复。合并依据是功能重叠。2026-12-26 企业端三项均已下架。供应商报价复核官 1.1.0 已公开发布。CSV 导入保真和 PPT 外发检查仍支持独立使用，先验证用户是否单独调用。
 
 ## 定时提报接口
 

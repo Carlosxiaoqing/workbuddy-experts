@@ -1,42 +1,33 @@
-# 方案汇报 PPT 制作专家 · 1.0.0
+# 经营与决策汇报PPT · 1.1.0
 
-**Expert · [下载同目录 ZIP：decision-brief-deck-1.0.0.zip](decision-brief-deck-1.0.0.zip)** · [看 7 页合成 PDF](../../tools/qa/decision-brief-deck/preview/brief.pdf) · [下载可编辑样例 PPTX](../../tools/qa/decision-brief-deck/preview/brief.pptx)
+[下载 decision-brief-deck-1.1.0.zip](decision-brief-deck-1.1.0.zip) · [门店经营复盘.pptx](../../tools/qa/decision-brief-deck/门店经营复盘.pptx)
 
-**解决什么：** 把决策请求、已确认事实、可比指标与后续行动整理成可编辑的评审 PPT；图表可修改，事实和图表数值可追到来源，缺数注明待确认。
+## 解决什么
 
-**适用／不适用：** 适合方案评审、试点扩围、阶段复盘；不做万能 PPT 美化、动画、自动 OCR 或真实性审查，不修改已有 PPT。若已有 PPT、只想排查隐藏页、备注和外链，用 [PPT 发出前检查](../../skills/pptx-handoff-check/README.md)。
+四页经营 PPTX，包含原生图表、变化排序、待查问题和备注来源。项目评审模式保留七页 PPTX 与检查报告。
+
+## 适用／不适用
+
+两期门店 XLSX 或 UTF-8 CSV 汇总表，或已确认的项目简报 JSON 与可选指标 CSV。经营模式适用于 1–8 家门店，每店两期各一条纯值记录。无数据时不填零，不推断下滑原因。
 
 ## 导入与启用
 
-1. 下载上方**专家 ZIP**，打开 WorkBuddy「专家·技能·连接器 → 专家 → 我的专家」。仅当你的版本提供本地专家导入/安装入口时选择 ZIP；不要放进「添加技能」，也不要用提审代替导入。入口不可见时，走下方本地验收。参见 [WorkBuddy 专家中心](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Expert-Center) 与 [专家包规范](https://open.workbuddy.cn/docs/expert)。
-2. 在空白工作区新建任务，从专家入口召唤「方案汇报 PPT 制作专家」。运行环境需要已有 Python 3.10+ 与 `python-pptx==1.0.2`，专家不会自动安装。中文推荐 `Noto Sans CJK SC`，仍要在目标 PowerPoint/WPS 逐页复看。
-3. 真正制作时提供听众、评审范围、要决定的一件事、确认事实和出处、同口径指标（单位和时间窗口）、未确认事项及拟议行动。可用对话粘贴，不用先手写 JSON。专家从明确指定的材料拟出结构与数据，确认后生成；脚本读取已确认 JSON，也可另接一张指标 CSV。读不了的文件请提供必要片段，不主动扫描工作区或跟链接。
+从 WorkBuddy 对应入口添加并启用。若没有本地导入入口，在可信的本地目录解压，进入 `decision-brief-deck/`，准备 Python 3.10+、python-pptx 1.0.2。读取 Excel 另需 openpyxl 3.1.5 与 defusedxml 0.7.1。运行 `python -IB skills/decision-brief-core/scripts/operations.py --demo --out 示例.pptx`，输出路径必须未被占用。操作说明见包内 `skills/decision-brief-core/SKILL.md`。
 
 ## 直接复制的合成示例
 
-**需要准备：** 无。包内用 [合成简报 JSON](../../tools/qa/decision-brief-deck/samples/demo-brief.json)。
+> 用内置门店样例做一份经营复盘PPT，标出销售下滑的门店。
 
-```text
-召唤「方案汇报 PPT 制作专家」。用内置合成样例生成评审 PPT，保留可编辑图表，把缺数据的西区队列标为待确认。
-只用合成材料，输出 brief.pptx 和 qa.json 到新的本地任务目录，不上传或发送。
-```
-
-**预期结果：** 7 页 `brief.pptx`。第 4 页的原生条形图只有试点 **22 分钟**、对照 **36 分钟**，可以「编辑数据」；西区没有图柱，不会补零，在第 5 页列为待确认。第 7 页是来源索引，`qa.json` 为 `needs_confirmation`、原生图表数 1。默认不生成 PDF。来源写入 PPT 备注、图表有嵌入工作簿；外发前请人工复核。
+模拟 4 家门店，上期合计 400,000 元，本期 448,000 元，增长 12%。第 2 页图表可编辑，第 3 页首行南站店减少 12,500 元。另跑原评审样例，西区仍待确认。另可输入“用内置评审样例生成决策PPT”，七页评审样稿与字段说明见下方验收指南。
 
 ## 本地验收
 
-在**仓库根目录**（有 `index.json` 和 `tools/`）运行。只有包时，先 [下载完整仓库](https://github.com/Carlosxiaoqing/workbuddy-experts/archive/refs/heads/main.zip)。准备 Python 3.10+，在独立虚拟环境内手动安装 [固定依赖](../../tools/qa/decision-brief-deck/requirements.txt)，如 `python3 -m pip install -r tools/qa/decision-brief-deck/requirements.txt`；该安装可能需网络，生成脚本不安装或联网。Windows 可用已有依赖的 `py -3` 或虚拟环境的 `python`。
-
-```sh
-python3 -I -B tools/qa/decision-brief-deck/verify_deck.py
-```
-
-默认 34 个试项、`OK (skipped=1)`，PDF 项只在设定本机 LibreOffice 时跑。见 [完整验收步骤](../../tools/qa/decision-brief-deck/README.md)、[测试脚本](../../tools/qa/decision-brief-deck/verify_deck.py)、[合成检查报告](../../tools/qa/decision-brief-deck/preview/qa.json)。
+[回归及手动核对](../../tools/qa/decision-brief-deck/README.md)共 45 项。对比内嵌图表、来源行与两期合计。拒绝公式、重复和缺期。另跑 34 项项目评审回归。
 
 ## 验证范围
 
-最终 ZIP 在 Linux Python 3.12.16 通过 34 项（含 LibreOffice 转 PDF）；合成输出渲染 7 页并逐页目视检查。核对真实入口、可编辑原生文本和图表、嵌入数据、来源、双输入、缺值/零/负值、异常和边界、权限与不覆盖。自动版式检查包含保守的文字宽度、边界与对比度规则，不能替代目标设备目视确认。**WorkBuddy 桌面未实测，PowerPoint/WPS 未实测；已发布。** 脚本本地运行，不替宿主模型保证离线与数据留存。
+本地自测通过；WorkBuddy 桌面未测；未提审/未发布。本地脚本只处理指定材料，另存副本。已用 LibreOffice 渲染合成样稿，字体回退可能影响版式。未验证真实客户文件或 Windows Office。
 
 ## 上架资料
 
-[名称、描述、角色、行业、类目、权限、头像与演示](../../tools/listing/decision-brief-deck.md)。包内专家行业分类已配置，后台服务类目未经核验。
+[说明、图标和示例](../../tools/listing/decision-brief-deck.md) · [版本状态](../../index.json)
