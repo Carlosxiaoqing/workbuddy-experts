@@ -25,6 +25,7 @@
 | 跨时区会议时间核对 | Skill | 52 项 | [meeting-timezone-preflight.md](meeting-timezone-preflight.md) |
 | 双表差异对账专家 | Expert | 31 项（详见验收） | [csv-list-reconciliation.md](csv-list-reconciliation.md) |
 | 双面扫描装订专家 | Expert | 40 项（详见验收） | [duplex-scan-assembler.md](duplex-scan-assembler.md) |
+| 同内容重复文件定位 | Skill | 31 项（详见验收） | [exact-duplicate-files.md](exact-duplicate-files.md) |
 
 [历史包上架资料（8 个资产、10 个 ZIP）](legacy/README.md)：与上表的本地已验收卡分开；按原包填静态字段与待核项，不列已审、已发布或已实测。
 
