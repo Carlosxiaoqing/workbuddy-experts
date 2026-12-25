@@ -20,7 +20,7 @@
 | PDF 发出前检查 | Skill | 42 项 | [pdf-handoff-preflight.md](pdf-handoff-preflight.md) |
 | Markdown链接核对 | Expert | 63 项＋5 链接固定基准 | [markdown-link-handoff.md](markdown-link-handoff.md) |
 | 跨时区会议时间核对 | Skill | 52 项 | [meeting-timezone-preflight.md](meeting-timezone-preflight.md) |
-| 双表差异对账专家 | Expert | 31 项（详见验收） | [csv-list-reconciliation.md](csv-list-reconciliation.md) |
+| 订单与名单对账助手 | Expert | 36 项（详见验收） | [csv-list-reconciliation.md](csv-list-reconciliation.md) |
 | 双面扫描装订专家 | Expert | 40 项（详见验收） | [duplex-scan-assembler.md](duplex-scan-assembler.md) |
 | 同内容重复文件定位 | Skill | 31 项（详见验收） | [exact-duplicate-files.md](exact-duplicate-files.md) |
 | 批量图片缩放 | Skill | 46 项（详见验收） | [image-size-batch.md](image-size-batch.md) |

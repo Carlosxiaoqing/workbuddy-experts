@@ -839,7 +839,7 @@
     {
       "slug": "csv-list-reconciliation",
       "kind": "expert",
-      "short": "根据明确业务主键核对两份表格，定位缺行、重复键、金额与文字字段差异，生成可复查报告并保留原文件。",
+      "short": "上传两份 CSV，按订单号找漏单、重复单和金额差异，生成带原表行号的本地对账报告。",
       "long": "按明确的业务唯一键双向比对两份 CSV/TSV，重复键整组停比；用匿名行号和字段序号报告缺失和差异，不猜业务关系。",
       "roles": [
         "业务运营",
@@ -855,21 +855,21 @@
       ],
       "examples": [
         "跑自带的两表样例，列出双方独有、重复主键、字段差异和未核实行。",
-        "核对我提供的两份 CSV，先确认业务唯一键及要比较的列，不改原表。",
+        "两份 UTF-8 CSV 都用订单号作唯一键，按同币种金额精确对账，标出漏单、重单和差额所在行。",
         "按我确认的编码、字段映射和金额容差复核两个版本，生成本地报告。"
       ],
-      "inputs": "两份指定 CSV/TSV 及用户确认的映射 JSON。",
+      "inputs": "两份同名键和金额列的 UTF-8 CSV，或两份 CSV/TSV 与映射规则。",
       "outputs": "新本地 report.html 与 report.json，可回查源行。",
       "scope": "只读授权输入，写入新目录；不联网、不执行公式、不聚合猜测、不改原件或代付款。",
-      "cases": 31,
-      "version": "1.0.0",
+      "cases": 36,
+      "version": "1.1.0",
       "display_name": {
-        "zh": "双表差异对账专家",
+        "zh": "订单与名单对账助手",
         "en": "Two-List Reconciliation Expert"
       },
-      "package_display_short_zh": "根据明确业务主键核对两份表格，定位缺行、重复键、金额与文字字段差异，生成可复查报告并保留原文件。",
-      "package_file": "experts/csv-list-reconciliation/csv-list-reconciliation-1.0.0.zip",
-      "sha256": "79d657427040de46166b08e674038a995b0d35634d6ad29851adfbb0e137eebc",
+      "package_display_short_zh": "上传两份 CSV，按订单号找漏单、重复单和金额差异，生成带原表行号的本地对账报告。",
+      "package_file": "experts/csv-list-reconciliation/csv-list-reconciliation-1.1.0.zip",
+      "sha256": "25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3",
       "qa_guide": "tools/qa/csv-list-reconciliation/README.md",
       "icon_path": "tools/listing/assets/csv-list-reconciliation.png",
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
