@@ -1042,6 +1042,61 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false
+    },
+    {
+      "slug": "duplex-scan-assembler",
+      "kind": "expert",
+      "short": "将分开扫描的正背面 PDF 按确认的顺反页序交织装订，生成页码映射，保留原件与空白页。",
+      "long": "在仅有单面馈纸扫描仪的场景中，将明确指定的两批可信普通 PDF 按已确认的顺序逐张交织。本地生成新 PDF 与页码映射，校验页数及几何，保留原件和空白页。不做 OCR、签名 PDF 合并或自动推断真实纸张顺序。",
+      "roles": [
+        "档案资料经办",
+        "行政办公人员",
+        "项目交付人员"
+      ],
+      "industry": "办公归档、项目资料交付、文档整编",
+      "triggers": [
+        "单面扫描仪翻页合并",
+        "正背面 PDF 交替装订",
+        "倒序扫描页码还原"
+      ],
+      "examples": [
+        "用内置的正面和倒序背面样例装订，给我 PDF 和逐页来源，不改原件。",
+        "把我指定的正背面扫描 PDF 按已确认的方向交织装订，检查页数并生成映射。",
+        "如果末张没有扫背面，先核对页数，只有确认后才允许末张单面。"
+      ],
+      "inputs": "两份明确指定的可信普通 PDF，各 1–500 页、≤48 MiB，确认背面扫描方向和新输出目录。",
+      "outputs": "新 assembled.pdf（≤128 MiB）及 mapping.json 逐页来源、指纹和检查范围。",
+      "scope": "仅本地读指定源并写全新输出目录；不联网、访问其他资料、解密、自动改写或保留签名，不承诺全量保真。",
+      "cases": 40,
+      "interop": "两版 Linux Python 与合成文字及图像型 PDF Poppler 像素检查；桌面/实物扫描未验",
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "双面扫描装订专家",
+        "en": "Duplex Scan Assembler"
+      },
+      "package_display_short_zh": "将分开扫描的正背面 PDF 按确认的顺反页序交织装订，生成页码映射，保留原件与空白页。",
+      "package_file": "experts/duplex-scan-assembler/duplex-scan-assembler-1.0.0.zip",
+      "sha256": "8f8b43377ff9f28649f0bd4fdc55b03be4c50dd78e129a56846f24eebc310d79",
+      "qa_guide": "tools/qa/duplex-scan-assembler/README.md",
+      "icon_path": "tools/listing/assets/duplex-scan-assembler.png",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "marketplace_tags": [
+        "双面扫描",
+        "PDF 装订",
+        "页码映射"
+      ],
+      "expert_category_id": "10-ProjectQuality",
+      "expert_category_name": "项目质量",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
     }
   ]
 }

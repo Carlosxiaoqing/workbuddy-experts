@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:45:03+08:00",
+  "updated_at": "2026-12-25T10:48:47+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -455,6 +455,35 @@
       "notes": {
         "guide": "tools/qa/csv-list-reconciliation/README.md",
         "listing": "tools/listing/csv-list-reconciliation.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "duplex-scan-assembler",
+      "kind": "expert",
+      "display_name_zh": "双面扫描装订专家",
+      "profession_zh": "扫描资料与页序整理",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-25T10:48:47+08:00",
+      "packaged_at_human": "2026-12-25 10:48",
+      "file": "experts/duplex-scan-assembler/duplex-scan-assembler-1.0.0.zip",
+      "size_bytes": 23560,
+      "size_human": "23.0 KB",
+      "sha256": "8f8b43377ff9f28649f0bd4fdc55b03be4c50dd78e129a56846f24eebc310d79",
+      "files_count": 9,
+      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "guide": "tools/qa/duplex-scan-assembler/README.md",
+        "listing": "tools/listing/duplex-scan-assembler.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
