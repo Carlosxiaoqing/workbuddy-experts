@@ -24,6 +24,7 @@
 | 双面扫描装订专家 | Expert | 40 项（详见验收） | [duplex-scan-assembler.md](duplex-scan-assembler.md) |
 | 同内容重复文件定位 | Skill | 31 项（详见验收） | [exact-duplicate-files.md](exact-duplicate-files.md) |
 | 批量图片缩放 | Skill | 46 项（详见验收） | [image-size-batch.md](image-size-batch.md) |
+| Excel多表合并查重 | Skill | 15 项 | [excel-merge-review.md](excel-merge-review.md) |
 
 [历史包上架资料（8 个资产、10 个 ZIP）](legacy/README.md)：与上表的本地已验收卡分开；按原包填静态字段与待核项，不列已审、已发布或已实测。
 

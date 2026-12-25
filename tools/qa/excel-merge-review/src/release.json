@@ -1,0 +1,5 @@
+{
+  "name": "excel-merge-review",
+  "version": "1.0.0",
+  "displayName": {"zh": "Excel多表合并查重", "en": "Excel Merge and Duplicate Review"}
+}

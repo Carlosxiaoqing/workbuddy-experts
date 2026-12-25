@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T07:15:50+08:00",
+  "updated_at": "2026-12-26T07:17:39+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -897,6 +897,35 @@
       "notes": {
         "guide": "tools/qa/image-size-batch/README.md",
         "listing": "tools/listing/image-size-batch.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "excel-merge-review",
+      "kind": "skill",
+      "display_name_zh": "Excel多表合并查重",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-26T07:17:39+08:00",
+      "packaged_at_human": "2026-12-26 07:17",
+      "file": "skills/excel-merge-review/excel-merge-review-1.0.0.zip",
+      "size_bytes": 6254,
+      "size_human": "6.1 KB",
+      "sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
+      "files_count": 5,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/excel-merge-review/README.md",
+        "listing": "tools/listing/excel-merge-review.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",

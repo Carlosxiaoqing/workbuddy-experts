@@ -1047,6 +1047,56 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "5471e58b2f6ea495b1ae02552daccd897dc1a6609c483af8affd93c1ad6ed7e7"
+    },
+    {
+      "slug": "excel-merge-review",
+      "kind": "skill",
+      "short": "把各门店的 Excel 和 CSV 合成一张总表，按订单号标出重复与缺号，保留来源和行号。",
+      "long": "把各门店日报按列名追加，缺列补空并在汇总页列明。按文本编号标记全部重复行和缺号，保留来源、表名与行号，方便逐笔核实。",
+      "roles": [
+        "门店运营",
+        "销售助理",
+        "行政"
+      ],
+      "industry": "零售、报名管理、行政",
+      "triggers": [
+        "Excel 合并",
+        "门店日报汇总",
+        "名单查重"
+      ],
+      "examples": [
+        "用两家模拟门店跑一次，给我合并后的 Excel，看看哪几行需要核实。",
+        "把这几份门店日报按列名合并，按订单号查重，保留重复行和原行号。",
+        "合并我上传的报名表，用报名编号找重复和空编号，另列各表缺少的列。"
+      ],
+      "inputs": "2 至 30 份纯值 XLSX 或 UTF-8 CSV、文本编号列、多表时共同表名。",
+      "outputs": "带汇总、合并明细、重复与缺号的可编辑 Excel 工作簿。",
+      "scope": "只读指定文件，写入新工作簿，不上传、不删行。",
+      "cases": 15,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "Excel多表合并查重",
+        "en": "Excel Merge and Duplicate Review"
+      },
+      "package_display_short_zh": "把各门店的 Excel 和 CSV 合成一张总表，按订单号标出重复与缺号，保留来源和行号。",
+      "package_file": "skills/excel-merge-review/excel-merge-review-1.0.0.zip",
+      "sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
+      "qa_guide": "tools/qa/excel-merge-review/README.md",
+      "icon_path": "tools/listing/assets/excel-merge-review.png",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false
     }
   ]
 }
