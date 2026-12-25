@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "count": 2,
+  "max_width": 120,
+  "max_height": 120,
+  "jpeg_quality": 88,
+  "icc_policy": "keep",
+  "notes": [
+    "以输入顺序编号，不包含原始路径或名称；不裁切、不放大。",
+    "JPEG 即使不缩放也重新有损编码；输出不保证比输入小。",
+    "清除常见 EXIF/XMP/文字附加数据；默认保留 ICC（可能有元数据）；不保证像素匿名或清除全部隐私。",
+    "不保留其他色彩标签和 DPI；颜色/色彩管理显示或印刷尺寸可能变化。"
+  ],
+  "images": [
+    {
+      "input_number": 1,
+      "file": "image-001.jpg",
+      "format": "JPEG",
+      "raw_pixels": [
+        160,
+        80
+      ],
+      "display_pixels": [
+        80,
+        160
+      ],
+      "output_pixels": [
+        60,
+        120
+      ],
+      "exif_orientation_applied": 6,
+      "source_bytes": 1330,
+      "output_bytes": 1242,
+      "rescaled": true,
+      "alpha_preserved": false,
+      "icc": "absent",
+      "other_color_tags_dropped": false
+    },
+    {
+      "input_number": 2,
+      "file": "image-002.png",
+      "format": "PNG",
+      "raw_pixels": [
+        90,
+        180
+      ],
+      "display_pixels": [
+        90,
+        180
+      ],
+      "output_pixels": [
+        60,
+        120
+      ],
+      "exif_orientation_applied": 1,
+      "source_bytes": 554,
+      "output_bytes": 1357,
+      "rescaled": true,
+      "alpha_preserved": true,
+      "icc": "absent",
+      "other_color_tags_dropped": false
+    }
+  ]
+}

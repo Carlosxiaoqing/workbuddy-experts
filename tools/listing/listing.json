@@ -1148,6 +1148,57 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "36943243a7687cacbe2d374e61ba95e9b2c6df6bddaf4efebbda41fdca1ad782"
+    },
+    {
+      "slug": "image-size-batch",
+      "kind": "skill",
+      "short": "按用户确认的宽高上限批量缩放本地 JPEG 和 PNG，纠正 EXIF 方向、保留透明通道，不裁切、不放大、不覆盖原图。",
+      "long": "指定一批明确授权的本地 JPEG 和 PNG，先按 EXIF 转正，再按最大宽高限制生成保比例、不放大、不裁切的同格式副本；编号避免同名冲突，报告记录尺寸、透明及 ICC 处理。JPEG 重新编码、元数据和色彩处理边界明确，不覆盖、不联网。",
+      "roles": [
+        "内容运营",
+        "电商商品编辑",
+        "办公文档制作",
+        "网页素材维护"
+      ],
+      "industry": "跨行业办公附件与图像素材交付",
+      "triggers": [
+        "批量缩小图片",
+        "限制图片最大宽高",
+        "转正竖拍并保留透明 PNG"
+      ],
+      "examples": [
+        "跑内置图片示例，宽高都限制在 120 像素，检查竖图方向和透明背景。",
+        "把我指定的三张 JPG 做成最长边不超过 1600 像素的副本，按原比例缩小，保留原件。",
+        "把我选择的 PNG 和 JPG 都缩入 800×600 像素，保持透明背景，另建目录，不覆盖。"
+      ],
+      "inputs": "明确本地 JPEG/PNG 绝对路径 1–30 张、最大宽高和新目录，JPEG 质量可选。",
+      "outputs": "同格式缩小副本和 JSON 尺寸报告，以输入序号映射；不回显原路径和文件名。",
+      "scope": "只读已选择的文件，产出全新目录；不裁切、放大、覆盖原件、联网、不自动上传或发送。JPEG有损重编码；不保证压缩至字节值或色彩/隐私完全保真。",
+      "cases": 46,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "批量图片缩放",
+        "en": "Batch Image Resize"
+      },
+      "package_display_short_zh": "按用户确认的宽高上限批量缩放本地 JPEG 和 PNG，纠正 EXIF 方向、保留透明通道，不裁切、不放大、不覆盖原图。",
+      "package_file": "skills/image-size-batch/image-size-batch-1.0.0.zip",
+      "qa_guide": "tools/qa/image-size-batch/README.md",
+      "icon_path": "tools/listing/assets/image-size-batch.png",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "5471e58b2f6ea495b1ae02552daccd897dc1a6609c483af8affd93c1ad6ed7e7"
     }
   ]
 }
