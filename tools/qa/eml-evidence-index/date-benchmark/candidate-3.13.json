@@ -1,0 +1,215 @@
+{
+  "zip_sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e",
+  "cases_sha256": "625164cb8c21db09aa305c80546921f8b5e9180ac868e0318f31b9dd01c8987a",
+  "python": "3.13.5",
+  "system": "Linux",
+  "offline_audit": "pass",
+  "detail": [
+    {
+      "case": "wrong-weekday",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong-local-not-utc-weekday",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong-weekday-leap",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong-weekday-fold",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong-weekday-comment",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "plus-minute-60",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "minus-minute-75",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "plus-minute-99",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "folded-zone",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "comment-does-not-fix-zone",
+      "kind": "invalid",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "ambiguous_or_invalid_date"
+      ],
+      "passed": true
+    },
+    {
+      "case": "local-weekday-prev-utc-day",
+      "kind": "known",
+      "expected": "2026-11-30",
+      "actual": "2026-11-30",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    },
+    {
+      "case": "local-weekday-next-utc-day",
+      "kind": "known",
+      "expected": "2024-03-01",
+      "actual": "2024-03-01",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    },
+    {
+      "case": "no-weekday",
+      "kind": "known",
+      "expected": "2026-11-30",
+      "actual": "2026-11-30",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    },
+    {
+      "case": "minutes-at-59",
+      "kind": "known",
+      "expected": "2026-12-01",
+      "actual": "2026-12-01",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    },
+    {
+      "case": "zone-like-comment",
+      "kind": "known",
+      "expected": "2026-12-01",
+      "actual": "2026-12-01",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    },
+    {
+      "case": "nested-comment",
+      "kind": "known",
+      "expected": "2026-12-01",
+      "actual": "2026-12-01",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    },
+    {
+      "case": "unknown-local-policy",
+      "kind": "unknown",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "unknown_date_timezone"
+      ],
+      "passed": true
+    },
+    {
+      "case": "missing-zone",
+      "kind": "unknown",
+      "expected": null,
+      "actual": null,
+      "state": "review",
+      "flags": [
+        "unknown_date_timezone"
+      ],
+      "passed": true
+    },
+    {
+      "case": "utc-alias",
+      "kind": "known",
+      "expected": "2026-12-01",
+      "actual": "2026-12-01",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    },
+    {
+      "case": "weekday-fold-valid",
+      "kind": "known",
+      "expected": "2026-11-30",
+      "actual": "2026-11-30",
+      "state": "inventoried",
+      "flags": [],
+      "passed": true
+    }
+  ],
+  "passed": 20,
+  "total": 20
+}

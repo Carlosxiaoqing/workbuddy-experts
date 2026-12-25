@@ -39,7 +39,7 @@ P1 | [CSV 导入保真检查](../../skills/csv-import-fidelity/README.md) | 1.0.
 P1 | [采购报价口径核对](../../skills/quote-basis-check/README.md) | 待专项复核 | 报价基准币种、税口径或包装单位存在错配风险。 | 以同币异税、不同单位、未知税率及部分缺项测试，保持不能比较就不排名。
 P1 | [报价版本差异核对](../../skills/quote-revision-diff/README.md) | 待专项复核 | 报价修订若行顺序变化，不应按位置强行对齐。 | 测试调序、同 SKU 两条、缺少对照、单位变更，对齐不确定时不产伪差值。
 P1 | [Word 模板证据填充](../../skills/word-template-confirmed/README.md) | 待专项复核 | 向 Word 写入字段，需要原证据与模板定位同时成立。 | 同名占位符、表格中缺来源和未确认值均测试；不得误回填，原件保持不变。
-P2 | [本地 EML 邮件清点](../../skills/eml-evidence-index/README.md) | 待专项复核 | 本地邮件清点不等于访问邮箱、拆附件或自动回复。 | 合成多层 MIME、同名附件、缺标题；验证有限摘要和禁止泄露原始邮件正文。
+P2 | [本地 EML 邮件清点](../../skills/eml-evidence-index/README.md) | 1.0.1 日期校验离线验收通过；未提审 | RFC 5322 邮件头中，老版把 10 条星期/时区分钟错误的输入全部换算成貌似确定的 UTC 日期。 | [固定日期 benchmark](../qa/eml-evidence-index/date-benchmark/README.md)：错误报为待复核 0/10 → 10/10；10 个对照均保持正确。Linux 双版本各通过原有 36 项；无真实邮件、桌面及平台验收。
 P2 | [同内容重复文件定位](../../skills/exact-duplicate-files/README.md) | 1.0.0 新品本地实测通过 | 只读选定普通文件，写新报告目录；不遍历目录、不查远端、不修改原件、不做空间节省结论。 | 最终 ZIP 31 项（具体环境和覆盖参见本项目验收）；WorkBuddy 桌面导入由用户实测，平台审核另行确认。K 后续负责维护迭代。
 P2 | [批量图片缩放](../../skills/image-size-batch/README.md) | 1.0.0 新品本地实测通过 | 只读已选择的文件，产出全新目录；不裁切、放大、覆盖原件、联网、不自动上传或发送。JPEG有损重编码；不保证压缩至字节值或色彩/隐私完全保真。 | 最终 ZIP 46 项（具体环境和覆盖参见本项目验收）；WorkBuddy 桌面导入由用户实测，平台审核另行确认。K 后续负责维护迭代。
 P2 | [会议催办前核对](../../skills/meeting-action-proof/README.md) | 待专项复核 | 姓名、截止时间和承诺归属易被系统猜补。 | 用两名同名参与者、未定日期和条件式承诺验证，不实际发催办。

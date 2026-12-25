@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:56:21+08:00",
+  "updated_at": "2026-12-25T15:17:00+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -818,13 +818,13 @@
       "kind": "skill",
       "display_name_zh": "本地 EML 邮件清点",
       "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-17T11:48:25+09:00",
-      "packaged_at_human": "2026-12-17 11:48",
-      "file": "skills/eml-evidence-index/eml-evidence-index-1.0.0.zip",
-      "size_bytes": 12897,
-      "size_human": "12.6 KB",
-      "sha256": "7c1ddc332bba80c47dd2f0a0c769d065dd0393bdf95a45f6aa923e3db13e845f",
+      "version": "1.0.1",
+      "packaged_at": "2026-12-25T15:17:00+08:00",
+      "packaged_at_human": "2026-12-25 15:17",
+      "file": "skills/eml-evidence-index/eml-evidence-index-1.0.1.zip",
+      "size_bytes": 13603,
+      "size_human": "13.3 KB",
+      "sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e",
       "files_count": 8,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "platform": {

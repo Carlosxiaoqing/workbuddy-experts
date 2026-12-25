@@ -1,6 +1,6 @@
-# 本地 EML 邮件清点 · 1.0.0
+# 本地 EML 邮件清点 · 1.0.1
 
-**Skill · [下载同目录 ZIP：eml-evidence-index-1.0.0.zip](eml-evidence-index-1.0.0.zip)** · [查看合成报告](../../tools/qa/eml-evidence-index/expected/inventory.md)
+**Skill · [下载同目录 ZIP：eml-evidence-index-1.0.1.zip](eml-evidence-index-1.0.1.zip)** · [查看合成报告](../../tools/qa/eml-evidence-index/expected/inventory.md)
 
 **解决什么：** 把明确指定的导出邮件按 E001 等编号清点，保留原件 SHA-256、字节重复、回复线索和附件结构问题，方便回查。默认不输出姓名/邮箱原文、主题、邮件正文、附件名或路径。
 
@@ -38,3 +38,13 @@ python3 -I -B tools/qa/eml-evidence-index/verify_inventory.py
 ## 上架资料
 
 [名称、描述、触发、权限、适用场景和原创展示图](../../tools/listing/eml-evidence-index.md)；市场表单、正式审核或上架不在本次范围。
+
+## 1.0.1 修复：不要把错误的邮件头算成确定日期
+
+例如星期一与 2026-12-01（星期二）不符，或时区写成 `+0060`：即使明确要求显示 UTC 日期，也只报「需复核」，日期留空。跨午夜时依照邮件头的当地日期核对星期，不依照换算后的 UTC 日期。忽略注释中的数字；未知时区沿用旧版保守处理。本工具不推测送达时间。
+
+从仓库根目录复跑：[固定对照与旧版结果](../../tools/qa/eml-evidence-index/date-benchmark/README.md)。
+
+```sh
+python3 -I -B tools/qa/eml-evidence-index/date-benchmark/run.py skills/eml-evidence-index/eml-evidence-index-1.0.1.zip
+```

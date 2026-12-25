@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 SLUG="eml-evidence-index"
 ROOT=Path(__file__).resolve().parents[3]
-ASSET=ROOT/"skills"/SLUG/(SLUG+"-1.0.0.zip")
+ASSET=ROOT/"skills"/SLUG/(SLUG+"-1.0.1.zip")
 BASE="From: synthetic@example.invalid\nDate: Tue, 1 Dec 2026 00:30:00 +0800\nSubject: SECRET-SYNTHETIC-SUBJECT\n"
 NAMES=("demo-inquiry.eml","demo-reply.eml","demo-forward.eml","demo-partial.eml")
 
@@ -72,7 +72,7 @@ class ShippingZip(unittest.TestCase):
         t=(self.pkg/"SKILL.md").read_text(encoding="utf-8").split("---\n")[1]
         fields=dict(line.split(": ",1) for line in t.splitlines() if ": " in line and not line.startswith(" "))
         rel=json.loads((self.pkg/"release.json").read_bytes())
-        self.assertEqual(rel,{"name":SLUG,"version":"1.0.0","displayName":{"zh":"本地 EML 邮件清点","en":"Local EML Evidence Index"}})
+        self.assertEqual(rel,{"name":SLUG,"version":"1.0.1","displayName":{"zh":"本地 EML 邮件清点","en":"Local EML Evidence Index"}})
         self.assertEqual(fields["name"],SLUG)
         self.assertEqual(fields["display_name"],"本地 EML 邮件清点")
         self.assertIn("description_zh",fields);self.assertIn("description_en",fields)

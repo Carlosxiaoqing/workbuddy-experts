@@ -10,7 +10,7 @@
 python3 -I -B tools/qa/eml-evidence-index/verify_inventory.py
 ```
 
-测试会解压 [真实发行 ZIP](../../skills/eml-evidence-index/eml-evidence-index-1.0.0.zip) 到隔离临时目录，调用实际入口，不读真实邮件，不通过邮件连接器。应见 36 项与 `OK`（无符号链接创建权限的机器可能跳过那一项）。用例包括默认隐私以及选启日期 UTC、相同 Message-ID 不同原件、多个回复候选、缺件和循环、非 EML、2 类路径误用、限量、异常附件与边界。
+测试会解压 [真实发行 ZIP](../../skills/eml-evidence-index/eml-evidence-index-1.0.1.zip) 到隔离临时目录，调用实际入口，不读真实邮件，不通过邮件连接器。应见 36 项与 `OK`（无符号链接创建权限的机器可能跳过那一项）。用例包括默认隐私以及选启日期 UTC、相同 Message-ID 不同原件、多个回复候选、缺件和循环、非 EML、2 类路径误用、限量、异常附件与边界。
 
 ## 单独试用
 
@@ -25,3 +25,5 @@ python3 -I -B "/解压目录/eml-evidence-index/scripts/inventory.py" --demo --o
 ## 桌面验收（尚未实测）
 
 按 [相邻说明](../../skills/eml-evidence-index/README.md) 导入后先只跑内置样例。检查生成的报告中 E002 → E001、E003 的 `1.2.1.2`、E004 边界提示和 E005 去重；确认没有附件文件输出，没有账号授权提示、真实邮件上传或无关文件访问。最后可另测一个使用者自己生成的无敏感 EML；真实性和法律判断不在验收项内。桌面没测、未提审、未发布。
+
+本次修复另有[两版日期 benchmark、原始用例及两种 Python 结果](date-benchmark/README.md)。

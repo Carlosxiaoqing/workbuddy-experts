@@ -1,0 +1,22 @@
+[
+ ["wrong-weekday","Sun, 1 Dec 2026 00:30:00 +0800","invalid",null],
+ ["wrong-local-not-utc-weekday","Mon, 1 Dec 2026 00:30:00 +0800","invalid",null],
+ ["wrong-weekday-leap","Fri, 29 Feb 2024 22:30:00 -0200","invalid",null],
+ ["wrong-weekday-fold","Wed,\r\n 1 Dec 2026 00:30:00 +0800","invalid",null],
+ ["wrong-weekday-comment","Wed, 1 Dec 2026 08:30 +0800 (Tuesday)","invalid",null],
+ ["plus-minute-60","Tue, 1 Dec 2026 00:30:00 +0060","invalid",null],
+ ["minus-minute-75","Tue, 1 Dec 2026 23:45:00 -0075","invalid",null],
+ ["plus-minute-99","1 Dec 2026 00:30 +0299","invalid",null],
+ ["folded-zone","Tue, 1 Dec 2026 00:30:00\r\n +0861","invalid",null],
+ ["comment-does-not-fix-zone","Tue, 1 Dec 2026 00:30:00 -0360 (+0000)","invalid",null],
+ ["local-weekday-prev-utc-day","Tue, 1 Dec 2026 00:30:00 +0800","known","2026-11-30"],
+ ["local-weekday-next-utc-day","Thu, 29 Feb 2024 23:30:00 -0130","known","2024-03-01"],
+ ["no-weekday","1 Dec 2026 00:30:00 +0545","known","2026-11-30"],
+ ["minutes-at-59","1 Dec 2026 00:30:00 -0059","known","2026-12-01"],
+ ["zone-like-comment","Tue, 1 Dec 2026 00:30:00 +0000 (+9960)","known","2026-12-01"],
+ ["nested-comment","Tue, 1 Dec 2026 00:30:00 +0000 (zone (Mon, +9960))","known","2026-12-01"],
+ ["unknown-local-policy","Tue, 1 Dec 2026 00:30:00 -0000","unknown",null],
+ ["missing-zone","Tue, 1 Dec 2026 00:30:00","unknown",null],
+ ["utc-alias","Tue, 1 Dec 2026 00:30:00 GMT","known","2026-12-01"],
+ ["weekday-fold-valid","Tue,\r\n 1 Dec 2026 00:30:00 +0800","known","2026-11-30"]
+]
