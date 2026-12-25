@@ -4,8 +4,8 @@ from pathlib import Path
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[3]
 SLUG="csv-list-reconciliation"
-ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.0.0.zip")
-EXPECTED_SHA="79d657427040de46166b08e674038a995b0d35634d6ad29851adfbb0e137eebc"
+ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.1.0.zip")
+EXPECTED_SHA="25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3"
 RULE={"keys":[{"left":"id","right":"key"}],"fields":[{"left":"value","right":"qty","mode":"decimal","tolerance":"0"},{"left":"tag","right":"tag","mode":"text"}],"left_format":{"encoding":"utf-8-sig","delimiter":","},"right_format":{"encoding":"utf-8-sig","delimiter":","}}
 STATES=["match","different","left_only","right_only","duplicate_key","missing_key","unverified_value"]
 class Test(unittest.TestCase):
@@ -47,7 +47,7 @@ class Test(unittest.TestCase):
         return self.compare(self.table("l",l),self.table("r",r),rules)
     def test_01_package(self):
         m=json.loads((self.pkg/".codebuddy-plugin/plugin.json").read_text())
-        self.assertEqual(m["name"],m["agentName"]);self.assertEqual(m["version"],"1.0.0")
+        self.assertEqual(m["name"],m["agentName"]);self.assertEqual(m["version"],"1.1.0")
         self.assertLessEqual(len(m["displayName"]["zh"].encode("utf-16-le"))//2,15);self.assertTrue(40<=len(m["displayDescription"]["zh"])<=50)
         self.assertEqual(len(m["tags"]),3);self.assertEqual(len(m["quickPrompts"]),3);self.assertEqual(m["defaultInitPrompt"],m["quickPrompts"][0])
         self.assertIn(m["displayName"]["zh"],(self.pkg/m["agents"][0]).read_text())
@@ -135,4 +135,13 @@ class Test(unittest.TestCase):
         for side,n in (("left",500),("right",400)):
             lines=[line[0] for g in d["groups"] for line in g[side+"_lines"]]
             self.assertEqual(sorted(lines),list(range(2,n+2)))
+    def quick(self,*extra,expect=0):
+        self.files("订单号,金额\n001,10.00\n002,7\n003,8\n003,9\n", "订单号,金额\n001,10\n002,7.01\n003,8\n1,10\n")
+        return self.cli(["--left",str(self.l),"--right",str(self.r),"--key","订单号",*extra],expect)
+    def test_32_quick(self):
+        self.assertEqual(self.quick("--amount","金额")["counts"],dict(zip(STATES,[1,1,0,1,1,0,0])))
+    def test_33_missing_amount(self):self.quick(expect=2)
+    def test_34_mixed_demo(self):self.quick("--amount","金额","--demo",expect=2)
+    def test_35_mixed_rules(self):self.quick("--amount","金额","--rules",str(self.u),expect=2)
+    def test_36_reused_column(self):self.quick("--amount","订单号",expect=2)
 if __name__=="__main__":unittest.main(verbosity=2)

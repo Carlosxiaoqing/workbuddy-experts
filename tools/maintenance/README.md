@@ -18,12 +18,12 @@ P0 | [A股盘后复盘解读师](../../experts/ashare-daily-recap/README.md) | 1
 P0 | [Markdown 本地引用与交付核对](../../experts/markdown-link-handoff/README.md) | 1.1.0 离线修复验收完成；新版未提审 | 先前审核反馈缺标题锚点核验、依赖缺失与授权写回。本版离线内置解析器、逐项锚点/小节覆盖及安全注释写回。 | [固定五链接三小节 benchmark](../qa/markdown-link-handoff/review-benchmark/README.md)；旧有依赖路径 5 条但锚点及小节 0；新版空环境 5/5 锚点、3/3 小节、5 条实际写回；双环境各 63 项通过。桌面与平台审核未测。
 P0 | [办公文件交付验收官](../../experts/office-handoff-auditor/README.md) | 1.0.1 平台审核中 | 原版仍内置 CSV 1.0.0。新组件脚本逐字节与已测 CSV 1.0.1 匹配，不改 ZIP/PPTX 两组件。 | 两种 Python 终包组合入口各 27 项；12 月 24 日提交方确认新版已提交审核。非审核通过或上架。
 P0 | [WorkBuddy 专家 & Skill 自动发布工程师](../../experts/wb-expert-publisher/README.md) | 名称长度超限（静态） | 1.0.2 包内中文展示名含空格及英文，共 26 个字符；另一个 Expert 的真实上传表单当前上限为 15，当前包未实际上传。 | 缩短 displayName 并同步 Agent 与资料，隔离场景核对，不启用、不提交到平台。
+P1 | [订单与名单对账](../../experts/csv-list-reconciliation/README.md) | 1.1.0 新增同名订单号和金额的快捷对账 | 只读授权输入，写入新目录；不联网、不执行公式、不聚合猜测、不改原件或代付款。 | 最终 ZIP 36 项，桌面导入待测。
 P1 | [短视频数据复盘与剪辑指导](../../experts/douyin-account-recut-coach/README.md) | 待专项复核 | 历史交付是脱敏导入，不是实时账号绑定。 | 覆盖账号总量、缺页、重复作品和不同时点快照；无法取得的数据不能出现在结论里。
 P1 | [需求梳理 · 拆解 · 推进 · 代办](../../experts/requirement-companion/README.md) | 待专项复核 | 需要明确需求转任务时的缺字段、重复和确认边界。 | 用含相同标题不同负责人的合成需求验收，模糊负责人不被自动确定。
 P1 | [供应商报价复核官](../../experts/supplier-quote-reviewer/README.md) | 1.1.0 离线修复验收完成；新版未提审 | 实际审核反馈简表入口、税率小数及确认来源问题；新版本支持原简表/规则、独立用户确认原件与指纹绑定、明确结果降级，保留未知金额。 | [冻结简表 6 行 2 组 benchmark](../qa/supplier-quote-reviewer/bench/README.md)：指标 0/11 → 11/11；双环境各 66 项回归。未获真实平台测试附件，不宣称平台复跑；身份及桌面未验证。
 P1 | [小红薯账号分析、选题与写笔记](../../experts/xhs-review-planner/README.md) | 规范偏差已测 | 中文展示描述 54 字符、4 条快捷提示；现版仅留档校验。 | 按实际能力修名称/描述与快捷提示；以合成内容验证运营计划，不登作者账户。
 P1 | [小红薯小工具运营专家](../../experts/xhs-tool-promoter/README.md) | 规范偏差已测 | 中文展示描述 92 字符、4 条快捷提示；现版只做了归档元数据静态校验。 | 缩短且不扩大能力承诺；离线跑工具推广素材案例，区分准备文案与实际发布。
-P2 | [业务台账与名单对账](../../experts/csv-list-reconciliation/README.md) | 1.0.0 新品本地实测通过 | 只读授权输入，写入新目录；不联网、不执行公式、不聚合猜测、不改原件或代付款。 | 最终 ZIP 31 项（具体环境和覆盖参见本项目验收）；WorkBuddy 桌面导入由用户实测，平台审核另行确认。K 后续负责维护迭代。
 P2 | [项目决策汇报制作](../../experts/decision-brief-deck/README.md) | 待专项复核 | 可编辑决策汇报及来源说明，不等同 Office 真机试放。 | 用长中文、缺数据、超宽表和来源缺失复核 PPTX；分开记录文件验证与视觉验证。
 P2 | [扫描资料与页序整理](../../experts/duplex-scan-assembler/README.md) | 1.0.0 新品本地实测通过 | 仅本地读指定源并写全新输出目录；不联网、访问其他资料、解密、自动改写或保留签名，不承诺全量保真。 | 最终 ZIP 40 项（具体环境和覆盖参见本项目验收）；WorkBuddy 桌面导入由用户实测，平台审核另行确认。K 后续负责维护迭代。
 P2 | [项目变更评审与依赖复核](../../experts/project-change-impact-reviewer/README.md) | 待专项复核 | 依赖台账中的循环、不完整及方向错误，可能影响结论。 | 为同一变更构造上下游与循环、未知节点，以人工预期图核对影响集。

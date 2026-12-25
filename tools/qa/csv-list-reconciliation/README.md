@@ -6,10 +6,10 @@
 - 社区实际求助：[千行 ID 名单两边独有](https://www.reddit.com/r/excel/comments/10eilli)、[匹配行后比较数值](https://www.reddit.com/r/excel/comments/pbizqv)、[只看相同金额还要区分不同交易](https://www.reddit.com/r/excel/comments/1k7g7rj)。当日 X/小红书公开检索未取得能直接核实的相关帖子，不杜撰来源、点赞或下载。
 - 与现库区别：CSV 导入保真检查不对两表匹配；报价复核限定采购口径，本专家不代替供应商定价，负责通用一对一业务键与字段定位。没有把现有专家换皮。
 
-[最终 ZIP](../../../experts/csv-list-reconciliation/csv-list-reconciliation-1.0.0.zip) SHA-256：`79d657427040de46166b08e674038a995b0d35634d6ad29851adfbb0e137eebc`。
+[最终 ZIP](../../../experts/csv-list-reconciliation/csv-list-reconciliation-1.1.0.zip) SHA-256：`25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3`。
 
 从仓库根目录：
 ```sh
 python3 -I -B tools/qa/csv-list-reconciliation/verify.py
 ```
-验收只使用人工合成名单，校验 ZIP CRC/指纹、真实 CLI、双向独有、重复键全组、零不能替代未知、长编号不数值化、容差、缺字段、输入与输出防覆盖、非网络。对应 [同级用户手册](../../../experts/csv-list-reconciliation/README.md)。Linux Python 3.12 与 3.13 从最终 ZIP 各运行 31 项通过（合成数据），包括 900 条随机记录的独立覆盖校验；Windows/macOS 和 WorkBuddy 桌面未测。无平台上架操作。
+验收只使用人工合成名单，校验 ZIP CRC/指纹、真实 CLI、双向独有、重复键全组、零不能替代未知、长编号不数值化、容差、缺字段、输入与输出防覆盖、非网络。对应 [同级用户手册](../../../experts/csv-list-reconciliation/README.md)。macOS Python 3.11 从最终 ZIP 运行 36 项，增加同名键零容差、前导零、重复号和参数冲突检查。桌面未测。

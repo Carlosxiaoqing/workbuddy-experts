@@ -144,10 +144,10 @@
     "acceptance": "保留已有 52 项特征，复核跨午夜、夏令时与版本误差；桌面导入独立验收。"
   },
   "csv-list-reconciliation": {
-    "priority": "P2",
-    "state": "1.0.0 新品本地实测通过",
+    "priority": "P1",
+    "state": "1.1.0 新增同名订单号和金额的快捷对账",
     "evidence_or_scope": "只读授权输入，写入新目录；不联网、不执行公式、不聚合猜测、不改原件或代付款。",
-    "acceptance": "最终 ZIP 31 项（具体环境和覆盖参见本项目验收）；WorkBuddy 桌面导入由用户实测，平台审核另行确认。K 后续负责维护迭代。"
+    "acceptance": "最终 ZIP 36 项，桌面导入待测。"
   },
   "duplex-scan-assembler": {
     "priority": "P2",
