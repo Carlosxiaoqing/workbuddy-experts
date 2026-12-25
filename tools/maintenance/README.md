@@ -1,6 +1,6 @@
 # 现有专家与技能：迭代与验收
 
-当前登记 **15 个专家、13 个独立技能、30 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
+当前登记 **15 个专家、14 个独立技能、31 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
 
 分工：代理 K 持续维护现有项目；代理 D 只探索新需求、从零开发新专家或技能。两个既有目录 `experts/ppt-studio-nqvexa`、`experts/game-production-expert-preview` 包括其全部版本与文件一律禁止修改；此处只记录状态。
 
@@ -36,6 +36,7 @@ P2 | [项目变更评审与依赖复核](../../experts/project-change-impact-rev
 ---|---|---|---|---
 P0 | [批量改名预检](../../skills/rename-plan-preflight/README.md) | 1.0.1 平台审核中 | 1.0.0 的 8 个演示文件多嵌套一层，被实际上传解析器拒绝；现移到二级 templates，保留 8 个文件的原内容。 | 同一终包两个 Python 版本各 36 项；12 月 24 日提交方回报平台已接收新版并显示审核中，非审核通过或上架。
 P1 | [CSV 导入保真检查](../../skills/csv-import-fidelity/README.md) | 1.0.1 平台审核中 | 1.0.0 把 -.25 误报公式，16 位有效数字小数却无风险提示。 | 1.0.1 最终 ZIP 在 Linux Python 3.12/3.13 各通过 34 项，桌面和 Excel 导入仍待验收。 12 月 24 日提交方回报新版已进入审核中，非审核通过或上架。
+P1 | [Excel多表合并查重](../../skills/excel-merge-review/README.md) | 1.0.0 本地验收完成 | 把各门店日报按列名追加，缺列补空并在汇总页列明。按文本编号标记全部重复行和缺号，保留来源、表名与行号，方便逐笔核实。 | 15 项通过。桌面试用核对明细 5、重复涉及 2、缺号 1。
 P1 | [Word 模板证据填充](../../skills/word-template-confirmed/README.md) | 待专项复核 | 向 Word 写入字段，需要原证据与模板定位同时成立。 | 同名占位符、表格中缺来源和未确认值均测试；不得误回填，原件保持不变。
 P2 | [本地 EML 邮件清点](../../skills/eml-evidence-index/README.md) | 1.0.1 日期校验离线验收通过；未提审 | RFC 5322 邮件头中，老版把 10 条星期/时区分钟错误的输入全部换算成貌似确定的 UTC 日期。 | [固定日期 benchmark](../qa/eml-evidence-index/date-benchmark/README.md)：错误报为待复核 0/10 → 10/10；10 个对照均保持正确。Linux 双版本各通过原有 36 项；无真实邮件、桌面及平台验收。
 P2 | [同内容重复文件定位](../../skills/exact-duplicate-files/README.md) | 1.0.0 新品本地实测通过 | 只读选定普通文件，写新报告目录；不遍历目录、不查远端、不修改原件、不做空间节省结论。 | 最终 ZIP 31 项（具体环境和覆盖参见本项目验收）；WorkBuddy 桌面导入由用户实测，平台审核另行确认。K 后续负责维护迭代。
@@ -60,4 +61,4 @@ P2 | [Excel 发出前检查](../../skills/xlsx-handoff-preflight/README.md) | �
 
 ## 复核
 
-从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 13 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。
+从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 14 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。
