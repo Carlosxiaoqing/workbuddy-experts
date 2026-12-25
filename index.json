@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:48:47+08:00",
+  "updated_at": "2026-12-25T10:52:29+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -950,6 +950,35 @@
       "notes": {
         "guide": "tools/qa/meeting-timezone-preflight/README.md",
         "listing": "tools/listing/meeting-timezone-preflight.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "exact-duplicate-files",
+      "kind": "skill",
+      "display_name_zh": "同内容重复文件定位",
+      "profession_zh": "同内容重复文件定位",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-25T10:52:29+08:00",
+      "packaged_at_human": "2026-12-25 10:52",
+      "file": "skills/exact-duplicate-files/exact-duplicate-files-1.0.0.zip",
+      "size_bytes": 9119,
+      "size_human": "8.9 KB",
+      "sha256": "36943243a7687cacbe2d374e61ba95e9b2c6df6bddaf4efebbda41fdca1ad782",
+      "files_count": 4,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/exact-duplicate-files/README.md",
+        "listing": "tools/listing/exact-duplicate-files.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",

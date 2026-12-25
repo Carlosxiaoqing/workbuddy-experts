@@ -1,6 +1,6 @@
 # 现有专家与技能：迭代与验收
 
-当前登记 **15 个专家、14 个独立技能、31 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
+当前登记 **15 个专家、15 个独立技能、32 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
 
 分工：代理 K 持续维护现有项目；代理 D 只探索新需求、从零开发新专家或技能。两个既有目录 `experts/ppt-studio-nqvexa`、`experts/game-production-expert-preview` 包括其全部版本与文件一律禁止修改；此处只记录状态。
 
@@ -40,6 +40,7 @@ P1 | [采购报价口径核对](../../skills/quote-basis-check/README.md) | 待�
 P1 | [报价版本差异核对](../../skills/quote-revision-diff/README.md) | 待专项复核 | 报价修订若行顺序变化，不应按位置强行对齐。 | 测试调序、同 SKU 两条、缺少对照、单位变更，对齐不确定时不产伪差值。
 P1 | [Word 模板证据填充](../../skills/word-template-confirmed/README.md) | 待专项复核 | 向 Word 写入字段，需要原证据与模板定位同时成立。 | 同名占位符、表格中缺来源和未确认值均测试；不得误回填，原件保持不变。
 P2 | [本地 EML 邮件清点](../../skills/eml-evidence-index/README.md) | 待专项复核 | 本地邮件清点不等于访问邮箱、拆附件或自动回复。 | 合成多层 MIME、同名附件、缺标题；验证有限摘要和禁止泄露原始邮件正文。
+P2 | [同内容重复文件定位](../../skills/exact-duplicate-files/README.md) | 1.0.0 新品本地实测通过 | 只读选定普通文件，写新报告目录；不遍历目录、不查远端、不修改原件、不做空间节省结论。 | 最终 ZIP 31 项（具体环境和覆盖参见本项目验收）；WorkBuddy 桌面导入由用户实测，平台审核另行确认。K 后续负责维护迭代。
 P2 | [会议催办前核对](../../skills/meeting-action-proof/README.md) | 待专项复核 | 姓名、截止时间和承诺归属易被系统猜补。 | 用两名同名参与者、未定日期和条件式承诺验证，不实际发催办。
 P2 | [跨时区会议时间核对](../../skills/meeting-timezone-preflight/README.md) | 待专项复核 | 多地跨日、夏令时重复或缺失时刻，必须按所用 tzdata 验收。 | 保留已有 52 项特征，复核跨午夜、夏令时与版本误差；桌面导入独立验收。
 P2 | [PDF 发出前检查](../../skills/pdf-handoff-preflight/README.md) | 待专项复核 | 包含图像资源不等于扫描件，附件声明不等于安全。 | 混合文本与图像、附件和空页面回归；不提取私有正文、不修改文件。
@@ -61,4 +62,4 @@ P2 | [ZIP 材料齐套核对](../../skills/zip-delivery-inventory/README.md) | �
 
 ## 复核
 
-从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 14 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。
+从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 15 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。

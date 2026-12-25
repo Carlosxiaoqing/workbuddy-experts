@@ -1097,6 +1097,57 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false
+    },
+    {
+      "slug": "exact-duplicate-files",
+      "kind": "skill",
+      "short": "仅核对明确指定的本地文件，用完整哈希和逐字节比较定位同内容组，区分硬链接等同一文件入口，不删除原件。",
+      "long": "对用户明确选定的本地普通文件按完整 SHA-256 和逐字节内容比较生成完全相同组，区分同一文件的多个入口并保留不可核项。不扫描整盘、不删除或上传，只在新目录写编号报告。",
+      "roles": [
+        "档案管理员",
+        "项目交付",
+        "资料整理",
+        "个人备份"
+      ],
+      "industry": "跨行业文件整理与备份核对",
+      "triggers": [
+        "找完全相同的文件",
+        "区分同内容副本和硬链接",
+        "交付前重复文件核对"
+      ],
+      "examples": [
+        "跑内置重复文件样例，告诉我哪些文件内容相同，哪些只是同一文件的另一入口，哪些还没核对。",
+        "核对我确认的文件清单，找出完全相同的副本，忽略文件名和时间，不改动原件。",
+        "整理资料前，按完整内容找重复组，保留缺失、链接、权限异常等待核项，不算可释放空间。"
+      ],
+      "inputs": "用户明确选择的本地根和相对文件路径清单 JSON；最多512入口，独立文件总量≤2 GiB。",
+      "outputs": "新本地 Markdown、JSON；编号、字节数、同内容组、同身份入口、待核原因和覆盖率；不吐出路径、名字或哈希。",
+      "scope": "只读选定普通文件，写新报告目录；不遍历目录、不查远端、不修改原件、不做空间节省结论。",
+      "cases": 31,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "同内容重复文件定位",
+        "en": "Exact Duplicate File Finder"
+      },
+      "package_display_short_zh": "仅核对明确指定的本地文件，用完整哈希和逐字节比较定位同内容组，区分硬链接等同一文件入口，不删除原件。",
+      "package_file": "skills/exact-duplicate-files/exact-duplicate-files-1.0.0.zip",
+      "qa_guide": "tools/qa/exact-duplicate-files/README.md",
+      "icon_path": "tools/listing/assets/exact-duplicate-files.png",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "36943243a7687cacbe2d374e61ba95e9b2c6df6bddaf4efebbda41fdca1ad782"
     }
   ]
 }

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "coverage": "partial",
+  "selected": 6,
+  "counts": {
+    "exact_duplicate": 2,
+    "unique_among_checked": 2,
+    "same_file_alias": 1,
+    "blocked": 1
+  },
+  "groups": [
+    {
+      "group": "G0001",
+      "files": [
+        "F0001",
+        "F0003"
+      ],
+      "size_bytes_each": 4
+    }
+  ],
+  "records": [
+    {
+      "id": "F0001",
+      "status": "exact_duplicate",
+      "size_bytes": 4,
+      "group": "G0001"
+    },
+    {
+      "id": "F0002",
+      "status": "unique_among_checked",
+      "size_bytes": 4
+    },
+    {
+      "id": "F0003",
+      "status": "exact_duplicate",
+      "size_bytes": 4,
+      "group": "G0001"
+    },
+    {
+      "id": "F0004",
+      "status": "unique_among_checked",
+      "size_bytes": 0
+    },
+    {
+      "id": "F0005",
+      "status": "same_file_alias",
+      "size_bytes": 4,
+      "canonical": "F0001",
+      "group": "G0001"
+    },
+    {
+      "id": "F0006",
+      "status": "blocked",
+      "reason": "cannot_open"
+    }
+  ]
+}
