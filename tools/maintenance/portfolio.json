@@ -119,12 +119,6 @@
     "evidence_or_scope": "材料齐套与仅有同名文件是两个不同结论。",
     "acceptance": "用空文件/重名/子目录与缺失条目组合验证，报告来源和待人工核对项。"
   },
-  "quote-revision-diff": {
-    "priority": "P1",
-    "state": "待专项复核",
-    "evidence_or_scope": "报价修订若行顺序变化，不应按位置强行对齐。",
-    "acceptance": "测试调序、同 SKU 两条、缺少对照、单位变更，对齐不确定时不产伪差值。"
-  },
   "eml-evidence-index": {
     "priority": "P2",
     "state": "1.0.1 日期校验离线验收通过；未提审",
