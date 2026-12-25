@@ -89,12 +89,6 @@
     "evidence_or_scope": "不建议操作真实课程或将旧包直接上架。",
     "acceptance": "仅核对文档、用途和旧版本来源；如后续重做，限用户自行录入学习记录的离线工具。"
   },
-  "quote-basis-check": {
-    "priority": "P1",
-    "state": "待专项复核",
-    "evidence_or_scope": "报价基准币种、税口径或包装单位存在错配风险。",
-    "acceptance": "以同币异税、不同单位、未知税率及部分缺项测试，保持不能比较就不排名。"
-  },
   "rename-plan-preflight": {
     "priority": "P0",
     "state": "1.0.1 平台审核中",
