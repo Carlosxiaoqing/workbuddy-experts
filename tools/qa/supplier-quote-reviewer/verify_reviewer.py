@@ -156,7 +156,7 @@ class TestExpert(unittest.TestCase):
         b=self.sheet([R1,R2],file="旧版.xlsx")
         self.review(a,b,error=True)
     def test_20_allow_single_xlsx(self):
-        make=runpy.run_path(str(ROOT/"tools/qa/quote-basis-check/verify_quote.py"))["workbook"]
+        make=runpy.run_path(str(HERE/"fixture.py"))["workbook"]
         a=self.dir/"纯值.xlsx";a.write_bytes(make([HDR,R1,R2]))
         self.assertEqual(self.review(a)["counts"]["comparable"],1)
     def test_21_force_latest_label_different(self):

@@ -35,7 +35,7 @@ Windows 可用 `py -3 -m venv .pdf-qa-env`，后两行把解释器换成 `.\.pdf
 
 ## 验证范围
 
-Linux Python 3.12.16、`pypdf==7.4.2` 下最终 ZIP 解包后 **42 项**合成测试通过；覆盖附件和批注、第 2 页图像、第 3 页混合、加密/损坏/部分可读、上下限、多个文件和输出隐私。不读取真实文档。**WorkBuddy 桌面和 Windows/macOS 未实测；未提审、未发布。** [Adobe 文档清理说明](https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redactable-data.html)另行解释隐藏内容与脱敏操作，本技能不执行这些操作。
+Linux Python 3.12.16、`pypdf==7.4.2` 下最终 ZIP 解包后 **42 项**合成测试通过；覆盖附件和批注、第 2 页图像、第 3 页混合、加密/损坏/部分可读、上下限、多个文件和输出隐私。不读取真实文档。**WorkBuddy 桌面和 Windows/macOS 未实测；已发布。** [Adobe 文档清理说明](https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redactable-data.html)另行解释隐藏内容与脱敏操作，本技能不执行这些操作。
 
 ## 上架资料
 

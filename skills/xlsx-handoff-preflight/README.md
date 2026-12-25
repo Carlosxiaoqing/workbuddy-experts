@@ -33,7 +33,7 @@ python3 -I -B tools/qa/xlsx-handoff-preflight/verify_preflight.py
 
 ## 验证范围
 
-Linux Python 3.12.16 下最终 ZIP 解包入口 36 项合成用例通过，样例是用 openpyxl 3.1.5 生成的，不是实际业务资料。**WorkBuddy 桌面、Microsoft Excel 界面及真实用户文档未测；未提审、未上架。** XLSX 规则仅作预检，建议另外核对 [Microsoft Excel 文档检查器说明](https://support.microsoft.com/en-us/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks)。
+Linux Python 3.12.16 下最终 ZIP 解包入口 36 项合成用例通过，样例是用 openpyxl 3.1.5 生成的，不是实际业务资料。**WorkBuddy 桌面、Microsoft Excel 界面及真实用户文档未测；已发布。** XLSX 规则仅作预检，建议另外核对 [Microsoft Excel 文档检查器说明](https://support.microsoft.com/en-us/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks)。
 
 ## 上架资料
 

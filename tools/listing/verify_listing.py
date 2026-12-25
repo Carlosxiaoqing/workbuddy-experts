@@ -23,10 +23,17 @@ for card in data:
     assert hashlib.sha256(package.read_bytes()).hexdigest()==row["sha256"]==card["sha256"]
     assert row["file"]==card["package_file"] and row["version"]==card["version"]
     assert row["status"]==card["status"]
-    assert ("WorkBuddy 桌面待验收" in row["status"] or "WorkBuddy 桌面未测" in row["status"]) and "未提审/未发布" in row["status"]
+    assert ("WorkBuddy 桌面待验收" in row["status"] or "WorkBuddy 桌面未测" in row["status"])
     state=row["notes"]["state"]
     assert state["offline_qa"]=="passed" and state["workbuddy_desktop_qa"] in {"pending_user","not_run"}
-    assert state["marketplace"]=="not_submitted_not_published" and state["listing_metadata"]=="prepared_backend_unverified"
+    stage=state["marketplace"]
+    stages={"not_submitted_not_published":"未提审/未发布","under_review":"审核中",
+            "pending_release":"待发布","published":"已发布","hold":"暂缓提报"}
+    assert stages[stage] in row["status"]
+    assert row["release"]["stage"]==stage and row["release"]["version"]==row["version"]
+    assert card["marketplace_submitted"] is (stage in {"under_review","pending_release","published"})
+    assert card["marketplace_published"] is (stage=="published")
+    assert state["listing_metadata"]==("backend_verified" if card["backoffice_fields_verified"] else "prepared_backend_unverified")
     assert row["notes"]["guide"]==guide.relative_to(ROOT).as_posix()
     assert row["notes"]["listing"]==doc.relative_to(ROOT).as_posix()
     assert f"({doc.relative_to(ROOT).as_posix()})" in readme and f"({guide.relative_to(ROOT).as_posix()})" in readme
@@ -34,9 +41,9 @@ for card in data:
     assert card["display_name"]["zh"]==row["display_name_zh"]
     assert all(card[field] for field in ("short","long","roles","industry","triggers","examples","inputs","outputs","scope"))
     assert len(set(card["examples"]))==3
-    assert not any(card[k] for k in ("backoffice_fields_verified","marketplace_submitted","marketplace_published","desktop_verified"))
+    assert card["desktop_verified"] is False
     cat=card["suggested_service_category"]
-    assert cat=={"top":"工具","subcategory":"办公","third_level":None,"ui_confirmed":False}
+    assert cat=={"top":"工具","subcategory":"办公","third_level":None,"ui_confirmed":card["backoffice_fields_verified"]}
     png=icon.read_bytes()
     assert png.startswith(b"\x89PNG\r\n\x1a\n") and len(png)<500000
     assert struct.unpack(">II",png[16:24])==(512,512)

@@ -35,7 +35,7 @@ Windows 使用 `py -3 -m venv .timezone-qa`，其余命令的解释器换为 `.\
 
 ## 验证范围
 
-Linux Python 3.12.16、tzdata 2026.6 的最终 ZIP 解包入口运行 **52 项合成测试**，覆盖跨日、DST 缺口和回拨、半小时及 45 分钟偏移、工时边界、坏输入、隐私和不覆盖。**WorkBuddy 桌面与 Windows/macOS 未测；未查真实日历、未提审、未发布。**
+Linux Python 3.12.16、tzdata 2026.6 的最终 ZIP 解包入口运行 **52 项合成测试**，覆盖跨日、DST 缺口和回拨、半小时及 45 分钟偏移、工时边界、坏输入、隐私和不覆盖。**WorkBuddy 桌面与 Windows/macOS 未测；未查真实日历、已发布。**
 
 ## 上架资料
 

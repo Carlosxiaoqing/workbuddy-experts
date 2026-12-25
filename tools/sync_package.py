@@ -34,6 +34,13 @@ KINDS = {"expert": "experts", "skill": "skills"}
 ACCOUNT_LABELS = {"personal": "个人账号", "enterprise": "企业账号"}
 
 
+CONSOLIDATED = {
+    "quote-basis-check": "supplier-quote-reviewer",
+    "quote-revision-diff": "supplier-quote-reviewer",
+    "zip-delivery-inventory": "office-handoff-auditor",
+}
+
+
 def account_packages(items):
     for item in sorted(items, key=lambda x: x["slug"]):
         yield item
@@ -159,6 +166,12 @@ def render_readme(index):
 一个人维护多个专家和 Skill 之后，最容易出的事是：桌面上一堆 `xxx-1.3.0.zip`、`xxx-1.5.2.zip`，分不清哪个是能提报的、哪个已经被平台打过回。
 
 这个仓库只解决一件事：**每个资产按账号保留一份当前版本**，旧版本交给 git 历史。
+
+## 发布前先看
+
+[选题与合并记录](tools/maintenance/market.md) · [维护清单](tools/maintenance/README.md)
+
+定时提报只读取 `python3 tools/sync_package.py --queue` 返回的 JSON 数组。空数组应结束本轮。不要遍历全部 ZIP 或根据旧验收文档判断状态。账号、版本与后台仍须在提交前核对，已审核待发布的版本不重复创建。
 
 ## 目录规范
 
@@ -292,6 +305,10 @@ def cmd_sync(args, index):
     if not slug or not version:
         sys.exit("[x] 包里 name / version 缺失，无法归档")
 
+    for identifier in (slug, plugin.get("name")):
+        if args.kind == "skill" and identifier in CONSOLIDATED:
+            sys.exit(f"[x] {identifier} 已并入 {CONSOLIDATED[identifier]}，不再单独归档")
+
     bucket_items = index.get(bucket, [])
     # The archive directory follows the parent entry. Each account keeps its platform name.
     root_entry = next((e for e in bucket_items
@@ -310,6 +327,13 @@ def cmd_sync(args, index):
         suffix = "-" + account_label(old)
     elif args.account:
         sys.exit("[x] 该资产没有登记账号版本")
+
+    if old and old["version"] == version and old.get("release"):
+        if old["sha256"] != sha256_of(zip_path):
+            sys.exit("[x] 同版本内容已改变，请先升级版本，避免覆盖已有发布记录")
+        if os.path.isfile(os.path.join(ROOT, old["file"])) and sha256_of(os.path.join(ROOT, old["file"])) == old["sha256"]:
+            print("相同版本、相同内容，保留原有发布记录。")
+            return
 
     dst_dir = os.path.join(ROOT, bucket, directory_slug)
     os.makedirs(dst_dir, exist_ok=True)
@@ -353,7 +377,7 @@ def cmd_sync(args, index):
         "size_human": fmt_size(size),
         "sha256": sha256_of(dst),
         "files_count": file_count,
-        "status": args.status or "待提报",
+        "status": args.status or "待核验",
         "platform": {
             "target": "WorkBuddy 开放平台 · 专家" if args.kind == "expert" else "WorkBuddy 开放平台 · Skill",
             "category_id": plugin.get("categoryId", ""),
@@ -366,6 +390,20 @@ def cmd_sync(args, index):
         entry["platform"] = merged
     if old and old.get("notes"):
         entry["notes"] = old["notes"]
+
+    previous = (old or {}).get("release", {})
+    if previous and old["version"] == version:
+        entry["release"] = previous
+        entry["status"] = old["status"]
+    else:
+        entry["release"] = {"account": (old or {}).get("account") or previous.get("account"),
+                            "version": version, "stage": "unverified", "auto_submit": False}
+        online = previous.get("version") if previous.get("stage")=="published" else previous.get("published_version")
+        if online:
+            entry["release"]["published_version"] = online
+        if "state" in entry.get("notes", {}):
+            entry["notes"]["state"] = {"offline_qa":"not_run", "workbuddy_desktop_qa":"not_run",
+                                       "marketplace":"unverified", "listing_metadata":"unverified"}
 
     if suffix:
         # 保留账号标记、其他账号的版本和历史包链接。
@@ -391,18 +429,49 @@ def cmd_sync(args, index):
     print("索引与 README 已更新。")
 
 
+def submission_queue(index):
+    """Only yield explicitly selected, tested, current packages. Never submit here."""
+    queue = []
+    for row in account_packages(index["experts"] + index["skills"]):
+        release = row.get("release", {})
+        if release.get("auto_submit") is not True:
+            continue
+        state = row.get("notes", {}).get("state", {})
+        account = release.get("account")
+        if (row["slug"] in CONSOLIDATED or account not in ACCOUNT_LABELS
+                or row.get("account", account) != account
+                or release.get("stage") != "not_submitted_not_published"
+                or release.get("version") != row["version"]
+                or release.get("published_version") == row["version"]
+                or state.get("marketplace") != release["stage"]
+                or state.get("offline_qa") != "passed"
+                or state.get("listing_metadata") not in {"prepared_backend_unverified", "backend_verified"}
+                or release.get("approved_sha256") != row["sha256"]
+                or sha256_of(os.path.join(ROOT, row["file"])) != row["sha256"]):
+            sys.exit(f"[x] 请核对 {row['slug']} 的状态、账号、版本或指纹")
+        queue.append({**{k: row[k] for k in ("kind","slug","version","file","sha256")},
+                      "account": account, "action": "update" if release.get("published_version") else "create"})
+    return queue
+
+
 def main():
     ap = argparse.ArgumentParser(description="同步专家包 / Skill 包到版本库")
     ap.add_argument("--kind", choices=list(KINDS), default="expert", help="资产类型，默认 expert")
     ap.add_argument("--slug", help="目录名，省略则取包内 plugin.json 的 name")
     ap.add_argument("--account", choices=ACCOUNT_LABELS, help="双账号资产的目标账号")
     ap.add_argument("--zip", help="待归档的 ZIP 路径")
-    ap.add_argument("--status", help="状态，默认 待提报")
+    ap.add_argument("--status", help="状态，默认 待核验")
     ap.add_argument("--packaged-at", help="打包时间 ISO 8601，默认取 zip 修改时间")
     ap.add_argument("--list", action="store_true", help="列出当前索引")
+    ap.add_argument("--queue", action="store_true", help="输出明确选定且通过核验的提报队列，不访问后台")
     args = ap.parse_args()
 
     index = load_index()
+    if args.queue:
+        if args.zip or args.list:
+            ap.error("--queue 不能与 --zip 或 --list 混用")
+        print(json.dumps(submission_queue(index), ensure_ascii=False, indent=2))
+        return
     if args.list:
         cmd_list(index)
         return

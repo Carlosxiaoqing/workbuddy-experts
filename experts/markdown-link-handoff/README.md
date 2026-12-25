@@ -26,7 +26,7 @@ Windows 可用 py -3。预期 63 项通过。Linux 3.12.16、3.13.5 从最终 ZI
 
 ## 验证范围
 
-WorkBuddy 桌面、Windows/macOS 实机、平台真实审核、各网页实际渲染均未测；新版未提审、未发布。
+WorkBuddy 桌面、Windows/macOS 实机、各网页实际渲染均未测；待发布。
 
 ## 上架资料
 

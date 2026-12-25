@@ -2,57 +2,6 @@
   "scope": "D 已交付资产的上架资料。未混入其他历史资产。",
   "assets": [
     {
-      "slug": "quote-basis-check",
-      "kind": "skill",
-      "short": "复核同一张报价表的含税到货总额；缺税率、运费或起订量不一致时暂停比价。",
-      "long": "将纯值 Excel、CSV 或 TSV 中的供应商单价按需求数量、税率和本行含税运费换算，并保留金额差异与原表行号。规格、单位、币种不一致，或者有重复报价、报价缺项时标记待复核。只做报价表复核，不抓取商品价格、不换汇、不决定采购或中标。",
-      "roles": [
-        "采购专员",
-        "行政采购",
-        "成本复核人员"
-      ],
-      "industry": "制造业、商贸供应链、行政采购；跨行业通用",
-      "category_alt": "工具 → 报价/比价（官方类目存在；如后台按价格比较功能分类，提交前核实选用）",
-      "triggers": [
-        "供应商同口径比价",
-        "含税到货成本",
-        "这三家报价差在哪里"
-      ],
-      "examples": [
-        "用内置模拟报价显示加税加运费后谁低。",
-        "复核我给的询价工作表；缺税率或超过起订量就暂停。",
-        "输出含税到货总额和原表行号，不做中标建议。"
-      ],
-      "inputs": "1 份纯值 XLSX、UTF-8 CSV 或 TSV；多表 XLSX 指定表名。",
-      "outputs": "本地 HTML 核对单或 JSON，含金额口径和原行号。",
-      "scope": "只读指定表；写指定的新报告。不能代替财务或采购审批。",
-      "cases": 45,
-      "version": "1.0.0",
-      "display_name": {
-        "zh": "采购报价口径核对",
-        "en": "Supplier Quote Check"
-      },
-      "package_display_short_zh": "多家报价先对口径再比价。缺税率、规格冲突或重复报价时暂停该项比较，并标明原表行号。",
-      "package_file": "skills/quote-basis-check/quote-basis-check-1.0.0.zip",
-      "sha256": "02e10569d43b98f8e6f22f02aae2644affaf6c319125268a4fd8d0709f8b8a39",
-      "qa_guide": "tools/qa/quote-basis-check/README.md",
-      "icon_path": "tools/listing/assets/quote-basis-check.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
-      "marketplace_tags": [],
-      "expert_category_id": null,
-      "expert_category_name": null,
-      "suggested_service_category": {
-        "top": "工具",
-        "subcategory": "办公",
-        "third_level": null,
-        "ui_confirmed": false
-      },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
-      "desktop_verified": false
-    },
-    {
       "slug": "rename-plan-preflight",
       "kind": "skill",
       "short": "批量改名先查重名、循环和扩展名变化；只生成核对单，不执行改名。",
@@ -87,7 +36,7 @@
       "sha256": "32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6",
       "qa_guide": "tools/qa/rename-plan-preflight/README.md",
       "icon_path": "tools/listing/assets/rename-plan-preflight.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -98,8 +47,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -138,7 +87,7 @@
       "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
       "qa_guide": "tools/qa/pptx-handoff-check/README.md",
       "icon_path": "tools/listing/assets/pptx-handoff-check.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -149,8 +98,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -188,7 +137,7 @@
       "sha256": "b6e4289f260330e1b4021c61c23bf0a0f6d1c00094ea10f9c9fb691dbcab3604",
       "qa_guide": "tools/qa/meeting-action-proof/README.md",
       "icon_path": "tools/listing/assets/meeting-action-proof.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -199,8 +148,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -239,7 +188,7 @@
       "sha256": "d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2",
       "qa_guide": "tools/qa/word-template-confirmed/README.md",
       "icon_path": "tools/listing/assets/word-template-confirmed.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -250,58 +199,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
-      "desktop_verified": false
-    },
-    {
-      "slug": "zip-delivery-inventory",
-      "kind": "skill",
-      "short": "对照必交清单核对 ZIP 缺件、空件、名称差异和重复字节；不落地解压。",
-      "long": "按清单中的 ZIP 相对路径复核附件，标出缺件、名称不符、零字节、重复字节和未校验内容。可仅盘点 ZIP，但未提供清单时不能结论齐套。不解析附件内容、不打开嵌套包、不解压到磁盘，也不做合规或病毒扫描。",
-      "roles": [
-        "资料归档人员",
-        "投标材料经办",
-        "项目交付经理"
-      ],
-      "industry": "工程项目、招采、设计交付、综合办公；跨行业通用",
-      "triggers": [
-        "附件齐套核验",
-        "交付压缩包清点",
-        "压缩包有没有漏件"
-      ],
-      "examples": [
-        "用内置合成 ZIP 验证缺件、空件和重复附件。",
-        "按必交文件清单核对 ZIP，不落地解压。",
-        "没有清单时先盘点附件，但不要判定已齐套。"
-      ],
-      "inputs": "1 份普通 ZIP，最大 75 MiB；可附 UTF-8 TXT 必交路径列表。",
-      "outputs": "本地 HTML 或 JSON，包括成员摘要和清单核对。",
-      "scope": "读取压缩包目录与限额内字节校验；不打开文档或嵌套包。",
-      "cases": 25,
-      "version": "1.0.0",
-      "display_name": {
-        "zh": "ZIP 材料齐套核对",
-        "en": "ZIP Delivery Inventory"
-      },
-      "package_display_short_zh": "查清 ZIP 没交哪些文件、哪些名称对不上、哪些附件为空或内容重复。",
-      "package_file": "skills/zip-delivery-inventory/zip-delivery-inventory-1.0.0.zip",
-      "sha256": "2eee33c306ca687aadc7b5ce7a07619f920f9a529a56d4006e356712251a1d07",
-      "qa_guide": "tools/qa/zip-delivery-inventory/README.md",
-      "icon_path": "tools/listing/assets/zip-delivery-inventory.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
-      "marketplace_tags": [],
-      "expert_category_id": null,
-      "expert_category_name": null,
-      "suggested_service_category": {
-        "top": "工具",
-        "subcategory": "办公",
-        "third_level": null,
-        "ui_confirmed": false
-      },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -339,7 +238,7 @@
       "sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
       "qa_guide": "tools/qa/csv-import-fidelity/README.md",
       "icon_path": "tools/listing/assets/csv-import-fidelity.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -350,8 +249,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -390,7 +289,7 @@
       "sha256": "94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1",
       "qa_guide": "tools/qa/office-handoff-auditor/README.md",
       "icon_path": "tools/listing/assets/office-handoff-auditor.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [
         "交付验收",
         "资料齐套",
@@ -405,59 +304,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
-      "desktop_verified": false
-    },
-    {
-      "slug": "quote-revision-diff",
-      "kind": "skill",
-      "short": "核对同一供应商报价的新旧版本，标记改价、交期和税费变化、空项与重复行。",
-      "long": "只比较明确指定的旧版与新版报价，不以修改时间选择最终有效版。按供应商及物料编号识别增加、未见和条款变化，保留两表行号和文件指纹；同口径、字段无问题时才算数值差额。空值不当零，跨币种、税率或规格变化停比。",
-      "roles": [
-        "采购经办",
-        "供应链运营",
-        "报价复核专员"
-      ],
-      "industry": "招采、供应链、行政采购；制造、商贸等跨行业通用",
-      "category_alt": "报价/比价候选",
-      "triggers": [
-        "新旧报价单对照",
-        "供应商改价单核对",
-        "报价修订行对不上"
-      ],
-      "examples": [
-        "用模拟旧版和新版找出涨价、交期变化及待核项。",
-        "保留旧新行号核对报价，不把空白当零。",
-        "告诉我新版未见的物料，不推定取消或替换。"
-      ],
-      "inputs": "已确认旧版和新版的两份 UTF-8 CSV/TSV，表头相同。",
-      "outputs": "本地 HTML 或 JSON，含逐字段差异、行号及摘要。",
-      "scope": "只读指定原表；不联系供应商、不自动选择版本、不做采购审批。",
-      "cases": 24,
-      "version": "1.0.0",
-      "display_name": {
-        "zh": "报价版本差异核对",
-        "en": "Supplier Quote Revision Diff"
-      },
-      "package_display_short_zh": "对照明确的旧版和新版报价，标记调价、条款变更、缺项、重复以及不能计算差额的口径。",
-      "package_file": "skills/quote-revision-diff/quote-revision-diff-1.0.0.zip",
-      "sha256": "1c2d43d9e7dd96818d760b3ce6fe68deacba1fecdc87c70ad17d6829a209774a",
-      "qa_guide": "tools/qa/quote-revision-diff/README.md",
-      "icon_path": "tools/listing/assets/quote-revision-diff.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "marketplace_tags": [],
-      "expert_category_id": null,
-      "expert_category_name": null,
-      "suggested_service_category": {
-        "top": "工具",
-        "subcategory": "办公",
-        "third_level": null,
-        "ui_confirmed": false
-      },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -497,7 +345,7 @@
       "sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
       "qa_guide": "tools/qa/supplier-quote-reviewer/README.md",
       "icon_path": "tools/listing/assets/supplier-quote-reviewer.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
       "marketplace_tags": [
         "采购复核",
         "版次核对",
@@ -511,7 +359,7 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false
     },
@@ -564,10 +412,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0"
     },
     {
@@ -618,10 +466,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "b60d7bc788fa111bd2b390e01e663fdaed6d5d7b8ce4e4a193c3442a39901d07"
     },
     {
@@ -671,7 +519,7 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布（线上 1.0.0）",
       "sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e"
     },
     {
@@ -721,7 +569,7 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布（线上 1.0.0）",
       "sha256": "157830ebee669d325af7c7f56aaf7f14a1543ba0a0132e1a60250f8cf7d5a1ce"
     },
     {
@@ -768,10 +616,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c"
     },
     {
@@ -823,10 +671,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "e7beff414c4b0cb1bdbb4acc4eabdea413ba6266911d5589d0f8afc7d2f67587"
     },
     {
@@ -876,10 +724,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180"
     },
     {
@@ -931,10 +779,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
       "sha256": "4d58d958a05af4caef161201fdeabd17a9976a7cf17cdfd1ae0bccfc3157cac1"
     },
     {
@@ -982,16 +830,16 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "ca8bf0ac9debbce3af7463a84d0d195095627ea5d52a22405bb25b608ad45cf3"
     },
     {
       "slug": "csv-list-reconciliation",
       "kind": "expert",
-      "short": "根据明确业务主键核对两份表格，定位缺行、重复键、金额与文字字段差异，生成可复查报告并保留原文件。",
+      "short": "上传两份 CSV，按订单号找漏单、重复单和金额差异，生成带原表行号的本地对账报告。",
       "long": "按明确的业务唯一键双向比对两份 CSV/TSV，重复键整组停比；用匿名行号和字段序号报告缺失和差异，不猜业务关系。",
       "roles": [
         "业务运营",
@@ -1007,24 +855,24 @@
       ],
       "examples": [
         "跑自带的两表样例，列出双方独有、重复主键、字段差异和未核实行。",
-        "核对我提供的两份 CSV，先确认业务唯一键及要比较的列，不改原表。",
+        "两份 UTF-8 CSV 都用订单号作唯一键，按同币种金额精确对账，标出漏单、重单和差额所在行。",
         "按我确认的编码、字段映射和金额容差复核两个版本，生成本地报告。"
       ],
-      "inputs": "两份指定 CSV/TSV 及用户确认的映射 JSON。",
+      "inputs": "两份同名键和金额列的 UTF-8 CSV，或两份 CSV/TSV 与映射规则。",
       "outputs": "新本地 report.html 与 report.json，可回查源行。",
       "scope": "只读授权输入，写入新目录；不联网、不执行公式、不聚合猜测、不改原件或代付款。",
-      "cases": 31,
-      "version": "1.0.0",
+      "cases": 36,
+      "version": "1.1.0",
       "display_name": {
-        "zh": "双表差异对账专家",
+        "zh": "订单与名单对账助手",
         "en": "Two-List Reconciliation Expert"
       },
-      "package_display_short_zh": "根据明确业务主键核对两份表格，定位缺行、重复键、金额与文字字段差异，生成可复查报告并保留原文件。",
-      "package_file": "experts/csv-list-reconciliation/csv-list-reconciliation-1.0.0.zip",
-      "sha256": "79d657427040de46166b08e674038a995b0d35634d6ad29851adfbb0e137eebc",
+      "package_display_short_zh": "上传两份 CSV，按订单号找漏单、重复单和金额差异，生成带原表行号的本地对账报告。",
+      "package_file": "experts/csv-list-reconciliation/csv-list-reconciliation-1.1.0.zip",
+      "sha256": "25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3",
       "qa_guide": "tools/qa/csv-list-reconciliation/README.md",
       "icon_path": "tools/listing/assets/csv-list-reconciliation.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "marketplace_tags": [
         "名单对账",
         "唯一键核对",
@@ -1036,12 +884,15 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
-      "desktop_verified": false
+      "desktop_verified": false,
+      "marketplace_categories": [
+        "数据智能"
+      ]
     },
     {
       "slug": "duplex-scan-assembler",
@@ -1199,6 +1050,60 @@
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "sha256": "5471e58b2f6ea495b1ae02552daccd897dc1a6609c483af8affd93c1ad6ed7e7"
+    },
+    {
+      "slug": "excel-merge-review",
+      "kind": "skill",
+      "short": "把各门店的 Excel 和 CSV 合成一张总表，按订单号标出重复与缺号，保留来源和行号。",
+      "long": "把各门店日报按列名追加，缺列补空并在汇总页列明。按文本编号标记全部重复行和缺号，保留来源、表名与行号，方便逐笔核实。",
+      "roles": [
+        "门店运营",
+        "销售助理",
+        "行政"
+      ],
+      "industry": "零售、报名管理、行政",
+      "triggers": [
+        "Excel 合并",
+        "门店日报汇总",
+        "名单查重"
+      ],
+      "examples": [
+        "用两家模拟门店跑一次，给我合并后的 Excel，看看哪几行需要核实。",
+        "把这几份门店日报按列名合并，按订单号查重，保留重复行和原行号。",
+        "合并我上传的报名表，用报名编号找重复和空编号，另列各表缺少的列。"
+      ],
+      "inputs": "2 至 30 份纯值 XLSX 或 UTF-8 CSV、文本编号列、多表时共同表名。",
+      "outputs": "带汇总、合并明细、重复与缺号的可编辑 Excel 工作簿。",
+      "scope": "只读指定文件，写入新工作簿，不上传、不删行。",
+      "cases": 15,
+      "version": "1.0.0",
+      "display_name": {
+        "zh": "Excel多表合并查重",
+        "en": "Excel Merge and Duplicate Review"
+      },
+      "package_display_short_zh": "把各门店的 Excel 和 CSV 合成一张总表，按订单号标出重复与缺号，保留来源和行号。",
+      "package_file": "skills/excel-merge-review/excel-merge-review-1.0.0.zip",
+      "sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
+      "qa_guide": "tools/qa/excel-merge-review/README.md",
+      "icon_path": "tools/listing/assets/excel-merge-review.png",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "marketplace_tags": [],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": true
+      },
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "marketplace_categories": [
+        "数据分析",
+        "办公协同"
+      ]
     }
   ]
 }

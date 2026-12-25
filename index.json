@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T15:17:00+08:00",
+  "updated_at": "2026-12-26T07:17:39+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -22,7 +22,7 @@
       "size_human": "4412.1 KB",
       "sha256": "2db28ef65cb7bff6fca98d2535d322cab4d7064b0cca9d34434da880a7fc6bfd",
       "files_count": 190,
-      "status": "本地验证，WorkBuddy 桌面未测，未提审或发布",
+      "status": "暂缓提报；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "03-GameSpatial"
@@ -55,7 +55,7 @@
           "size_human": "4409.1 KB",
           "sha256": "0bc08f71d0213d94144131caa0875fdb60f08b083de88f9eea8563ff9fa3e953",
           "files_count": 190,
-          "status": "企业版原资产标识已校正，待后台重新上传验证",
+          "status": "已发布；桌面验收另核",
           "platform": {
             "target": "WorkBuddy 开放平台 · 专家",
             "category_id": "03-GameSpatial"
@@ -64,9 +64,23 @@
           "notes": {
             "listing": "tools/listing/legacy/game-production-expert-preview.md",
             "listing_metadata": "static_archive_only"
+          },
+          "release": {
+            "account": "enterprise",
+            "version": "3.2.0",
+            "stage": "published",
+            "checked_on": "2026-12-26",
+            "auto_submit": false
           }
         }
-      ]
+      ],
+      "release": {
+        "account": "personal",
+        "version": "3.2.0",
+        "stage": "hold",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
+      }
     },
     {
       "slug": "xhs-tool-promoter",
@@ -81,7 +95,7 @@
       "size_human": "104.6 KB",
       "sha256": "f105253a8fc3fb1c7af0f8524f1bd4abaca7cd32597e2c6a14c9925173ab6c05",
       "files_count": 19,
-      "status": "待提报",
+      "status": "已发布；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "05-MarketingGrowth",
@@ -93,6 +107,13 @@
         "historical_note": "花名与职称分开：displayName=小红书工具种草专家，profession=工具种草（平台要求三字段必填且 profession 唯一）。",
         "listing": "tools/listing/legacy/xhs-tool-promoter.md",
         "listing_metadata": "static_archive_only"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.5.9",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -108,7 +129,7 @@
       "size_human": "498.2 KB",
       "sha256": "4786c4ead2aa380758f285ff830f19a82dd8c91d4393f42e3f82418baaf43b50",
       "files_count": 11,
-      "status": "本地离线回归通过；桌面、联网与实际推送未测；未提审/未发布",
+      "status": "未提审/未发布（线上 1.2.0）；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "08-FinanceInvestment"
@@ -123,6 +144,14 @@
           "sha256": "6414c2c77e90ce2817d169556adb4b7b713db418015e9bd4f0956c0ec7521ebc"
         },
         "offline_qa": "从 1.2.1 最终 ZIP 验收；详见指南，不代表平台召唤"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.2.1",
+        "stage": "not_submitted_not_published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false,
+        "published_version": "1.2.0"
       }
     },
     {
@@ -138,7 +167,7 @@
       "size_human": "164.9 KB",
       "sha256": "bb04b1475c7888e9fa6c765ed288e49adf31975e559c87bd93c4f7315710141f",
       "files_count": 47,
-      "status": "待提报",
+      "status": "未提审/未发布（线上 1.0.0）；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -146,6 +175,14 @@
       "notes": {
         "listing": "tools/listing/legacy/requirement-companion.md",
         "listing_metadata": "static_archive_only"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.4.0",
+        "stage": "not_submitted_not_published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false,
+        "published_version": "1.0.0"
       }
     },
     {
@@ -161,7 +198,7 @@
       "size_human": "399.0 KB",
       "sha256": "3900d912f0aabdb77133af634e3fd12387b8ac31216c853058f54680da5cf8ae",
       "files_count": 10,
-      "status": "待提报",
+      "status": "暂缓提报；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "02-Engineering"
@@ -169,6 +206,13 @@
       "notes": {
         "listing": "tools/listing/legacy/wb-expert-publisher.md",
         "listing_metadata": "static_archive_only"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.2",
+        "stage": "hold",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -184,7 +228,7 @@
       "size_human": "85.6 KB",
       "sha256": "793dc9963bb81d0078876bc838dbbde9d16c31eed8bb35dfc2810a190547739a",
       "files_count": 15,
-      "status": "待提报",
+      "status": "已发布；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "05-MarketingGrowth"
@@ -192,6 +236,13 @@
       "notes": {
         "listing": "tools/listing/legacy/xhs-review-planner.md",
         "listing_metadata": "static_archive_only"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "0.3.3",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -207,7 +258,7 @@
       "size_human": "35.3 KB",
       "sha256": "94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1",
       "files_count": 15,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -220,7 +271,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -229,6 +280,13 @@
           "level_3": null,
           "status": "proposed"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.1",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -244,7 +302,7 @@
       "size_human": "40.0 KB",
       "sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
       "files_count": 14,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "12-IndustryConsultant"
@@ -257,7 +315,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "pending_release",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -266,6 +324,13 @@
           "level_3": null,
           "status": "proposed"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "pending_release",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -281,7 +346,7 @@
       "size_human": "16.3 KB",
       "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0",
       "files_count": 8,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -292,9 +357,16 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -310,7 +382,7 @@
       "size_human": "28.7 KB",
       "sha256": "b60d7bc788fa111bd2b390e01e663fdaed6d5d7b8ce4e4a193c3442a39901d07",
       "files_count": 11,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "06-ContentCreative"
@@ -321,9 +393,16 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -339,7 +418,7 @@
       "size_human": "14500.4 KB",
       "sha256": "7056486ef3383ae31c066e29ac280636c66b754ce38bd449aec7cfd1a0af4cc5",
       "files_count": 417,
-      "status": "技能链接与包内指纹校验通过，WorkBuddy 桌面未测，待提报",
+      "status": "已发布；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "06-ContentCreative"
@@ -359,7 +438,7 @@
           "size_human": "14538.3 KB",
           "sha256": "99b9f33cb545b94e80de0630ab427af59445032bd0c97fbff204f61995a2e4be",
           "files_count": 417,
-          "status": "技能链接与包内指纹校验通过，WorkBuddy 桌面未测，待复审",
+          "status": "已发布；桌面验收另核",
           "platform": {
             "target": "WorkBuddy 开放平台 · 专家",
             "category_id": "06-ContentCreative"
@@ -368,12 +447,26 @@
           "notes": {
             "listing": "tools/listing/legacy/ppt-studio-nqvexa.md",
             "listing_metadata": "static_archive_only"
+          },
+          "release": {
+            "account": "enterprise",
+            "version": "1.1.12",
+            "stage": "published",
+            "checked_on": "2026-12-26",
+            "auto_submit": false
           }
         }
       ],
       "notes": {
         "listing": "tools/listing/legacy/ppt-studio-nqvexa.md",
         "listing_metadata": "static_archive_only"
+      },
+      "release": {
+        "account": "personal",
+        "version": "1.1.6",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -389,7 +482,7 @@
       "size_human": "14.0 KB",
       "sha256": "e7beff414c4b0cb1bdbb4acc4eabdea413ba6266911d5589d0f8afc7d2f67587",
       "files_count": 8,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -400,9 +493,16 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -418,7 +518,7 @@
       "size_human": "132.0 KB",
       "sha256": "4d58d958a05af4caef161201fdeabd17a9976a7cf17cdfd1ae0bccfc3157cac1",
       "files_count": 15,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -429,38 +529,16 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "pending_release",
           "listing_metadata": "prepared_backend_unverified"
         }
-      }
-    },
-    {
-      "slug": "csv-list-reconciliation",
-      "kind": "expert",
-      "display_name_zh": "双表差异对账专家",
-      "profession_zh": "业务台账与名单对账",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-25T10:45:03+08:00",
-      "packaged_at_human": "2026-12-25 10:45",
-      "file": "experts/csv-list-reconciliation/csv-list-reconciliation-1.0.0.zip",
-      "size_bytes": 14216,
-      "size_human": "13.9 KB",
-      "sha256": "79d657427040de46166b08e674038a995b0d35634d6ad29851adfbb0e137eebc",
-      "files_count": 10,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · 专家",
-        "category_id": "10-ProjectQuality"
       },
-      "notes": {
-        "guide": "tools/qa/csv-list-reconciliation/README.md",
-        "listing": "tools/listing/csv-list-reconciliation.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
-        }
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "pending_release",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -490,6 +568,49 @@
           "marketplace": "not_submitted_not_published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
+      }
+    },
+    {
+      "slug": "csv-list-reconciliation",
+      "kind": "expert",
+      "display_name_zh": "订单与名单对账助手",
+      "profession_zh": "订单与名单对账",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-26T07:15:50+08:00",
+      "packaged_at_human": "2026-12-26 07:15",
+      "file": "experts/csv-list-reconciliation/csv-list-reconciliation-1.1.0.zip",
+      "size_bytes": 14708,
+      "size_human": "14.4 KB",
+      "sha256": "25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3",
+      "files_count": 10,
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "guide": "tools/qa/csv-list-reconciliation/README.md",
+        "listing": "tools/listing/csv-list-reconciliation.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified"
+        }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "under_review",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     }
   ],
@@ -507,7 +628,7 @@
       "size_human": "118.4 KB",
       "sha256": "f59e37ef3122323a33719ae15a645f96672c555c1d1f1274289ceb1c3be57a5a",
       "files_count": 45,
-      "status": "待提报",
+      "status": "已发布；桌面验收另核",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -515,43 +636,13 @@
       "notes": {
         "listing": "tools/listing/legacy/course-progress-companion.md",
         "listing_metadata": "static_archive_only"
-      }
-    },
-    {
-      "slug": "quote-basis-check",
-      "kind": "skill",
-      "display_name_zh": "采购报价口径核对",
-      "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T01:49:43+08:00",
-      "packaged_at_human": "2026-12-16 01:49",
-      "file": "skills/quote-basis-check/quote-basis-check-1.0.0.zip",
-      "size_bytes": 11552,
-      "size_human": "11.3 KB",
-      "sha256": "02e10569d43b98f8e6f22f02aae2644affaf6c319125268a4fd8d0709f8b8a39",
-      "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · Skill",
-        "category_id": ""
       },
-      "notes": {
-        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
-        "guide": "tools/qa/quote-basis-check/README.md",
-        "offline_qa": "45 项在 macOS Python 3.9.6 / 3.11.9 均通过",
-        "listing": "tools/listing/quote-basis-check.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
-        },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
+      "release": {
+        "account": "enterprise",
+        "version": "0.2.17",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -567,7 +658,7 @@
       "size_human": "8.5 KB",
       "sha256": "32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6",
       "files_count": 13,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -580,7 +671,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -589,6 +680,13 @@
           "level_3": null,
           "status": "proposed"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.1",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -604,7 +702,7 @@
       "size_human": "11.3 KB",
       "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -617,7 +715,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -626,6 +724,13 @@
           "level_3": null,
           "status": "proposed"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -641,7 +746,7 @@
       "size_human": "7.9 KB",
       "sha256": "b6e4289f260330e1b4021c61c23bf0a0f6d1c00094ea10f9c9fb691dbcab3604",
       "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -654,7 +759,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -663,6 +768,13 @@
           "level_3": null,
           "status": "proposed"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -678,7 +790,7 @@
       "size_human": "10.8 KB",
       "sha256": "d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2",
       "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -691,7 +803,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -700,43 +812,13 @@
           "level_3": null,
           "status": "proposed"
         }
-      }
-    },
-    {
-      "slug": "zip-delivery-inventory",
-      "kind": "skill",
-      "display_name_zh": "ZIP 材料齐套核对",
-      "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:23:30+08:00",
-      "packaged_at_human": "2026-12-16 07:23",
-      "file": "skills/zip-delivery-inventory/zip-delivery-inventory-1.0.0.zip",
-      "size_bytes": 8141,
-      "size_human": "8.0 KB",
-      "sha256": "2eee33c306ca687aadc7b5ce7a07619f920f9a529a56d4006e356712251a1d07",
-      "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · Skill",
-        "category_id": ""
       },
-      "notes": {
-        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
-        "guide": "tools/qa/zip-delivery-inventory/README.md",
-        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过",
-        "listing": "tools/listing/zip-delivery-inventory.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
-        },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -752,7 +834,7 @@
       "size_human": "8.3 KB",
       "sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -765,7 +847,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -774,43 +856,13 @@
           "level_3": null,
           "status": "proposed"
         }
-      }
-    },
-    {
-      "slug": "quote-revision-diff",
-      "kind": "skill",
-      "display_name_zh": "报价版本差异核对",
-      "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:37:43+08:00",
-      "packaged_at_human": "2026-12-16 07:37",
-      "file": "skills/quote-revision-diff/quote-revision-diff-1.0.0.zip",
-      "size_bytes": 8918,
-      "size_human": "8.7 KB",
-      "sha256": "1c2d43d9e7dd96818d760b3ce6fe68deacba1fecdc87c70ad17d6829a209774a",
-      "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · Skill",
-        "category_id": ""
       },
-      "notes": {
-        "desktop_qa": "未运行，不阻塞 GitHub 合并。可按 QA 指南自行复核。",
-        "guide": "tools/qa/quote-revision-diff/README.md",
-        "listing": "tools/listing/quote-revision-diff.md",
-        "offline_qa": "24 项在 macOS Python 3.9.6 / 3.11.9 均通过",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
-        },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.1",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -826,7 +878,7 @@
       "size_human": "13.3 KB",
       "sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e",
       "files_count": 8,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布（线上 1.0.0）",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -840,6 +892,14 @@
           "marketplace": "not_submitted_not_published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.1",
+        "stage": "not_submitted_not_published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false,
+        "published_version": "1.0.0"
       }
     },
     {
@@ -855,7 +915,7 @@
       "size_human": "13.1 KB",
       "sha256": "157830ebee669d325af7c7f56aaf7f14a1543ba0a0132e1a60250f8cf7d5a1ce",
       "files_count": 7,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布（线上 1.0.0）",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -869,6 +929,14 @@
           "marketplace": "not_submitted_not_published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "not_submitted_not_published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false,
+        "published_version": "1.0.0"
       }
     },
     {
@@ -884,7 +952,7 @@
       "size_human": "17.6 KB",
       "sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -895,9 +963,16 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -913,7 +988,7 @@
       "size_human": "11.0 KB",
       "sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180",
       "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -924,9 +999,16 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -942,7 +1024,7 @@
       "size_human": "10.1 KB",
       "sha256": "ca8bf0ac9debbce3af7463a84d0d195095627ea5d52a22405bb25b608ad45cf3",
       "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -953,9 +1035,16 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -985,6 +1074,13 @@
           "marketplace": "not_submitted_not_published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     },
     {
@@ -1014,6 +1110,49 @@
           "marketplace": "not_submitted_not_published",
           "listing_metadata": "prepared_backend_unverified"
         }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
+      }
+    },
+    {
+      "slug": "excel-merge-review",
+      "kind": "skill",
+      "display_name_zh": "Excel多表合并查重",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-26T07:17:39+08:00",
+      "packaged_at_human": "2026-12-26 07:17",
+      "file": "skills/excel-merge-review/excel-merge-review-1.0.0.zip",
+      "size_bytes": 6254,
+      "size_human": "6.1 KB",
+      "sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
+      "files_count": 5,
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/excel-merge-review/README.md",
+        "listing": "tools/listing/excel-merge-review.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified"
+        }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "under_review",
+        "checked_on": "2026-12-26",
+        "auto_submit": false
       }
     }
   ]
