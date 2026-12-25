@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T07:17:39+08:00",
+  "updated_at": "2026-12-26T07:48:01+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -302,7 +302,7 @@
       "size_human": "40.0 KB",
       "sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
       "files_count": 14,
-      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "12-IndustryConsultant"
@@ -315,7 +315,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "pending_release",
+          "marketplace": "published",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -328,42 +328,6 @@
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "pending_release",
-        "checked_on": "2026-12-26",
-        "auto_submit": false
-      }
-    },
-    {
-      "slug": "decision-brief-deck",
-      "kind": "expert",
-      "display_name_zh": "方案汇报 PPT 制作专家",
-      "profession_zh": "项目决策汇报制作",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T11:12:15+09:00",
-      "packaged_at_human": "2026-12-16 11:12",
-      "file": "experts/decision-brief-deck/decision-brief-deck-1.0.0.zip",
-      "size_bytes": 16689,
-      "size_human": "16.3 KB",
-      "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0",
-      "files_count": 8,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · 专家",
-        "category_id": "10-ProjectQuality"
-      },
-      "notes": {
-        "guide": "tools/qa/decision-brief-deck/README.md",
-        "listing": "tools/listing/decision-brief-deck.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "not_run",
-          "marketplace": "published",
-          "listing_metadata": "prepared_backend_unverified"
-        }
-      },
-      "release": {
-        "account": "enterprise",
-        "version": "1.0.0",
         "stage": "published",
         "checked_on": "2026-12-26",
         "auto_submit": false
@@ -611,6 +575,79 @@
         "stage": "under_review",
         "checked_on": "2026-12-26",
         "auto_submit": false
+      }
+    },
+    {
+      "slug": "decision-brief-deck",
+      "kind": "expert",
+      "display_name_zh": "经营与决策汇报PPT",
+      "profession_zh": "经营与决策汇报制作",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-26T07:45:20+08:00",
+      "packaged_at_human": "2026-12-26 07:45",
+      "file": "experts/decision-brief-deck/decision-brief-deck-1.1.0.zip",
+      "size_bytes": 24687,
+      "size_human": "24.1 KB",
+      "sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe",
+      "files_count": 10,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "guide": "tools/qa/decision-brief-deck/README.md",
+        "listing": "tools/listing/decision-brief-deck.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "published_version": "1.0.0",
+        "checked_on": "2026-12-26"
+      }
+    },
+    {
+      "slug": "lesson-plan-deck",
+      "kind": "expert",
+      "display_name_zh": "教案转课件PPT",
+      "profession_zh": "教案转教学课件",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-26T07:45:20+08:00",
+      "packaged_at_human": "2026-12-26 07:45",
+      "file": "experts/lesson-plan-deck/lesson-plan-deck-1.0.0.zip",
+      "size_bytes": 12800,
+      "size_human": "12.5 KB",
+      "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c",
+      "files_count": 8,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "15-Education"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "checked_on": "2026-12-26"
+      },
+      "notes": {
+        "guide": "tools/qa/lesson-plan-deck/README.md",
+        "listing": "tools/listing/lesson-plan-deck.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
       }
     }
   ],
@@ -1153,6 +1190,42 @@
         "stage": "under_review",
         "checked_on": "2026-12-26",
         "auto_submit": false
+      }
+    },
+    {
+      "slug": "pptx-text-restyle",
+      "kind": "skill",
+      "display_name_zh": "PPT美化与改稿",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-26T07:45:20+08:00",
+      "packaged_at_human": "2026-12-26 07:45",
+      "file": "skills/pptx-text-restyle/pptx-text-restyle-1.0.0.zip",
+      "size_bytes": 7903,
+      "size_human": "7.7 KB",
+      "sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb",
+      "files_count": 3,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "checked_on": "2026-12-26"
+      },
+      "notes": {
+        "guide": "tools/qa/pptx-text-restyle/README.md",
+        "listing": "tools/listing/pptx-text-restyle.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
       }
     }
   ]

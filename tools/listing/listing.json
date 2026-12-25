@@ -345,7 +345,7 @@
       "sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
       "qa_guide": "tools/qa/supplier-quote-reviewer/README.md",
       "icon_path": "tools/listing/assets/supplier-quote-reviewer.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "marketplace_tags": [
         "采购复核",
         "版次核对",
@@ -360,48 +360,47 @@
       },
       "backoffice_fields_verified": false,
       "marketplace_submitted": true,
-      "marketplace_published": false,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
       "slug": "decision-brief-deck",
       "kind": "expert",
-      "short": "把零散资料整理成有来源的评审简报，生成可编辑的演示文稿与检查报告，缺失数据标为待确认。",
-      "long": "为项目、试点或方案评审制作可编辑决策 PPT：围绕一项明确决策组织已确认的事实、同口径指标和拟议行动。事实与图表数值保留来源，缺值列待确认，不估填或混用口径。生成本地 PPTX 和检查报告，可选本地 PDF。不验证源材料真实性，不修改已有 PPT，不做复杂设计或外发。",
+      "short": "用两期门店销售表做经营汇报，生成可编辑图表，找出销售下滑门店，也能把项目简报做成决策演示稿。",
+      "long": "两期门店 XLSX 或 UTF-8 CSV 汇总表，或已确认的项目简报 JSON 与可选指标 CSV。四页经营 PPTX，包含原生图表、变化排序、待查问题和备注来源。项目评审模式保留七页 PPTX 与检查报告。经营模式适用于 1–8 家门店，每店两期各一条纯值记录。无数据时不填零，不推断下滑原因。",
       "roles": [
-        "项目经理",
         "运营负责人",
-        "产品负责人",
-        "评审经办人"
+        "门店经理",
+        "项目经理"
       ],
-      "industry": "项目管理、产品、运营和企业内部项目评审；跨行业通用",
+      "industry": "办公与运营",
       "triggers": [
-        "方案评审 PPT",
-        "管理层决策汇报",
-        "图表和事实保留来源"
+        "经营复盘",
+        "Excel转PPT",
+        "项目评审"
       ],
       "examples": [
-        "用内置合成样例生成评审 PPT，保留可编辑图表，把缺数据的西区队列标为待确认。",
-        "按我明确指定的已确认简报和指标表制作决策 PPT；有口径冲突先问我。",
-        "先列出做这次评审 PPT 还缺哪些决策、指标和来源，不要生成或上传文件。"
+        "用内置门店样例做一份经营复盘PPT，标出销售下滑的门店。",
+        "把我指定的门店销售表做成两期对比PPT，图表要能改，备注列出原行号。",
+        "用内置评审样例生成决策PPT，把西区缺失数据列为待确认。"
       ],
-      "inputs": "确认后的本地 JSON；可选同口径指标 CSV。",
-      "outputs": "本地可编辑 PPTX、JSON 检查报告；可选 PDF。",
-      "scope": "只读指定材料，只写新本地目录。无连接器、不跟外链、不上传、不外发；不能替宿主模型保证留存。",
-      "cases": 34,
-      "version": "1.0.0",
+      "inputs": "两期门店 XLSX 或 UTF-8 CSV 汇总表，或已确认的项目简报 JSON 与可选指标 CSV。",
+      "outputs": "四页经营 PPTX，包含原生图表、变化排序、待查问题和备注来源。项目评审模式保留七页 PPTX 与检查报告。",
+      "scope": "经营模式适用于 1–8 家门店，每店两期各一条纯值记录。无数据时不填零，不推断下滑原因。",
+      "cases": 45,
+      "version": "1.1.0",
       "display_name": {
-        "en": "Decision Brief Deck Creator",
-        "zh": "方案汇报 PPT 制作专家"
+        "zh": "经营与决策汇报PPT",
+        "en": "Business Review and Decision Decks"
       },
-      "package_display_short_zh": "把零散资料整理成有来源的评审简报，生成可编辑的演示文稿与检查报告，缺失数据标为待确认。",
-      "package_file": "experts/decision-brief-deck/decision-brief-deck-1.0.0.zip",
+      "package_display_short_zh": "用两期门店销售表做经营汇报，生成可编辑图表，找出销售下滑门店，也能把项目简报做成决策演示稿。",
+      "package_file": "experts/decision-brief-deck/decision-brief-deck-1.1.0.zip",
       "qa_guide": "tools/qa/decision-brief-deck/README.md",
       "icon_path": "tools/listing/assets/decision-brief-deck.png",
       "marketplace_tags": [
-        "可编辑PPT",
-        "项目评审",
-        "数据溯源"
+        "经营复盘",
+        "Excel转PPT",
+        "项目评审"
       ],
       "expert_category_id": "10-ProjectQuality",
       "expert_category_name": "项目质量",
@@ -412,11 +411,11 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
-      "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0"
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe"
     },
     {
       "slug": "douyin-account-recut-coach",
@@ -1104,6 +1103,114 @@
         "数据分析",
         "办公协同"
       ]
+    },
+    {
+      "slug": "lesson-plan-deck",
+      "kind": "expert",
+      "display_name": {
+        "zh": "教案转课件PPT",
+        "en": "Lesson Plan to PowerPoint"
+      },
+      "short": "把教案按年级和课时做成可编辑课件，练习与参考答案分开显示，每页附讲者备注，方便备课和课堂讲评。",
+      "long": "指定教案文本、年级、总课时、例题及答案。专家整理为经教师确认的 JSON。可编辑 PPTX，含目标、提问、讲解、练习、逐题讲评、离堂任务及建议时间。适用于一节课的 1–6 个讲解环节和 1–6 道练习。备注含答案，发给学生前请先检查。复杂公式与动画需另行制作。",
+      "inputs": "指定教案文本、年级、总课时、例题及答案。专家整理为经教师确认的 JSON。",
+      "outputs": "可编辑 PPTX，含目标、提问、讲解、练习、逐题讲评、离堂任务及建议时间。",
+      "scope": "适用于一节课的 1–6 个讲解环节和 1–6 道练习。备注含答案，发给学生前请先检查。复杂公式与动画需另行制作。",
+      "roles": [
+        "中小学教师",
+        "教研员",
+        "培训讲师"
+      ],
+      "industry": "教育培训",
+      "examples": [
+        "用内置的四年级数学教案做一份40分钟课件，练习和答案分开。",
+        "把我给的教案做成可编辑PPT，安排导入、讲解、随堂练习和离堂任务。",
+        "先检查这份教案缺哪些信息，再给我分配每个环节的时间。"
+      ],
+      "triggers": [
+        "教案转课件",
+        "课堂练习",
+        "讲者备注"
+      ],
+      "marketplace_tags": [
+        "教案转课件",
+        "课堂练习",
+        "讲者备注"
+      ],
+      "expert_category_id": "15-Education",
+      "expert_category_name": "教育",
+      "cases": 8,
+      "version": "1.0.0",
+      "package_display_short_zh": "把教案按年级和课时做成可编辑课件，练习与参考答案分开显示，每页附讲者备注，方便备课和课堂讲评。",
+      "package_file": "experts/lesson-plan-deck/lesson-plan-deck-1.0.0.zip",
+      "qa_guide": "tools/qa/lesson-plan-deck/README.md",
+      "icon_path": "tools/listing/assets/lesson-plan-deck.png",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c"
+    },
+    {
+      "slug": "pptx-text-restyle",
+      "kind": "skill",
+      "display_name": {
+        "zh": "PPT美化与改稿",
+        "en": "PowerPoint Text Slide Restyling"
+      },
+      "short": "给旧PPT的文字页统一配色、字号和对齐，按确认的原句改稿，保留备注和复杂页面，另存可编辑副本。",
+      "long": "本地 PPTX，选填页码、配色与逐段确认的改稿清单。新的可编辑 PPTX 和改动页、跳过页、改句数摘要。仅处理标题加短段落的简单文字页，统一字号、颜色和版式。含图片、图表或动画的页面整页保留。不会清除隐藏信息。",
+      "inputs": "本地 PPTX，选填页码、配色与逐段确认的改稿清单。",
+      "outputs": "新的可编辑 PPTX 和改动页、跳过页、改句数摘要。",
+      "scope": "仅处理标题加短段落的简单文字页，统一字号、颜色和版式。含图片、图表或动画的页面整页保留。不会清除隐藏信息。",
+      "roles": [
+        "汇报人",
+        "运营人员",
+        "培训讲师"
+      ],
+      "industry": "办公与运营",
+      "examples": [
+        "用内置样稿演示旧PPT美化，保留数字和讲者备注。",
+        "把我的PPT第1、3页改成浅色风格，保留文字，另存一份。",
+        "先列出这份PPT里可以精简的标题，我确认后再改稿。"
+      ],
+      "triggers": [
+        "PPT美化",
+        "旧稿改版",
+        "文字排版"
+      ],
+      "marketplace_tags": [
+        "PPT美化",
+        "旧稿改版",
+        "文字排版"
+      ],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "cases": 11,
+      "version": "1.0.0",
+      "package_display_short_zh": "给旧PPT的文字页统一配色、字号和对齐，按确认的原句改稿，保留备注和复杂页面，另存可编辑副本。",
+      "package_file": "skills/pptx-text-restyle/pptx-text-restyle-1.0.0.zip",
+      "qa_guide": "tools/qa/pptx-text-restyle/README.md",
+      "icon_path": "tools/listing/assets/pptx-text-restyle.png",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb"
     }
   ]
 }

@@ -20,10 +20,10 @@ from zipfile import ZipFile
 ROOT=Path(__file__).resolve().parents[3]
 SLUG="decision-brief-deck"
 SKILL="skills/decision-brief-core/"
-ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.0.0.zip")
+ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.1.0.zip")
 EXPECTED={"README.md",".codebuddy-plugin/plugin.json","agents/"+SLUG+".md","avatars/expert.png",
           SKILL+"scripts/build_deck.py",SKILL+"SKILL.md",SKILL+"references/demo-brief.json",
-          SKILL+"references/requirements.txt"}
+          SKILL+"references/requirements.txt",SKILL+"references/stores.csv",SKILL+"scripts/operations.py"}
 C="{http://schemas.openxmlformats.org/drawingml/2006/chart}"
 A="{http://schemas.openxmlformats.org/drawingml/2006/main}"
 N="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -131,9 +131,9 @@ class ActualZip(unittest.TestCase):
         m=json.loads((self.bundle/".codebuddy-plugin/plugin.json").read_bytes())
         self.assertEqual(m["expertType"],"agent")
         self.assertEqual(m["agentName"],SLUG)
-        self.assertEqual(m["version"],"1.0.0")
+        self.assertEqual(m["version"],"1.1.0")
         self.assertEqual(m["categoryId"],"10-ProjectQuality")
-        self.assertEqual(m["displayName"]["zh"],"方案汇报 PPT 制作专家")
+        self.assertEqual(m["displayName"]["zh"],"经营与决策汇报PPT")
         self.assertIn("decision-brief-core",(self.bundle/m["agents"][0]).read_text())
         self.assertTrue((self.bundle/m["skills"][0]/"SKILL.md").is_file())
         self.assertEqual(m["defaultInitPrompt"],m["quickPrompts"][0])
