@@ -740,43 +740,6 @@
       }
     },
     {
-      "slug": "quote-revision-diff",
-      "kind": "skill",
-      "display_name_zh": "报价版本差异核对",
-      "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:37:43+08:00",
-      "packaged_at_human": "2026-12-16 07:37",
-      "file": "skills/quote-revision-diff/quote-revision-diff-1.0.0.zip",
-      "size_bytes": 8918,
-      "size_human": "8.7 KB",
-      "sha256": "1c2d43d9e7dd96818d760b3ce6fe68deacba1fecdc87c70ad17d6829a209774a",
-      "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · Skill",
-        "category_id": ""
-      },
-      "notes": {
-        "desktop_qa": "未运行，不阻塞 GitHub 合并。可按 QA 指南自行复核。",
-        "guide": "tools/qa/quote-revision-diff/README.md",
-        "listing": "tools/listing/quote-revision-diff.md",
-        "offline_qa": "24 项在 macOS Python 3.9.6 / 3.11.9 均通过",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
-        },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
-      }
-    },
-    {
       "slug": "eml-evidence-index",
       "kind": "skill",
       "display_name_zh": "本地 EML 邮件清点",
