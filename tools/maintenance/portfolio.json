@@ -133,9 +133,9 @@
   },
   "eml-evidence-index": {
     "priority": "P2",
-    "state": "待专项复核",
-    "evidence_or_scope": "本地邮件清点不等于访问邮箱、拆附件或自动回复。",
-    "acceptance": "合成多层 MIME、同名附件、缺标题；验证有限摘要和禁止泄露原始邮件正文。"
+    "state": "1.0.1 日期校验离线验收通过；未提审",
+    "evidence_or_scope": "RFC 5322 邮件头中，老版把 10 条星期/时区分钟错误的输入全部换算成貌似确定的 UTC 日期。",
+    "acceptance": "[固定日期 benchmark](../qa/eml-evidence-index/date-benchmark/README.md)：错误报为待复核 0/10 → 10/10；10 个对照均保持正确。Linux 双版本各通过原有 36 项；无真实邮件、桌面及平台验收。"
   },
   "subtitle-handoff-preflight": {
     "priority": "P2",

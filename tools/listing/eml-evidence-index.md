@@ -4,7 +4,7 @@
 
 | 字段 | 内容 |
 |---|---|
-| 类型/版本 | Skill · eml-evidence-index · 1.0.0 |
+| 类型/版本 | Skill · eml-evidence-index · 1.0.1 |
 | 展示名（中/英） | 本地 EML 邮件清点 / Local EML Evidence Index |
 | 建议服务类目 | 工具 → 办公；公开分类如此，未验证后台。不是专家行业 ID。 |
 | 适用角色和行业 | 项目助理、档案交接、采购资料经办；跨行业的材料盘点。 |
@@ -24,7 +24,9 @@
 2. 只清点我点名的这些 EML；标出字节重复、回复线索和附件结构问题，不抄主题或正文。
 3. 清点这些指定的 EML，只有我确认后才额外显示邮件头声称的 UTC 日期。
 
-- [ZIP](../../skills/eml-evidence-index/eml-evidence-index-1.0.0.zip)
+- [ZIP](../../skills/eml-evidence-index/eml-evidence-index-1.0.1.zip)
 - [中文用法](../../skills/eml-evidence-index/README.md)
 - [合成验收与指纹说明](../qa/eml-evidence-index/README.md)
 - [官方类目与发布字段总表](README.md)
+
+日期异常说明：日期中的星期或数字时区与规范冲突 → 只标需复核，不展示推测日期。另见[本次 20 个日期验收用例](../qa/eml-evidence-index/date-benchmark/README.md)。

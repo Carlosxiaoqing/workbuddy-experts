@@ -649,13 +649,13 @@
       "outputs": "本地 inventory.md 与 inventory.json；原件指纹、MIME 部件、结构异常和回复线索。",
       "scope": "只读指定的本地文件，只写新目录；无邮箱连接、外发、附件正文字节提取或网络。",
       "cases": 36,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "display_name": {
         "zh": "本地 EML 邮件清点",
         "en": "Local EML Evidence Index"
       },
       "package_display_short_zh": "离线清点已导出的 EML：对照原件指纹、重复、回复线索和附件结构，不连接邮箱、不抄邮件内容。",
-      "package_file": "skills/eml-evidence-index/eml-evidence-index-1.0.0.zip",
+      "package_file": "skills/eml-evidence-index/eml-evidence-index-1.0.1.zip",
       "qa_guide": "tools/qa/eml-evidence-index/README.md",
       "icon_path": "tools/listing/assets/eml-evidence-index.png",
       "marketplace_tags": [],
@@ -672,7 +672,7 @@
       "marketplace_published": false,
       "desktop_verified": false,
       "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "7c1ddc332bba80c47dd2f0a0c769d065dd0393bdf95a45f6aa923e3db13e845f"
+      "sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e"
     },
     {
       "slug": "subtitle-handoff-preflight",
