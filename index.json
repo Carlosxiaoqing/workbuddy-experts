@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:52:29+08:00",
+  "updated_at": "2026-12-25T10:56:21+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -979,6 +979,35 @@
       "notes": {
         "guide": "tools/qa/exact-duplicate-files/README.md",
         "listing": "tools/listing/exact-duplicate-files.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      }
+    },
+    {
+      "slug": "image-size-batch",
+      "kind": "skill",
+      "display_name_zh": "批量图片缩放",
+      "profession_zh": "批量图片缩放",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-25T10:56:21+08:00",
+      "packaged_at_human": "2026-12-25 10:56",
+      "file": "skills/image-size-batch/image-size-batch-1.0.0.zip",
+      "size_bytes": 10604,
+      "size_human": "10.4 KB",
+      "sha256": "5471e58b2f6ea495b1ae02552daccd897dc1a6609c483af8affd93c1ad6ed7e7",
+      "files_count": 7,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/image-size-batch/README.md",
+        "listing": "tools/listing/image-size-batch.md",
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
