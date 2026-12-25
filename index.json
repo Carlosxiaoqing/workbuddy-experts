@@ -666,43 +666,6 @@
       }
     },
     {
-      "slug": "zip-delivery-inventory",
-      "kind": "skill",
-      "display_name_zh": "ZIP 材料齐套核对",
-      "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:23:30+08:00",
-      "packaged_at_human": "2026-12-16 07:23",
-      "file": "skills/zip-delivery-inventory/zip-delivery-inventory-1.0.0.zip",
-      "size_bytes": 8141,
-      "size_human": "8.0 KB",
-      "sha256": "2eee33c306ca687aadc7b5ce7a07619f920f9a529a56d4006e356712251a1d07",
-      "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · Skill",
-        "category_id": ""
-      },
-      "notes": {
-        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
-        "guide": "tools/qa/zip-delivery-inventory/README.md",
-        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过",
-        "listing": "tools/listing/zip-delivery-inventory.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
-        },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
-      }
-    },
-    {
       "slug": "csv-import-fidelity",
       "kind": "skill",
       "display_name_zh": "CSV 导入保真检查",

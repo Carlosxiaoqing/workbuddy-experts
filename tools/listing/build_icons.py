@@ -10,7 +10,6 @@ COLORS={
  "pptx-handoff-check":((77,41,61),(180,112,116),"slides"),
  "meeting-action-proof":((40,66,61),(84,155,132),"meeting"),
  "word-template-confirmed":((24,62,86),(65,129,176),"word"),
- "zip-delivery-inventory":((67,64,44),(155,136,70),"zip"),
  "csv-import-fidelity":((23,60,58),(57,149,113),"csv"),
 }
 

@@ -113,12 +113,6 @@
     "evidence_or_scope": "向 Word 写入字段，需要原证据与模板定位同时成立。",
     "acceptance": "同名占位符、表格中缺来源和未确认值均测试；不得误回填，原件保持不变。"
   },
-  "zip-delivery-inventory": {
-    "priority": "P2",
-    "state": "待专项复核",
-    "evidence_or_scope": "材料齐套与仅有同名文件是两个不同结论。",
-    "acceptance": "用空文件/重名/子目录与缺失条目组合验证，报告来源和待人工核对项。"
-  },
   "eml-evidence-index": {
     "priority": "P2",
     "state": "1.0.1 日期校验离线验收通过；未提审",

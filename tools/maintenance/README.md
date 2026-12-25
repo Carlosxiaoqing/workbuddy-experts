@@ -1,6 +1,6 @@
 # 现有专家与技能：迭代与验收
 
-当前登记 **15 个专家、14 个独立技能、31 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
+当前登记 **15 个专家、13 个独立技能、30 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。
 
 分工：代理 K 持续维护现有项目；代理 D 只探索新需求、从零开发新专家或技能。两个既有目录 `experts/ppt-studio-nqvexa`、`experts/game-production-expert-preview` 包括其全部版本与文件一律禁止修改；此处只记录状态。
 
@@ -46,7 +46,6 @@ P2 | [PDF 发出前检查](../../skills/pdf-handoff-preflight/README.md) | 待�
 P2 | [PPT 发出前检查](../../skills/pptx-handoff-check/README.md) | 待专项复核 | PPT 发出前的结构风险不等于真实放映效果。 | 合成项目检查隐藏页、讲者备注和外链；输出实际覆盖与需人工检查的部分。
 P2 | [字幕交付预检](../../skills/subtitle-handoff-preflight/README.md) | 1.1.0 离线验收完成；新版未提审 | WebVTT 对齐、竖排和框宽度的 12 个无效或重复设置：1.0.0 检出 0/12 → 1.1.0 检出 12/12；12 个合法例两版均零误报。 | [固定 benchmark、两版逐例结果及命令](../qa/subtitle-handoff-preflight/layout-benchmark/README.md)；Linux Python 3.12/3.13 每版 48 项回归；不丢时间条及错分轨不强制配对。桌面与实际播放未测。
 P2 | [Excel 发出前检查](../../skills/xlsx-handoff-preflight/README.md) | 待专项复核 | 隐藏区域和外链检测不代表文件已脱敏。 | 构造相邻可见/隐藏区域、无外链文件、多个关系类型，检查报告不含值和地址。
-P2 | [ZIP 材料齐套核对](../../skills/zip-delivery-inventory/README.md) | 待专项复核 | 材料齐套与仅有同名文件是两个不同结论。 | 用空文件/重名/子目录与缺失条目组合验证，报告来源和待人工核对项。
 留档 | [course-progress-companion](../../skills/course-progress-companion/README.md) | 仅保留档案 | 不建议操作真实课程或将旧包直接上架。 | 仅核对文档、用途和旧版本来源；如后续重做，限用户自行录入学习记录的离线工具。
 
 ## Expert 上架字段预检
@@ -61,4 +60,4 @@ P2 | [ZIP 材料齐套核对](../../skills/zip-delivery-inventory/README.md) | �
 
 ## 复核
 
-从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 14 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。
+从仓库根目录运行 `python3 -I -B tools/maintenance/verify.py`。无网络、无账号；核对清单、全部 13 份独立 Skill ZIP 的导入目录边界，并运行合成正反例。仅当已更改迭代清单或库存时，加 `--write` 更新此页。
