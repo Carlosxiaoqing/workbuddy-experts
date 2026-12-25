@@ -1,6 +1,6 @@
 # 经营与决策汇报PPT · 1.1.0
 
-本地自测通过；WorkBuddy 桌面未测；未提审/未发布。
+本地自测通过；WorkBuddy 桌面未测；审核中。
 
 [安装包](../../experts/decision-brief-deck/decision-brief-deck-1.1.0.zip) · [图标](assets/decision-brief-deck.png) · [验收](../qa/decision-brief-deck/README.md)
 
@@ -12,7 +12,7 @@
 
 ## 分类和权限
 
-服务类目建议为工具 → 办公。适用角色包括运营负责人、门店经理、项目经理。关键词为经营复盘、Excel转PPT、项目评审。本地脚本不联网，只读指定材料，另存 PPTX。宿主的数据处理方式需单独确认。
+市场展示分类为项目质量、数据智能。服务类目已核对为工具 → 办公。适用角色包括运营负责人、门店经理、项目经理。关键词为经营复盘、Excel转PPT、项目评审。本地脚本不联网，只读指定材料，另存 PPTX。宿主的数据处理方式需单独确认。
 
 ## 示例
 

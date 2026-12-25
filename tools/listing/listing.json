@@ -408,14 +408,18 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe"
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe",
+      "marketplace_categories": [
+        "项目质量",
+        "数据智能"
+      ]
     },
     {
       "slug": "douyin-account-recut-coach",
@@ -1149,14 +1153,18 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c"
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c",
+      "marketplace_categories": [
+        "教育学习",
+        "内容创作"
+      ]
     },
     {
       "slug": "pptx-text-restyle",
@@ -1203,14 +1211,18 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb"
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb",
+      "marketplace_categories": [
+        "办公协同",
+        "效率工具"
+      ]
     }
   ]
 }

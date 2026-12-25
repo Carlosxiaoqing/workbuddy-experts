@@ -35,7 +35,7 @@ python3 -I -B decision-brief-deck/skills/decision-brief-core/scripts/build_deck.
 
 ## 1.1.0 本地验收
 
-从仓库根目录运行 `python -IB tools/decks/test_workflows.py`。使用 [测试依赖](../../decks/requirements.txt) 和 Python 3.10+。脚本解压最终 ZIP，在临时目录执行实际入口，三个流程合计 30 项。此包计入 45 项（含上文单独列出的原评审测试，如适用）。对比内嵌图表、来源行与两期合计。拒绝公式、重复和缺期。另跑 34 项项目评审回归。
+从仓库根目录运行 `python -IB tools/decks/test_workflows.py`。使用 [测试依赖](../../decks/requirements.txt) 和 Python 3.10+。脚本解压最终 ZIP，在临时目录执行实际入口，三个流程合计 30 项。此包计入 45 项，含上文 34 项评审回归。对比内嵌图表、来源行与两期合计。拒绝公式、重复和缺期。另跑 34 项项目评审回归。
 
 模拟 4 家门店，上期合计 400,000 元，本期 448,000 元，增长 12%。第 2 页图表可编辑，第 3 页首行南站店减少 12,500 元。另跑原评审样例，西区仍待确认。
 
