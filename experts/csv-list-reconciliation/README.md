@@ -36,7 +36,7 @@ python3 -I -B scripts/reconcile.py --left "/绝对路径/左.csv" --right "/绝�
 Windows 可将 python3 换为 py -3。打开 report.html 查看异常组，report.json 用作结构化证据；字段编号从规则 fields 第1项开始。
 
 ## 验证范围
-通过最终 ZIP 的合成数据测试（具体数目与环境见[验收](../../tools/qa/csv-list-reconciliation/README.md)）。用户桌面、实际业务数据和市场审核尚未验证。报告默认不泄露原始数据，但行号也需按敏感信息处理；不向第三方发送任何文件。
+通过最终 ZIP 的合成数据测试（具体数目与环境见[验收](../../tools/qa/csv-list-reconciliation/README.md)）。用户桌面、实际业务数据和市场审核结果待确认。报告默认不泄露原始数据，但行号也需按敏感信息处理；不向第三方发送任何文件。
 
 ## 上架资料
 [名称、描述、角色、分类、图标、快捷提示](../../tools/listing/csv-list-reconciliation.md)。

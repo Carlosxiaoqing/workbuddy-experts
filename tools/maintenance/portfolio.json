@@ -43,43 +43,43 @@
   },
   "douyin-account-recut-coach": {
     "priority": "P1",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "历史交付是脱敏导入，不是实时账号绑定。",
     "acceptance": "覆盖账号总量、缺页、重复作品和不同时点快照；无法取得的数据不能出现在结论里。"
   },
   "office-handoff-auditor": {
     "priority": "P0",
-    "state": "1.0.1 平台审核中",
+    "state": "1.0.1 已发布（2026-12-26 核对）",
     "evidence_or_scope": "原版仍内置 CSV 1.0.0。新组件脚本逐字节与已测 CSV 1.0.1 匹配，不改 ZIP/PPTX 两组件。",
     "acceptance": "两种 Python 终包组合入口各 27 项；12 月 24 日提交方确认新版已提交审核。非审核通过或上架。"
   },
   "supplier-quote-reviewer": {
     "priority": "P1",
-    "state": "1.1.0 离线修复验收完成；新版未提审",
+    "state": "1.1.0 待发布（2026-12-26 核对）",
     "evidence_or_scope": "实际审核反馈简表入口、税率小数及确认来源问题；新版本支持原简表/规则、独立用户确认原件与指纹绑定、明确结果降级，保留未知金额。",
     "acceptance": "[冻结简表 6 行 2 组 benchmark](../qa/supplier-quote-reviewer/bench/README.md)：指标 0/11 → 11/11；双环境各 66 项回归。未获真实平台测试附件，不宣称平台复跑；身份及桌面未验证。"
   },
   "decision-brief-deck": {
     "priority": "P2",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "可编辑决策汇报及来源说明，不等同 Office 真机试放。",
     "acceptance": "用长中文、缺数据、超宽表和来源缺失复核 PPTX；分开记录文件验证与视觉验证。"
   },
   "project-change-impact-reviewer": {
     "priority": "P2",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "依赖台账中的循环、不完整及方向错误，可能影响结论。",
     "acceptance": "为同一变更构造上下游与循环、未知节点，以人工预期图核对影响集。"
   },
   "markdown-link-handoff": {
     "priority": "P0",
-    "state": "1.1.0 离线修复验收完成；新版未提审",
+    "state": "1.1.0 待发布（2026-12-26 核对）",
     "evidence_or_scope": "先前审核反馈缺标题锚点核验、依赖缺失与授权写回。本版离线内置解析器、逐项锚点/小节覆盖及安全注释写回。",
     "acceptance": "[固定五链接三小节 benchmark](../qa/markdown-link-handoff/review-benchmark/README.md)；旧有依赖路径 5 条但锚点及小节 0；新版空环境 5/5 锚点、3/3 小节、5 条实际写回；双环境各 63 项通过。桌面与平台审核未测。"
   },
   "csv-import-fidelity": {
     "priority": "P1",
-    "state": "1.0.1 平台审核中",
+    "state": "1.0.1 已发布（2026-12-26 核对）",
     "evidence_or_scope": "1.0.0 把 -.25 误报公式，16 位有效数字小数却无风险提示。",
     "acceptance": "1.0.1 最终 ZIP 在 Linux Python 3.12/3.13 各通过 34 项，桌面和 Excel 导入仍待验收。 12 月 24 日提交方回报新版已进入审核中，非审核通过或上架。"
   },
@@ -91,25 +91,25 @@
   },
   "rename-plan-preflight": {
     "priority": "P0",
-    "state": "1.0.1 平台审核中",
+    "state": "1.0.1 已发布（2026-12-26 核对）",
     "evidence_or_scope": "1.0.0 的 8 个演示文件多嵌套一层，被实际上传解析器拒绝；现移到二级 templates，保留 8 个文件的原内容。",
     "acceptance": "同一终包两个 Python 版本各 36 项；12 月 24 日提交方回报平台已接收新版并显示审核中，非审核通过或上架。"
   },
   "pptx-handoff-check": {
     "priority": "P2",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "PPT 发出前的结构风险不等于真实放映效果。",
     "acceptance": "合成项目检查隐藏页、讲者备注和外链；输出实际覆盖与需人工检查的部分。"
   },
   "meeting-action-proof": {
     "priority": "P2",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "姓名、截止时间和承诺归属易被系统猜补。",
     "acceptance": "用两名同名参与者、未定日期和条件式承诺验证，不实际发催办。"
   },
   "word-template-confirmed": {
     "priority": "P1",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "向 Word 写入字段，需要原证据与模板定位同时成立。",
     "acceptance": "同名占位符、表格中缺来源和未确认值均测试；不得误回填，原件保持不变。"
   },
@@ -127,25 +127,25 @@
   },
   "xlsx-handoff-preflight": {
     "priority": "P2",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "隐藏区域和外链检测不代表文件已脱敏。",
     "acceptance": "构造相邻可见/隐藏区域、无外链文件、多个关系类型，检查报告不含值和地址。"
   },
   "pdf-handoff-preflight": {
     "priority": "P2",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "包含图像资源不等于扫描件，附件声明不等于安全。",
     "acceptance": "混合文本与图像、附件和空页面回归；不提取私有正文、不修改文件。"
   },
   "meeting-timezone-preflight": {
     "priority": "P2",
-    "state": "待专项复核",
+    "state": "1.0.0 已发布（2026-12-26 核对）",
     "evidence_or_scope": "多地跨日、夏令时重复或缺失时刻，必须按所用 tzdata 验收。",
     "acceptance": "保留已有 52 项特征，复核跨午夜、夏令时与版本误差；桌面导入独立验收。"
   },
   "csv-list-reconciliation": {
     "priority": "P1",
-    "state": "1.1.0 新增同名订单号和金额的快捷对账",
+    "state": "1.1.0 审核中（2026-12-26 核对）",
     "evidence_or_scope": "只读授权输入，写入新目录；不联网、不执行公式、不聚合猜测、不改原件或代付款。",
     "acceptance": "最终 ZIP 36 项，桌面导入待测。"
   },
@@ -169,7 +169,7 @@
   },
   "excel-merge-review": {
     "priority": "P1",
-    "state": "1.0.0 本地验收完成",
+    "state": "1.0.0 审核中（2026-12-26 核对）",
     "evidence_or_scope": "把各门店日报按列名追加，缺列补空并在汇总页列明。按文本编号标记全部重复行和缺号，保留来源、表名与行号，方便逐笔核实。",
     "acceptance": "15 项通过。桌面试用核对明细 5、重复涉及 2、缺号 1。"
   }

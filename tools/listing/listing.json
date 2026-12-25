@@ -36,7 +36,7 @@
       "sha256": "32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6",
       "qa_guide": "tools/qa/rename-plan-preflight/README.md",
       "icon_path": "tools/listing/assets/rename-plan-preflight.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -47,8 +47,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -87,7 +87,7 @@
       "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
       "qa_guide": "tools/qa/pptx-handoff-check/README.md",
       "icon_path": "tools/listing/assets/pptx-handoff-check.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -98,8 +98,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -137,7 +137,7 @@
       "sha256": "b6e4289f260330e1b4021c61c23bf0a0f6d1c00094ea10f9c9fb691dbcab3604",
       "qa_guide": "tools/qa/meeting-action-proof/README.md",
       "icon_path": "tools/listing/assets/meeting-action-proof.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -148,8 +148,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -188,7 +188,7 @@
       "sha256": "d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2",
       "qa_guide": "tools/qa/word-template-confirmed/README.md",
       "icon_path": "tools/listing/assets/word-template-confirmed.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -199,8 +199,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -238,7 +238,7 @@
       "sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
       "qa_guide": "tools/qa/csv-import-fidelity/README.md",
       "icon_path": "tools/listing/assets/csv-import-fidelity.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -249,8 +249,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -289,7 +289,7 @@
       "sha256": "94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1",
       "qa_guide": "tools/qa/office-handoff-auditor/README.md",
       "icon_path": "tools/listing/assets/office-handoff-auditor.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
       "marketplace_tags": [
         "交付验收",
         "资料齐套",
@@ -304,8 +304,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false
     },
     {
@@ -345,7 +345,7 @@
       "sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
       "qa_guide": "tools/qa/supplier-quote-reviewer/README.md",
       "icon_path": "tools/listing/assets/supplier-quote-reviewer.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
       "marketplace_tags": [
         "采购复核",
         "版次核对",
@@ -359,7 +359,7 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false
     },
@@ -412,10 +412,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "03a61a1de7c2003d83519c31cb96634bfbd1129a7cb5ec22e0adb06237b65bd0"
     },
     {
@@ -466,10 +466,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "b60d7bc788fa111bd2b390e01e663fdaed6d5d7b8ce4e4a193c3442a39901d07"
     },
     {
@@ -519,7 +519,7 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布（线上 1.0.0）",
       "sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e"
     },
     {
@@ -569,7 +569,7 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布（线上 1.0.0）",
       "sha256": "157830ebee669d325af7c7f56aaf7f14a1543ba0a0132e1a60250f8cf7d5a1ce"
     },
     {
@@ -616,10 +616,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c"
     },
     {
@@ -671,10 +671,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "e7beff414c4b0cb1bdbb4acc4eabdea413ba6266911d5589d0f8afc7d2f67587"
     },
     {
@@ -724,10 +724,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180"
     },
     {
@@ -779,10 +779,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；待发布",
       "sha256": "4d58d958a05af4caef161201fdeabd17a9976a7cf17cdfd1ae0bccfc3157cac1"
     },
     {
@@ -830,10 +830,10 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "ca8bf0ac9debbce3af7463a84d0d195095627ea5d52a22405bb25b608ad45cf3"
     },
     {
@@ -872,7 +872,7 @@
       "sha256": "25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3",
       "qa_guide": "tools/qa/csv-list-reconciliation/README.md",
       "icon_path": "tools/listing/assets/csv-list-reconciliation.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "marketplace_tags": [
         "名单对账",
         "唯一键核对",
@@ -884,12 +884,15 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
-      "desktop_verified": false
+      "desktop_verified": false,
+      "marketplace_categories": [
+        "数据智能"
+      ]
     },
     {
       "slug": "duplex-scan-assembler",
@@ -1083,7 +1086,7 @@
       "sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
       "qa_guide": "tools/qa/excel-merge-review/README.md",
       "icon_path": "tools/listing/assets/excel-merge-review.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -1091,12 +1094,16 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
-      "desktop_verified": false
+      "desktop_verified": false,
+      "marketplace_categories": [
+        "数据分析",
+        "办公协同"
+      ]
     }
   ]
 }

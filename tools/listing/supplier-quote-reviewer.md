@@ -1,6 +1,6 @@
 # 供应商报价复核官 · WorkBuddy 上架资料
 
-**本地自测通过；WorkBuddy 桌面未测；未提审/未发布**。本版未操作平台。
+**本地自测通过；WorkBuddy 桌面未测；待发布。**
 
 | 字段 | 内容 |
 |---|---|
@@ -38,4 +38,4 @@
 - [桌面可选验收指南与合成用例](../qa/supplier-quote-reviewer/README.md)
 - [分类与材料规则总表](README.md)
 
-[合成对照基准与逐例结果](../qa/supplier-quote-reviewer/bench/README.md)：每个解释器 66 个回归通过；新版未提审/未发布。
+[合成对照基准与逐例结果](../qa/supplier-quote-reviewer/bench/README.md)：每个解释器 66 个回归通过；待发布。
