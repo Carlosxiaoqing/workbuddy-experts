@@ -1,6 +1,6 @@
 # 发票查重汇总与报销单生成 · 1.0.0
 
-本地自测通过；WorkBuddy 桌面未测；未提审/未发布。
+本地自测通过；WorkBuddy 桌面未测；审核中。
 
 批量读取带文字的PDF发票，按票号查重，生成Excel报销单和明细表，金额冲突或缺失的票单列待核。
 
@@ -14,6 +14,8 @@
 
 ## 分类和材料
 
-工具 / 办公 · 发票查重、费用汇总、报销单
+市场分类为办公协同、效率工具、数据分析。服务类目为工具 / 办公。企业账号免费提审。
+
+关键词为发票查重、费用汇总、报销单。
 
 [安装包](../../skills/invoice-expense-sheet/invoice-expense-sheet-1.0.0.zip) · [图标](assets/invoice-expense-sheet.png) · [样例与验证](../qa/invoice-expense-sheet/README.md)

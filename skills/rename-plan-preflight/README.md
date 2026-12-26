@@ -28,7 +28,7 @@ python -IB scripts/organize.py --demo --out "/已有目录/整理示例"
 
 ## 验证范围
 
-本地自测通过；WorkBuddy 桌面未测；未提审/未发布。见 [样例文件和 47 项测试说明](../../tools/qa/rename-plan-preflight/README.md)。
+本地自测通过；WorkBuddy 桌面未测；审核中。见 [样例文件和 47 项测试说明](../../tools/qa/rename-plan-preflight/README.md)。
 
 ## 上架资料
 

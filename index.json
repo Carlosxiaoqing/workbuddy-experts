@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T10:06:07+08:00",
+  "updated_at": "2026-12-26T10:13:54+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -1152,7 +1152,7 @@
       "size_human": "18.0 KB",
       "sha256": "e653eac13df627aec6a518d848ddffe85f822dbae1f75d65eca33c192f092199",
       "files_count": 11,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1160,7 +1160,7 @@
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "not_submitted_not_published",
+        "stage": "under_review",
         "auto_submit": false,
         "checked_on": "2026-12-26"
       },
@@ -1170,8 +1170,8 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "listing_metadata": "prepared_backend_unverified",
-          "marketplace": "not_submitted_not_published"
+          "listing_metadata": "backend_verified",
+          "marketplace": "under_review"
         }
       }
     },
@@ -1188,7 +1188,7 @@
       "size_human": "18.5 KB",
       "sha256": "0488f0d708ef04ab2474291bdc70d9dfca70b450c808ef5c43f2297559f8d938",
       "files_count": 15,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1199,14 +1199,14 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "listing_metadata": "prepared_backend_unverified",
-          "marketplace": "not_submitted_not_published"
+          "listing_metadata": "backend_verified",
+          "marketplace": "under_review"
         }
       },
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "not_submitted_not_published",
+        "stage": "under_review",
         "auto_submit": false,
         "published_version": "1.0.1",
         "checked_on": "2026-12-26"
@@ -1225,7 +1225,7 @@
       "size_human": "21.5 KB",
       "sha256": "a8019c235f16cb2c71e9bfcc737a6561bb9fc7eaa5ac7300a41b73ff23759db2",
       "files_count": 10,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1236,14 +1236,14 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "listing_metadata": "prepared_backend_unverified",
-          "marketplace": "not_submitted_not_published"
+          "listing_metadata": "backend_verified",
+          "marketplace": "under_review"
         }
       },
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "not_submitted_not_published",
+        "stage": "under_review",
         "auto_submit": false,
         "published_version": "1.0.0",
         "checked_on": "2026-12-26"

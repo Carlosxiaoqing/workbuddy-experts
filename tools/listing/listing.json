@@ -35,7 +35,7 @@
       "sha256": "0488f0d708ef04ab2474291bdc70d9dfca70b450c808ef5c43f2297559f8d938",
       "qa_guide": "tools/qa/rename-plan-preflight/README.md",
       "icon_path": "tools/listing/assets/rename-plan-preflight.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "marketplace_tags": [
         "文件查重",
         "批量改名",
@@ -47,12 +47,15 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
-      "desktop_verified": false
+      "desktop_verified": false,
+      "marketplace_categories": [
+        "效率工具"
+      ]
     },
     {
       "slug": "pptx-handoff-check",
@@ -190,7 +193,7 @@
       "sha256": "a8019c235f16cb2c71e9bfcc737a6561bb9fc7eaa5ac7300a41b73ff23759db2",
       "qa_guide": "tools/qa/word-template-confirmed/README.md",
       "icon_path": "tools/listing/assets/word-template-confirmed.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "marketplace_tags": [
         "批量填表",
         "Word模板",
@@ -202,12 +205,15 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
-      "desktop_verified": false
+      "desktop_verified": false,
+      "marketplace_categories": [
+        "办公协同"
+      ]
     },
     {
       "slug": "csv-import-fidelity",
@@ -1279,14 +1285,19 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
+      "backoffice_fields_verified": true,
       "desktop_verified": false,
       "sha256": "e653eac13df627aec6a518d848ddffe85f822dbae1f75d65eca33c192f092199",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "marketplace_submitted": false,
-      "marketplace_published": false
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "marketplace_submitted": true,
+      "marketplace_published": false,
+      "marketplace_categories": [
+        "办公协同",
+        "效率工具",
+        "数据分析"
+      ]
     }
   ]
 }

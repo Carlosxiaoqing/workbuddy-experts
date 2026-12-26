@@ -1,6 +1,6 @@
 # 文件查重、改名与分类整理 · 1.1.0
 
-本地自测通过；WorkBuddy 桌面未测；未提审/未发布。
+本地自测通过；WorkBuddy 桌面未测；审核中。
 
 先预览文件查重和改名结果，再按类型整理到新目录。保留全部原件和重复副本，可按对照表恢复原名。
 
@@ -14,6 +14,8 @@
 
 ## 分类和材料
 
-工具 / 办公 · 文件查重、批量改名、分类整理
+市场分类为效率工具。服务类目为工具 / 办公。企业账号免费提审。
+
+关键词为文件查重、批量改名、分类整理。
 
 [安装包](../../skills/rename-plan-preflight/rename-plan-preflight-1.1.0.zip) · [图标](assets/rename-plan-preflight.png) · [样例与验证](../qa/rename-plan-preflight/README.md)

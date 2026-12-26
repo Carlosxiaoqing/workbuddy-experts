@@ -1,6 +1,6 @@
 # Excel批量填Word表单 · 1.1.0
 
-本地自测通过；WorkBuddy 桌面未测；未提审/未发布。
+本地自测通过；WorkBuddy 桌面未测；审核中。
 
 把Excel名单逐行填入Word模板，每行生成一份可编辑文档。同名不覆盖，缺少信息的行单独列出。
 
@@ -14,6 +14,8 @@
 
 ## 分类和材料
 
-工具 / 办公 · 批量填表、Word模板、Excel名单
+市场分类为办公协同。服务类目为工具 / 办公。企业账号免费提审。
+
+关键词为批量填表、Word模板、Excel名单。
 
 [安装包](../../skills/word-template-confirmed/word-template-confirmed-1.1.0.zip) · [图标](assets/word-template-confirmed.png) · [样例与验证](../qa/word-template-confirmed/README.md)
