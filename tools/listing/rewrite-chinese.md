@@ -1,6 +1,6 @@
 # 文章改写去AI味 · 1.0.3
 
-本地自测通过；WorkBuddy 桌面未测；未提审/未发布。
+本地自测通过；WorkBuddy 桌面未测；审核中。
 
 贴入草稿，删掉空话和重复，理顺段落。可参考你以前的文章，按你的口吻改写，保留原意并提供修改对照。
 
@@ -14,6 +14,6 @@
 
 ## 分类和材料
 
-拟选内容创作 · 工具 / 办公 · 免费
+内容创作、办公协同 · 工具 / 办公 · 免费
 
 [代码包](../../skills/rewrite-chinese/rewrite-chinese-1.0.3.zip) · [图标](assets/rewrite-chinese.png) · [离线测试和盲评](../qa/rewrite-chinese/README.md)

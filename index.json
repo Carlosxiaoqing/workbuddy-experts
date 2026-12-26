@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T11:16:08+08:00",
+  "updated_at": "2026-12-26T11:18:27+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -1262,7 +1262,7 @@
       "size_human": "12.7 KB",
       "sha256": "f7b1f079a66aef7229eb1f4ed97ad0f795f88e6bc07bf5788334d7d7c107f3f6",
       "files_count": 7,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1273,14 +1273,14 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified"
         }
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.3",
-        "stage": "not_submitted_not_published",
+        "stage": "under_review",
         "auto_submit": false,
         "checked_on": "2026-12-26"
       }
