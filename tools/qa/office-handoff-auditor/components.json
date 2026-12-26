@@ -16,5 +16,17 @@
     "version": "1.0.0",
     "source_archive_sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
     "script_sha256": "8e5642762e230f77196873471957d11ba3cee908954cc1afedf9f209283897ea"
+  },
+  "xlsx": {
+    "name": "xlsx-handoff-preflight",
+    "version": "1.0.0",
+    "source_archive_sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c",
+    "script_sha256": "d92aed9986b05b81ca7e4e68f39b41e5e453e4c32a1ef06100dc1c83300b77eb"
+  },
+  "pdf": {
+    "name": "pdf-handoff-preflight",
+    "version": "1.0.0",
+    "source_archive_sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180",
+    "script_sha256": "ddd9c4e69c5ae28a9768728d56ff2066dab0f3ed6de18542877fc7196156cbbb"
   }
 }

@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 SLUG="project-change-impact-reviewer"
 ROOT=Path(__file__).resolve().parents[3]
-ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.0.0.zip")
+ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.1.0.zip")
 SK="skills/change-impact-core/"
 
 
@@ -34,6 +34,9 @@ class Shipping(unittest.TestCase):
         with ZipFile(ZIP) as z:
             expected={SLUG+"/"+n for n in (".codebuddy-plugin/plugin.json","agents/"+SLUG+".md","avatars/expert.png",
                       "README.md",SK+"SKILL.md",SK+"scripts/check_impact.py",SK+"references/schema.md",SK+"references/demo-plan.json")}
+            expected.update(SLUG+"/skills/meeting-action-proof/"+p for p in (
+                "SKILL.md","scripts/check.py","scripts/board.py","references/demo.csv",
+                "references/fields.md","references/demo.md","references/requirements.txt"))
             if z.testzip() is not None or set(z.namelist())!=expected or len(z.namelist())!=len(expected):raise AssertionError("Wrong archive content")
             for f in z.infolist():
                 p=PurePosixPath(f.filename)
@@ -289,6 +292,58 @@ class Shipping(unittest.TestCase):
         self.assertEqual(self.by(r,"B")["classification"],"direct")
         self.assertEqual(r["unknowns"]["confirmed_cycles"],[["C","D"]])
         self.assertEqual(r["scope_health"],"requires_review")
+
+
+    def tracker(self,*args,fail=False):
+        skill=self.pkg/"skills/meeting-action-proof"
+        f=self.d/"跟进 表.xlsx"
+        p=subprocess.run([sys.executable,"-IB",skill/"scripts/board.py",*args,"--out",f],capture_output=True,timeout=20)
+        if fail:
+            self.assertNotEqual(p.returncode,0)
+            self.assertNotIn(b"Traceback",p.stderr)
+            return
+        from openpyxl import load_workbook
+        self.assertEqual(p.returncode,0,p.stderr)
+        return load_workbook(f)
+    def test_37_tracker(self):
+        b=self.tracker("--demo")
+        self.assertEqual(b.sheetnames,["行动清单","原文与待核项"])
+        s=b.worksheets[0]
+        self.assertEqual((s.max_row,s.auto_filter.ref,s.freeze_panes),(10,"A3:H10","B4"))
+        self.assertEqual(len(s.data_validations.dataValidation),1)
+        self.assertEqual([s[f"E{i}"].value for i in (8,9,10)],["截止日已过","今日到期","未到期"])
+        self.assertEqual({s[f"F{i}"].value for i in range(4,11)},{"未确认"})
+    def test_38_no_unconfirmed_assignments(self):
+        s,p=self.tracker("--demo").worksheets
+        for i in range(4,8):
+            self.assertEqual(s[f"C{i}"].value,s[f"D{i}"].value)
+            self.assertEqual(s[f"C{i}"].value,"待确认")
+            self.assertTrue(p[f"F{i}"].value)
+            self.assertEqual(s[f"A{i}"].value,p[f"A{i}"].value)
+    def test_39_literal_formulas(self):
+        quote="=1+1；负责人：小李；截止：2026-12-15。"
+        f=self.d/"纪要.md";f.write_text(quote)
+        d=self.d/"记录.csv";d.write_text("事项,负责人,截止日,证据原句\n=1+1,小李,2026-12-15,"+quote)
+        s,p=self.tracker("--notes",f,"--draft",d,"--as-of","2026-12-15").worksheets
+        self.assertEqual((s["B4"].value,s["B4"].data_type),("=1+1","s"))
+        self.assertEqual(p["G4"].data_type,"s")
+        self.assertEqual(f.read_text(),quote)
+    def test_40_no_overwrite(self):
+        f=self.d/"跟进 表.xlsx";f.write_bytes(b"keep")
+        self.tracker("--demo",fail=True)
+        self.assertEqual(f.read_bytes(),b"keep")
+    def test_41_reject_mixed(self):
+        self.tracker("--demo","--as-of","2026-12-15",fail=True)
+        self.assertFalse((self.d/"跟进 表.xlsx").exists())
+    def test_42_provenance(self):
+        skill="meeting-action-proof"
+        with ZipFile(ROOT/"skills"/skill/(skill+"-1.0.0.zip")) as z:
+            for path in ["scripts/check.py","references/demo.md","references/demo.csv","references/fields.md"]:
+                self.assertEqual(z.read(skill+"/"+path),(self.pkg/"skills"/skill/path).read_bytes())
+    def test_43_invalid_date(self):
+        r=self.pkg/"skills/meeting-action-proof/references"
+        self.tracker("--notes",r/"demo.md","--draft",r/"demo.csv","--as-of","2026-02-30",fail=True)
+        self.assertFalse((self.d/"跟进 表.xlsx").exists())
 
 
 if __name__=="__main__":

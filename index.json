@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T07:51:36+08:00",
+  "updated_at": "2026-12-26T08:05:55+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -246,50 +246,6 @@
       }
     },
     {
-      "slug": "office-handoff-auditor",
-      "kind": "expert",
-      "display_name_zh": "办公文件交付验收官",
-      "profession_zh": "办公文件交付验收官",
-      "version": "1.0.1",
-      "packaged_at": "2026-12-24T20:19:57+08:00",
-      "packaged_at_human": "2026-12-24 20:19",
-      "file": "experts/office-handoff-auditor/office-handoff-auditor-1.0.1.zip",
-      "size_bytes": 36197,
-      "size_human": "35.3 KB",
-      "sha256": "94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1",
-      "files_count": 15,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · 专家",
-        "category_id": "10-ProjectQuality"
-      },
-      "notes": {
-        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
-        "guide": "tools/qa/office-handoff-auditor/README.md",
-        "offline_qa": "22 项在 macOS Python 3.9.6 / 3.11.9 均通过；对照官方专家包路径",
-        "listing": "tools/listing/office-handoff-auditor.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "published",
-          "listing_metadata": "prepared_backend_unverified"
-        },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
-      },
-      "release": {
-        "account": "enterprise",
-        "version": "1.0.1",
-        "stage": "published",
-        "checked_on": "2026-12-26",
-        "auto_submit": false
-      }
-    },
-    {
       "slug": "supplier-quote-reviewer",
       "kind": "expert",
       "display_name_zh": "供应商报价复核官",
@@ -434,42 +390,6 @@
       }
     },
     {
-      "slug": "project-change-impact-reviewer",
-      "kind": "expert",
-      "display_name_zh": "项目变更影响核对专家",
-      "profession_zh": "项目变更评审与依赖复核",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-20T11:43:16+09:00",
-      "packaged_at_human": "2026-12-20 11:43",
-      "file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.0.0.zip",
-      "size_bytes": 14320,
-      "size_human": "14.0 KB",
-      "sha256": "e7beff414c4b0cb1bdbb4acc4eabdea413ba6266911d5589d0f8afc7d2f67587",
-      "files_count": 8,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · 专家",
-        "category_id": "10-ProjectQuality"
-      },
-      "notes": {
-        "guide": "tools/qa/project-change-impact-reviewer/README.md",
-        "listing": "tools/listing/project-change-impact-reviewer.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "not_run",
-          "marketplace": "published",
-          "listing_metadata": "prepared_backend_unverified"
-        }
-      },
-      "release": {
-        "account": "enterprise",
-        "version": "1.0.0",
-        "stage": "published",
-        "checked_on": "2026-12-26",
-        "auto_submit": false
-      }
-    },
-    {
       "slug": "markdown-link-handoff",
       "kind": "expert",
       "display_name_zh": "Markdown链接核对",
@@ -554,7 +474,7 @@
       "size_human": "14.4 KB",
       "sha256": "25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3",
       "files_count": 10,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -565,14 +485,14 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "under_review",
+          "marketplace": "published",
           "listing_metadata": "backend_verified"
         }
       },
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "under_review",
+        "stage": "published",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
@@ -648,6 +568,82 @@
           "marketplace": "under_review",
           "listing_metadata": "backend_verified"
         }
+      }
+    },
+    {
+      "slug": "office-handoff-auditor",
+      "kind": "expert",
+      "display_name_zh": "文件发出前查漏件和隐藏信息",
+      "profession_zh": "文件发出前查漏件和隐藏信息",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-26T08:02:48+08:00",
+      "packaged_at_human": "2026-12-26 08:02",
+      "file": "experts/office-handoff-auditor/office-handoff-auditor-1.1.0.zip",
+      "size_bytes": 62410,
+      "size_human": "60.9 KB",
+      "sha256": "a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750",
+      "files_count": 21,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "guide": "tools/qa/office-handoff-auditor/README.md",
+        "listing": "tools/listing/office-handoff-auditor.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "offline_qa": "27 项原有回归加 9 项多格式测试，包含隔离环境缺少 PDF 依赖、损坏文件、原件保护、模块来源和位置核对。"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "published_version": "1.0.1",
+        "checked_on": "2026-12-26"
+      }
+    },
+    {
+      "slug": "project-change-impact-reviewer",
+      "kind": "expert",
+      "display_name_zh": "会议纪要转Excel待办清单",
+      "profession_zh": "会议纪要转Excel待办清单",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-26T08:02:48+08:00",
+      "packaged_at_human": "2026-12-26 08:02",
+      "file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.1.0.zip",
+      "size_bytes": 26848,
+      "size_human": "26.2 KB",
+      "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563",
+      "files_count": 15,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "10-ProjectQuality"
+      },
+      "notes": {
+        "guide": "tools/qa/project-change-impact-reviewer/README.md",
+        "listing": "tools/listing/project-change-impact-reviewer.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "offline_qa": "36 项原项目依赖回归加 7 项会议测试，含公式式文本保真、冲突隔离、原文定位、不覆盖、日期和跟进表。"
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "published_version": "1.0.0",
+        "checked_on": "2026-12-26"
       }
     }
   ],
@@ -1169,7 +1165,7 @@
       "size_human": "6.1 KB",
       "sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1180,14 +1176,14 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "under_review",
+          "marketplace": "published",
           "listing_metadata": "backend_verified"
         }
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "under_review",
+        "stage": "published",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
