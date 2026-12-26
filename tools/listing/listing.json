@@ -1344,14 +1344,18 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
+      "backoffice_fields_verified": true,
       "desktop_verified": false,
       "sha256": "5ad6f278c6ac18897716f3144176ad04bdcac9e683c5fa6f3895e427af6d2e85",
       "marketplace_published": false,
-      "marketplace_submitted": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布"
+      "marketplace_submitted": true,
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "marketplace_categories": [
+        "内容创作",
+        "办公协同"
+      ]
     }
   ]
 }
