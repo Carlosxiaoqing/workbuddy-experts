@@ -1,6 +1,6 @@
 # 经营与决策汇报PPT · 1.1.0
 
-本地自测通过；WorkBuddy 桌面未测；审核中。
+本地自测通过；WorkBuddy 桌面未测；已发布。
 
 [安装包](../../experts/decision-brief-deck/decision-brief-deck-1.1.0.zip) · [图标](assets/decision-brief-deck.png) · [验收](../qa/decision-brief-deck/README.md)
 

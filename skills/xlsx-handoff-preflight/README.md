@@ -1,5 +1,7 @@
 # Excel 发出前检查 · 1.0.0
 
+> 独立入口已下架。请使用 [文件发出前查漏件和隐藏信息](../../experts/office-handoff-auditor/README.md)。此处保留历史验收资料。
+
 **Skill · [下载同目录 ZIP：xlsx-handoff-preflight-1.0.0.zip](xlsx-handoff-preflight-1.0.0.zip)** · [合成检查报告](../../tools/qa/xlsx-handoff-preflight/expected/report.md)
 
 **解决什么：** XLSX 交给同事或客户前，先定位肉眼可能看不到的隐藏表/行列、传统备注或线程批注、外链、隐藏名称、连接或嵌入对象标记。报告只写位置、结构和原件指纹，不抄单元格值、公式、批注文本或链接目标。
@@ -33,7 +35,7 @@ python3 -I -B tools/qa/xlsx-handoff-preflight/verify_preflight.py
 
 ## 验证范围
 
-Linux Python 3.12.16 下最终 ZIP 解包入口 36 项合成用例通过，样例是用 openpyxl 3.1.5 生成的，不是实际业务资料。**WorkBuddy 桌面、Microsoft Excel 界面及真实用户文档未测；已发布。** XLSX 规则仅作预检，建议另外核对 [Microsoft Excel 文档检查器说明](https://support.microsoft.com/en-us/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks)。
+Linux Python 3.12.16 下最终 ZIP 解包入口 36 项合成用例通过，样例是用 openpyxl 3.1.5 生成的，不是实际业务资料。**WorkBuddy 桌面、Microsoft Excel 界面及真实用户文档未测；已下架。** XLSX 规则仅作预检，建议另外核对 [Microsoft Excel 文档检查器说明](https://support.microsoft.com/en-us/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks)。
 
 ## 上架资料
 

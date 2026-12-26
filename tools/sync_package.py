@@ -35,6 +35,12 @@ ACCOUNT_LABELS = {"personal": "个人账号", "enterprise": "企业账号"}
 
 
 CONSOLIDATED = {
+    "csv-import-fidelity": "office-handoff-auditor",
+    "pptx-handoff-check": "office-handoff-auditor",
+    "xlsx-handoff-preflight": "office-handoff-auditor",
+    "pdf-handoff-preflight": "office-handoff-auditor",
+    "meeting-action-proof": "project-change-impact-reviewer",
+    "exact-duplicate-files": "rename-plan-preflight",
     "quote-basis-check": "supplier-quote-reviewer",
     "quote-revision-diff": "supplier-quote-reviewer",
     "zip-delivery-inventory": "office-handoff-auditor",
@@ -171,7 +177,7 @@ def render_readme(index):
 
 [选题与合并记录](tools/maintenance/market.md) · [维护清单](tools/maintenance/README.md)
 
-定时提报只读取 `python3 tools/sync_package.py --queue` 返回的 JSON 数组。空数组应结束本轮。不要遍历全部 ZIP 或根据旧验收文档判断状态。账号、版本与后台仍须在提交前核对，已审核待发布的版本不重复创建。
+当前自动发布已暂停。恢复前先核对[选题与发布原则](tools/maintenance/market.md)及用户授权。定时提报只读取 `python3 tools/sync_package.py --queue` 返回的 JSON 数组。空数组应结束本轮。不要遍历全部 ZIP 或根据旧验收文档判断状态。账号、版本与后台仍须在提交前核对，已审核待发布的版本不重复创建。
 
 ## 目录规范
 
@@ -431,6 +437,8 @@ def cmd_sync(args, index):
 
 def submission_queue(index):
     """Only yield explicitly selected, tested, current packages. Never submit here."""
+    if index.get("automation", {}).get("paused") is not False:
+        return []
     queue = []
     for row in account_packages(index["experts"] + index["skills"]):
         release = row.get("release", {})

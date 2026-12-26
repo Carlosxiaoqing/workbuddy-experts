@@ -28,10 +28,10 @@ for card in data:
     assert state["offline_qa"]=="passed" and state["workbuddy_desktop_qa"] in {"pending_user","not_run"}
     stage=state["marketplace"]
     stages={"not_submitted_not_published":"未提审/未发布","under_review":"审核中",
-            "pending_release":"待发布","published":"已发布","hold":"暂缓提报"}
+            "pending_release":"待发布","published":"已发布","hold":"暂缓提报","delisted":"已下架"}
     assert stages[stage] in row["status"]
     assert row["release"]["stage"]==stage and row["release"]["version"]==row["version"]
-    assert card["marketplace_submitted"] is (stage in {"under_review","pending_release","published"})
+    assert card["marketplace_submitted"] is (stage in {"under_review","pending_release","published","delisted"})
     assert card["marketplace_published"] is (stage=="published")
     assert state["listing_metadata"]==("backend_verified" if card["backoffice_fields_verified"] else "prepared_backend_unverified")
     assert row["notes"]["guide"]==guide.relative_to(ROOT).as_posix()

@@ -65,7 +65,7 @@ def report():
     total=sum(len(list(S['account_packages'](idx[k]))) for k in ('experts','skills'))
     lines=['# 现有专家与技能：迭代与验收','',
       f"当前登记 **{len(idx['experts'])} 个专家、{len(idx['skills'])} 个独立技能、{total} 份 ZIP**。同一专家的个人版、企业版分别留档。此页记录维护进度，不是平台上架、授权或全量功能测试证明。",'',
-      '分工：代理 K 持续维护现有项目；代理 D 只探索新需求、从零开发新专家或技能。两个既有目录 `experts/ppt-studio-nqvexa`、`experts/game-production-expert-preview` 包括其全部版本与文件一律禁止修改；此处只记录状态。','',
+      '定时开发、优化与发布均暂停。选题和人工提报遵循[发布原则](market.md)。两个既有目录 `experts/ppt-studio-nqvexa`、`experts/game-production-expert-preview` 包括其全部版本与文件一律禁止修改；此处只记录状态。','',
       '规则：先复现原版，再从最终 ZIP 运行示例、正常及边界场景，确认不会泄露或改动输入；通过才逐项入库。未发现缺陷不随意升版本，另行标注桌面、线上接口及平台审核。','',
       '独立 Skill 的真实导入器已拒绝「根目录/二级目录/三级目录/文件」。归档在写入前同时检查文件和空目录，暂不把此限制套用到 Expert 的内置技能。公开结构示例：[WorkBuddy 官方 Skill 文档](https://open.workbuddy.cn/docs/skill)。','',
       '以下版本通过的**只是此处列明**的检查。验收点为建议或尚待补测，不是凭猜测认定的产品缺陷。项目链接进入当前版本说明。','']

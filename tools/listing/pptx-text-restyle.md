@@ -1,6 +1,6 @@
 # PPT美化与改稿 · 1.0.0
 
-本地自测通过；WorkBuddy 桌面未测；审核中。
+本地自测通过；WorkBuddy 桌面未测；已发布。
 
 [安装包](../../skills/pptx-text-restyle/pptx-text-restyle-1.0.0.zip) · [图标](assets/pptx-text-restyle.png) · [验收](../qa/pptx-text-restyle/README.md)
 

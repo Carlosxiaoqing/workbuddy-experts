@@ -13,7 +13,7 @@ class Submission(unittest.TestCase):
     def setUp(self):
         row = next(x for x in json.loads((ROOT/"index.json").read_text())["skills"]
                    if x["slug"] == "excel-merge-review")
-        self.index = {"experts": [], "skills": [row]}
+        self.index = {"experts": [], "skills": [row], "automation": {"paused": False}}
         self.row = row
         self.release = row["release"]
         self.release.update(account="enterprise", auto_submit=True, approved_sha256=row["sha256"],
@@ -25,6 +25,12 @@ class Submission(unittest.TestCase):
         self.assertEqual(queue(self.index)[0]["action"],"create")
         self.release["published_version"]="0.9.0"
         self.assertEqual(queue(self.index)[0]["action"],"update")
+
+    def test_paused_even_when_individually_approved(self):
+        self.index["automation"]["paused"] = True
+        self.assertEqual(queue(self.index), [])
+        del self.index["automation"]
+        self.assertEqual(queue(self.index), [])
 
     def test_no_default_submission(self):
         self.release.pop("auto_submit")

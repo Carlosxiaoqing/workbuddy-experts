@@ -1,6 +1,6 @@
 # 教案转课件PPT · 1.0.0
 
-本地自测通过；WorkBuddy 桌面未测；审核中。
+本地自测通过；WorkBuddy 桌面未测；已发布。
 
 [安装包](../../experts/lesson-plan-deck/lesson-plan-deck-1.0.0.zip) · [图标](assets/lesson-plan-deck.png) · [验收](../qa/lesson-plan-deck/README.md)
 

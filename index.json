@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T08:07:29+08:00",
+  "updated_at": "2026-12-26T10:06:07+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -510,7 +510,7 @@
       "size_human": "24.1 KB",
       "sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe",
       "files_count": 10,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -521,16 +521,15 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "under_review",
+          "marketplace": "published",
           "listing_metadata": "backend_verified"
         }
       },
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "under_review",
+        "stage": "published",
         "auto_submit": false,
-        "published_version": "1.0.0",
         "checked_on": "2026-12-26"
       }
     },
@@ -547,7 +546,7 @@
       "size_human": "12.5 KB",
       "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c",
       "files_count": 8,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "15-Education"
@@ -555,7 +554,7 @@
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "under_review",
+        "stage": "published",
         "auto_submit": false,
         "checked_on": "2026-12-26"
       },
@@ -565,7 +564,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "under_review",
+          "marketplace": "published",
           "listing_metadata": "backend_verified"
         }
       }
@@ -583,7 +582,7 @@
       "size_human": "60.9 KB",
       "sha256": "a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750",
       "files_count": 21,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -594,7 +593,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "under_review",
+          "marketplace": "published",
           "listing_metadata": "backend_verified"
         },
         "offline_qa": "27 项原有回归加 9 项多格式测试，包含隔离环境缺少 PDF 依赖、损坏文件、原件保护、模块来源和位置核对。"
@@ -602,9 +601,8 @@
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "under_review",
+        "stage": "published",
         "auto_submit": false,
-        "published_version": "1.0.1",
         "checked_on": "2026-12-26"
       }
     },
@@ -621,7 +619,7 @@
       "size_human": "26.2 KB",
       "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563",
       "files_count": 15,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -632,7 +630,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "under_review",
+          "marketplace": "published",
           "listing_metadata": "backend_verified"
         },
         "offline_qa": "36 项原项目依赖回归加 7 项会议测试，含公式式文本保真、冲突隔离、原文定位、不覆盖、日期和跟进表。"
@@ -640,9 +638,8 @@
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "under_review",
+        "stage": "published",
         "auto_submit": false,
-        "published_version": "1.0.0",
         "checked_on": "2026-12-26"
       }
     }
@@ -679,50 +676,6 @@
       }
     },
     {
-      "slug": "rename-plan-preflight",
-      "kind": "skill",
-      "display_name_zh": "批量改名预检",
-      "profession_zh": "",
-      "version": "1.0.1",
-      "packaged_at": "2026-12-24T20:14:16+08:00",
-      "packaged_at_human": "2026-12-24 20:14",
-      "file": "skills/rename-plan-preflight/rename-plan-preflight-1.0.1.zip",
-      "size_bytes": 8702,
-      "size_human": "8.5 KB",
-      "sha256": "32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6",
-      "files_count": 13,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · Skill",
-        "category_id": ""
-      },
-      "notes": {
-        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
-        "guide": "tools/qa/rename-plan-preflight/README.md",
-        "offline_qa": "1.0.1 最终 ZIP Linux Python 3.12/3.13 各 36 项；深度校验和演示入口通过，平台解析仍待新版复验",
-        "listing": "tools/listing/rename-plan-preflight.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "published",
-          "listing_metadata": "prepared_backend_unverified"
-        },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
-      },
-      "release": {
-        "account": "enterprise",
-        "version": "1.0.1",
-        "stage": "published",
-        "checked_on": "2026-12-26",
-        "auto_submit": false
-      }
-    },
-    {
       "slug": "pptx-handoff-check",
       "kind": "skill",
       "display_name_zh": "PPT 发出前检查",
@@ -735,7 +688,7 @@
       "size_human": "11.3 KB",
       "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已下架",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -748,7 +701,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "published",
+          "marketplace": "delisted",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -756,12 +709,13 @@
           "level_2": "办公",
           "level_3": null,
           "status": "proposed"
-        }
+        },
+        "consolidated_into": "office-handoff-auditor"
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "published",
+        "stage": "delisted",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
@@ -779,7 +733,7 @@
       "size_human": "7.9 KB",
       "sha256": "b6e4289f260330e1b4021c61c23bf0a0f6d1c00094ea10f9c9fb691dbcab3604",
       "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已下架",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -792,7 +746,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "published",
+          "marketplace": "delisted",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -800,56 +754,13 @@
           "level_2": "办公",
           "level_3": null,
           "status": "proposed"
-        }
-      },
-      "release": {
-        "account": "enterprise",
-        "version": "1.0.0",
-        "stage": "published",
-        "checked_on": "2026-12-26",
-        "auto_submit": false
-      }
-    },
-    {
-      "slug": "word-template-confirmed",
-      "kind": "skill",
-      "display_name_zh": "Word 模板证据填充",
-      "profession_zh": "",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-16T07:20:49+08:00",
-      "packaged_at_human": "2026-12-16 07:20",
-      "file": "skills/word-template-confirmed/word-template-confirmed-1.0.0.zip",
-      "size_bytes": 11054,
-      "size_human": "10.8 KB",
-      "sha256": "d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2",
-      "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
-      "platform": {
-        "target": "WorkBuddy 开放平台 · Skill",
-        "category_id": ""
-      },
-      "notes": {
-        "desktop_qa": "待用户进行 WorkBuddy 客户端验收",
-        "guide": "tools/qa/word-template-confirmed/README.md",
-        "offline_qa": "25 项在 macOS Python 3.9.6 / 3.11.9 均通过；通过独立 Word 库交叉测试",
-        "listing": "tools/listing/word-template-confirmed.md",
-        "state": {
-          "offline_qa": "passed",
-          "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "published",
-          "listing_metadata": "prepared_backend_unverified"
         },
-        "recommended_service_category": {
-          "level_1": "工具",
-          "level_2": "办公",
-          "level_3": null,
-          "status": "proposed"
-        }
+        "consolidated_into": "project-change-impact-reviewer"
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "published",
+        "stage": "delisted",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
@@ -867,7 +778,7 @@
       "size_human": "8.3 KB",
       "sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已下架",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -880,7 +791,7 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "pending_user",
-          "marketplace": "published",
+          "marketplace": "delisted",
           "listing_metadata": "prepared_backend_unverified"
         },
         "recommended_service_category": {
@@ -888,12 +799,13 @@
           "level_2": "办公",
           "level_3": null,
           "status": "proposed"
-        }
+        },
+        "consolidated_into": "office-handoff-auditor"
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.1",
-        "stage": "published",
+        "stage": "delisted",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
@@ -985,7 +897,7 @@
       "size_human": "17.6 KB",
       "sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已下架",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -996,14 +908,15 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "published",
+          "marketplace": "delisted",
           "listing_metadata": "prepared_backend_unverified"
-        }
+        },
+        "consolidated_into": "office-handoff-auditor"
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "published",
+        "stage": "delisted",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
@@ -1021,7 +934,7 @@
       "size_human": "11.0 KB",
       "sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180",
       "files_count": 6,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已下架",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1032,14 +945,15 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "published",
+          "marketplace": "delisted",
           "listing_metadata": "prepared_backend_unverified"
-        }
+        },
+        "consolidated_into": "office-handoff-auditor"
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "published",
+        "stage": "delisted",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
@@ -1093,7 +1007,7 @@
       "size_human": "8.9 KB",
       "sha256": "36943243a7687cacbe2d374e61ba95e9b2c6df6bddaf4efebbda41fdca1ad782",
       "files_count": 4,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；暂缓提报",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1104,14 +1018,15 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
+          "marketplace": "hold",
           "listing_metadata": "prepared_backend_unverified"
-        }
+        },
+        "consolidated_into": "rename-plan-preflight"
       },
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "not_submitted_not_published",
+        "stage": "hold",
         "checked_on": "2026-12-26",
         "auto_submit": false
       }
@@ -1201,7 +1116,7 @@
       "size_human": "7.7 KB",
       "sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb",
       "files_count": 3,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1209,7 +1124,7 @@
       "release": {
         "account": "enterprise",
         "version": "1.0.0",
-        "stage": "under_review",
+        "stage": "published",
         "auto_submit": false,
         "checked_on": "2026-12-26"
       },
@@ -1219,10 +1134,124 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "under_review",
+          "marketplace": "published",
           "listing_metadata": "backend_verified"
         }
       }
+    },
+    {
+      "slug": "invoice-expense-sheet",
+      "kind": "skill",
+      "display_name_zh": "发票查重汇总与报销单生成",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-26T09:57:16+08:00",
+      "packaged_at_human": "2026-12-26 09:57",
+      "file": "skills/invoice-expense-sheet/invoice-expense-sheet-1.0.0.zip",
+      "size_bytes": 18426,
+      "size_human": "18.0 KB",
+      "sha256": "e653eac13df627aec6a518d848ddffe85f822dbae1f75d65eca33c192f092199",
+      "files_count": 11,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "checked_on": "2026-12-26"
+      },
+      "notes": {
+        "guide": "tools/qa/invoice-expense-sheet/README.md",
+        "listing": "tools/listing/invoice-expense-sheet.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "listing_metadata": "prepared_backend_unverified",
+          "marketplace": "not_submitted_not_published"
+        }
+      }
+    },
+    {
+      "slug": "rename-plan-preflight",
+      "kind": "skill",
+      "display_name_zh": "文件查重、改名与分类整理",
+      "profession_zh": "",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-26T09:57:16+08:00",
+      "packaged_at_human": "2026-12-26 09:57",
+      "file": "skills/rename-plan-preflight/rename-plan-preflight-1.1.0.zip",
+      "size_bytes": 18942,
+      "size_human": "18.5 KB",
+      "sha256": "0488f0d708ef04ab2474291bdc70d9dfca70b450c808ef5c43f2297559f8d938",
+      "files_count": 15,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/rename-plan-preflight/README.md",
+        "listing": "tools/listing/rename-plan-preflight.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "listing_metadata": "prepared_backend_unverified",
+          "marketplace": "not_submitted_not_published"
+        }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "published_version": "1.0.1",
+        "checked_on": "2026-12-26"
+      }
+    },
+    {
+      "slug": "word-template-confirmed",
+      "kind": "skill",
+      "display_name_zh": "Excel批量填Word表单",
+      "profession_zh": "",
+      "version": "1.1.0",
+      "packaged_at": "2026-12-26T09:57:16+08:00",
+      "packaged_at_human": "2026-12-26 09:57",
+      "file": "skills/word-template-confirmed/word-template-confirmed-1.1.0.zip",
+      "size_bytes": 22030,
+      "size_human": "21.5 KB",
+      "sha256": "a8019c235f16cb2c71e9bfcc737a6561bb9fc7eaa5ac7300a41b73ff23759db2",
+      "files_count": 10,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/word-template-confirmed/README.md",
+        "listing": "tools/listing/word-template-confirmed.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "listing_metadata": "prepared_backend_unverified",
+          "marketplace": "not_submitted_not_published"
+        }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.1.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
+        "published_version": "1.0.0",
+        "checked_on": "2026-12-26"
+      }
     }
-  ]
+  ],
+  "automation": {
+    "paused": true,
+    "policy": "tools/maintenance/market.md"
+  }
 }

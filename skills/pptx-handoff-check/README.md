@@ -1,5 +1,7 @@
 # PPT 发出前检查 · 1.0.0
 
+> 独立入口已下架。请使用 [文件发出前查漏件和隐藏信息](../../experts/office-handoff-auditor/README.md)。此处保留历史验收资料。
+
 **Skill · [下载同目录 ZIP：pptx-handoff-check-1.0.0.zip](pptx-handoff-check-1.0.0.zip)**
 
 **解决什么：** 读 PPTX 文件结构，定位隐藏页、备注、批注、外部链接、未替换占位符和嵌入对象；报告不复制这些原始私密内容。

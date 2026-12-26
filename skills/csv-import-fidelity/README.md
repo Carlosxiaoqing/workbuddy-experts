@@ -1,5 +1,7 @@
 # CSV 导入保真检查 · 1.0.1
 
+> 独立入口已下架。请使用 [文件发出前查漏件和隐藏信息](../../experts/office-handoff-auditor/README.md)。此处保留历史验收资料。
+
 **Skill · [下载同目录 ZIP：csv-import-fidelity-1.0.1.zip](csv-import-fidelity-1.0.1.zip)**
 
 **解决什么：** 在把 CSV/TSV 导入 Excel **之前**找出可能被自动改掉的值：编号前导零、超过 15 位的流水号、像日期或科学计数法的批次码，以及列数错位。报告只给列名和源行号，不写原值。

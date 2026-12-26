@@ -13,8 +13,8 @@ import unittest
 import zipfile
 
 SLUG="rename-plan-preflight"
-SHA="32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6"
-PKG=Path(__file__).resolve().parents[3]/"skills"/SLUG/(SLUG+"-1.0.1.zip")
+SHA="0488f0d708ef04ab2474291bdc70d9dfca70b450c808ef5c43f2297559f8d938"
+PKG=Path(__file__).resolve().parents[3]/"skills"/SLUG/(SLUG+"-1.1.0.zip")
 
 
 def valid_depth(name):
@@ -32,8 +32,8 @@ class Preflight(unittest.TestCase):
         cls.root=Path(cls.scratch.name).resolve()
         assert hashlib.sha256(PKG.read_bytes()).hexdigest()==SHA
         with zipfile.ZipFile(PKG) as z:
-            assert z.testzip() is None and len(z.namelist())==13 and len(set(z.namelist()))==13
-            assert all(re.fullmatch(r"rename-plan-preflight/(?:SKILL\.md|release\.json|scripts/preflight\.py|references/(?:demo\.csv|spec\.md)|templates/(?:[A-G]|occupied)\.txt)",n) for n in z.namelist())
+            assert z.testzip() is None and len(z.namelist())==15 and len(set(z.namelist()))==15
+            assert all(re.fullmatch(r"rename-plan-preflight/(?:SKILL\.md|release\.json|scripts/(?:preflight|find|organize)\.py|references/(?:demo\.csv|spec\.md)|templates/(?:[A-G]|occupied)\.txt)",n) for n in z.namelist())
             assert all(valid_depth(n) for n in z.namelist())
             z.extractall(cls.root)
         cls.skill=cls.root/SLUG
@@ -192,8 +192,8 @@ class Preflight(unittest.TestCase):
     def test_36_no_old_paths_or_stale_version_in_bundle(self):
         import json
         doc=(self.skill/"SKILL.md").read_text()
-        self.assertNotIn("references/sample",doc);self.assertIn('version: "1.0.1"',doc)
-        self.assertEqual(json.loads((self.skill/"release.json").read_text())["version"],"1.0.1")
+        self.assertNotIn("references/sample",doc);self.assertIn('version: "1.1.0"',doc)
+        self.assertEqual(json.loads((self.skill/"release.json").read_text())["version"],"1.1.0")
 
 
 if __name__=="__main__":

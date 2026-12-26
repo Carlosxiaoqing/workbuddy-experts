@@ -1,40 +1,35 @@
-# 批量改名预检 · 1.0.1
+# 文件查重、改名与分类整理 · 1.1.0
 
-**Skill · [下载同目录 ZIP：rename-plan-preflight-1.0.1.zip](rename-plan-preflight-1.0.1.zip)**
+## 解决什么
 
-**解决什么：** 批量改名前核对目标占用、同名、循环、大小写或 Unicode 冲突与扩展名变化，生成对照报告但不执行改名。
+先预览文件查重和改名结果，再按类型整理到新目录。保留全部原件和重复副本，可按对照表恢复原名。
 
-**适用／不适用：** 适合在一个目录内审查已有改名计划；不适合递归整理、读文件正文，或实际移动和改名。
+## 适用／不适用
+
+同一目录中用户点名的 1–512 个普通文件，合计最多 2 GiB，可指定编号前缀。读取选定内容做精确查重，不递归，不跟随链接，不删除重复文件或修改原件。仅复制文件内容，不保留原有时间、扩展属性及硬链接关系。
 
 ## 导入与启用
 
-1. 下载上面这个 **Skill ZIP**，不用解压。打开 WorkBuddy 的「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，选择 ZIP。
-2. 在「已安装」确认「批量改名预检」已启用，再新建空白任务、显式选中该技能，粘贴下面的示例。[官方技能上传与启用说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)。
+在 WorkBuddy 技能管理中导入 [Skill 包](rename-plan-preflight-1.1.0.zip)，启用后先运行合成示例。Python 3.11，仅使用标准库。
 
 ## 直接复制的合成示例
 
-**需要准备：** 待检查的一个本地目录，以及二列 UTF-8 CSV（`原名,新名` 或 `from,to`）；演示用内置测试目录。
+> 演示四个文件怎么查重、改名和分类，给我看对照表。
 
-```text
-使用「批量改名预检」的内置模拟清单和文件，实际生成本地 HTML。指出交换、重名和可行候选，只预检，不执行改名。
-```
-
-**预期结果：** 7 行：1 个候选、5 个需复核、1 个无变化；A.txt 与 B.txt 的交换和 D/E 目标名仅大小写不同均被标出。原文件名不变。
+4 个样例，1 组同内容副本。对照 HTML、plan.json 和 files 中的 4 个副本，恢复后原名及字节一致。
 
 ## 本地验收
 
-进入**本仓库根目录**（应看见 `index.json` 与 `tools/`），使用本机 Python **3.9+**，无需安装第三方库。Windows 可把 `python3` 换成 `py -3`。只有单个下载的 ZIP 时，先[下载完整仓库](https://github.com/Carlosxiaoqing/workbuddy-experts/archive/refs/heads/main.zip)或克隆，再运行：
+解压后进入 rename-plan-preflight 目录，使用新的输出路径。替换示例中的目录为本机路径。
 
 ```bash
-python3 -I -B tools/qa/rename-plan-preflight/verify_preflight.py
+python -IB scripts/organize.py --demo --out "/已有目录/整理示例"
 ```
-
-应看到 `Ran 36 tests` 与 `OK`。脚本解压仓库中对应的实际 ZIP 到临时目录，用合成数据调用。见[自测脚本](../../tools/qa/rename-plan-preflight/verify_preflight.py) / [完整验收指南](../../tools/qa/rename-plan-preflight/README.md) / [模拟改名清单](../../tools/qa/rename-plan-preflight/demo.csv)。
 
 ## 验证范围
 
-原版 1.0.0 在真实上传解析环节被拒绝，返回“目录层级超限”，并非已提审。本版将 8 个模拟文件从三级样例目录移至标准二级目录 `templates/`，同步修改示例命令。实际新版 ZIP 在 Linux Python 3.12 和 3.13 分别通过 36 项（原 32 项 + 4 项打包/入口回归）。新版平台解析仍待验证。**未实测 WorkBuddy 桌面导入与召唤**；改名执行逻辑未改变，不代表市场审核或发布。
+本地自测通过；WorkBuddy 桌面未测；未提审/未发布。见 [样例文件和 47 项测试说明](../../tools/qa/rename-plan-preflight/README.md)。
 
 ## 上架资料
 
-[该版本上架资料与原始分类](../../tools/listing/rename-plan-preflight.md)。目录已收录，不等同市场审核或发布。
+[介绍、输入和输出](../../tools/listing/rename-plan-preflight.md)
