@@ -2,6 +2,8 @@
 
 [下载 WorkBuddy 技能包](rewrite-chinese-3.0.0.zip) · [阅读测试与限制](../../tools/qa/rewrite-chinese/README.md)
 
+企业账号版。[个人版「按我的口吻改写去AI味」](../rewrite-in-my-voice/README.md) 有独立的技能标识和本机档案。
+
 ## 解决什么
 
 从本人反复修改的稿件中提炼写作偏好，下次改稿时复用。首次写稿可以直接用，想持续学习时，告诉它用途以及哪些是自己改的版本。

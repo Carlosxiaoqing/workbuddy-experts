@@ -1,5 +1,18 @@
 # 文章改写去AI味 · 验收记录
 
+## 两个账号的 3.0.0
+
+[企业版](../../../skills/rewrite-chinese/README.md) 与 [个人版](../../../skills/rewrite-in-my-voice/README.md) 各有独立的安装目录、标识和档案。选稿与审读规则相同，个人版另有中英文展示资料与使用示例。复用原始评分回放程序输出，未增计新的盲评样本。两版各通过 66 项检查。
+
+从仓库根目录运行，需 Python 3.10+ 与 PyYAML。最后一行可以从索引中的企业版生成个人包，输出目录应已存在且无同名文件。两版分别使用自身 slug 归档。
+
+```bash
+python3 -IB tools/qa/rewrite-chinese/verify_voice.py
+python3 -IB tools/qa/rewrite-chinese/verify_voice.py --personal
+python3 -IB tools/qa/rewrite-chinese/verify_accounts.py
+python3 -IB tools/qa/rewrite-chinese/build_personal.py /path/to/output
+```
+
 ## 3.0.0 · 独立审稿与三稿盲选
 
 [30 篇逐篇报告](trio/report.md) · [盲读与复算说明](trio/README.md) · [全部模拟材料及原票](trio/evaluation.zip)

@@ -14,6 +14,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 SLUG = "rewrite-chinese"
+if "--personal" in sys.argv:
+    SLUG = "rewrite-in-my-voice"
+    sys.argv.remove("--personal")
 FIRST = "我会等到第一班车开走再过街。到了路口，铺子还没开门，我只好坐下等。我记得那里以前有块蓝底白字的小牌子。旁边一个孩子指着最上头的格子问我，那里原来放的是谁的东西呢？"
 SECOND = "我又把螺丝拧反了。换了把短柄的起子，总算有地方搁手了。我试着从两边各推了一次，纹丝不动。下回去配零件，我想带着上次拆下来的旧件，要不人家怎么知道是哪一款呢？"
 
@@ -364,7 +367,7 @@ class Package(unittest.TestCase):
 
     def test_no_prose_on_disk(self):
         self.train()
-        path = self.home / ".rewrite-chinese" / "profiles.sqlite3"
+        path = self.home / ("." + SLUG) / "profiles.sqlite3"
         self.assertNotIn("各位伙伴".encode(), path.read_bytes())
         self.assertNotIn("请带好材料".encode(), path.read_bytes())
         self.assertFalse(path.stat().st_mode & 0o077)
@@ -384,7 +387,7 @@ class Package(unittest.TestCase):
         self.assertEqual(self.invoke("show")["documents"], ["0", "1"])
 
     def test_privacy_link(self):
-        (self.home / ".rewrite-chinese").symlink_to(self.tmp, target_is_directory=True)
+        (self.home / ("." + SLUG)).symlink_to(self.tmp, target_is_directory=True)
         self.invoke("enable", ok=False)
 
     def test_explicit_examples(self):
@@ -461,11 +464,11 @@ class Package(unittest.TestCase):
         self.assertEqual(used["rules"]["recap"], "省去重复的抒情概括")
         self.assertNotIn(
             "这就是生活".encode(),
-            (self.home / ".rewrite-chinese" / "profiles.sqlite3").read_bytes(),
+            (self.home / ("." + SLUG) / "profiles.sqlite3").read_bytes(),
         )
         self.assertNotIn(
             "他把第".encode(),
-            (self.home / ".rewrite-chinese" / "profiles.sqlite3").read_bytes(),
+            (self.home / ("." + SLUG) / "profiles.sqlite3").read_bytes(),
         )
         self.invoke("pause")
         self.assertNotIn("trims", self.invoke("use"))
@@ -666,7 +669,7 @@ class Package(unittest.TestCase):
 
     def test_context_not_saved(self):
         self.scoped_train()
-        f = self.home / ".rewrite-chinese" / "profiles.sqlite3"
+        f = self.home / ("." + SLUG) / "profiles.sqlite3"
         content = f.read_bytes()
         self.invoke("compose", cues=["指路", "自嘲"])
         self.assertEqual(f.read_bytes(), content)
@@ -825,7 +828,7 @@ class Package(unittest.TestCase):
             self.assertNotIn(phrase, str(self.invoke("show")))
             self.assertNotIn(
                 phrase.encode(),
-                (self.home / ".rewrite-chinese" / "profiles.sqlite3").read_bytes(),
+                (self.home / ("." + SLUG) / "profiles.sqlite3").read_bytes(),
             )
         self.invoke("pause")
         self.assertNotIn("hold", self.invoke("compose", cues=["顾及别人"]))
@@ -873,7 +876,7 @@ class DraftSelection(unittest.TestCase):
         pkg = ROOT / row["file"]
         assert hashlib.sha256(pkg.read_bytes()).hexdigest() == row["sha256"]
         with ZipFile(pkg) as z:
-            cls.p = z.extract("rewrite-chinese/scripts/select_draft.py", cls.tmp.name)
+            cls.p = z.extract(f"{SLUG}/scripts/select_draft.py", cls.tmp.name)
         cls.runtime = runpy.run_path(cls.p)
 
     def make(

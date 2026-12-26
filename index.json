@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T15:58:00+08:00",
+  "updated_at": "2026-12-26T16:04:33+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -1289,6 +1289,42 @@
         "stage": "under_review",
         "auto_submit": false,
         "checked_on": "2026-12-26"
+      }
+    },
+    {
+      "slug": "rewrite-in-my-voice",
+      "kind": "skill",
+      "display_name_zh": "按我的口吻改写去AI味",
+      "profession_zh": "",
+      "version": "3.0.0",
+      "packaged_at": "2026-12-26T16:01:21+08:00",
+      "packaged_at_human": "2026-12-26 16:01",
+      "file": "skills/rewrite-in-my-voice/rewrite-in-my-voice-3.0.0.zip",
+      "size_bytes": 35791,
+      "size_human": "35.0 KB",
+      "sha256": "d70f14cfa33fd5a6ae08ac86af564a1e2650f45f50bc8d90a327f2266127d28e",
+      "files_count": 11,
+      "status": "个人版，已通过本地自测，桌面未测，审核中",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "release": {
+        "account": "personal",
+        "version": "3.0.0",
+        "stage": "under_review",
+        "auto_submit": false,
+        "checked_on": "2026-12-26"
+      },
+      "notes": {
+        "guide": "tools/qa/rewrite-chinese/README.md",
+        "listing": "tools/listing/rewrite-in-my-voice.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified"
+        }
       }
     }
   ],
