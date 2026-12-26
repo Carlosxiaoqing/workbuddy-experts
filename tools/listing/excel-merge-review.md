@@ -22,4 +22,4 @@ Combine value-only Excel and CSV exports into one editable workbook. Flag repeat
 - 把这几份门店日报按列名合并，按订单号查重，保留重复行和原行号。 / Combine these daily exports by header and flag repeated order IDs without dropping rows.
 - 合并我上传的报名表，用报名编号找重复和空编号，另列各表缺少的列。 / Merge the registration lists and report duplicate and missing registration IDs.
 
-2026-12-26 企业账号提交审核。市场展示分类为数据分析、办公协同。
+2026-12-26 企业账号已公开发布。市场展示分类为数据分析、办公协同。

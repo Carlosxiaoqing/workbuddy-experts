@@ -13,8 +13,8 @@ import zipfile
 QA=Path(__file__).resolve().parent
 REPO=QA.parents[2]
 SLUG="office-handoff-auditor"
-ZIP=REPO/"experts"/SLUG/(SLUG+"-1.0.1.zip")
-SHA="94308d55d78813a035fab8b9fd0a1c501f4fc98ed70899ae691216a7d3d098e1"
+ZIP=REPO/"experts"/SLUG/(SLUG+"-1.1.0.zip")
+SHA="a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750"
 
 
 class AuditQA(unittest.TestCase):
@@ -24,7 +24,7 @@ class AuditQA(unittest.TestCase):
         cls.root=Path(cls.tmp.name).resolve()
         assert hashlib.sha256(ZIP.read_bytes()).hexdigest()==SHA
         with zipfile.ZipFile(ZIP) as z:
-            assert z.testzip() is None and len(z.namelist())==15
+            assert z.testzip() is None and len(z.namelist())==21
             assert all(n.startswith(SLUG+"/") and ".." not in n.split("/") for n in z.namelist())
             z.extractall(cls.root)
         cls.pkg=cls.root/SLUG
@@ -114,7 +114,7 @@ class AuditQA(unittest.TestCase):
     def test_03_same_repo_module_hashes(self):
         # Compare bundled script digests to the provenance record created at integration build.
         modules=json.loads((self.references/"components.json").read_text())
-        self.assertEqual(set(modules),{"csv","pptx","zip"})
+        self.assertEqual(set(modules),{"csv","pptx","zip","pdf","xlsx"})
         for kind,rec in modules.items():
             self.assertEqual(hashlib.sha256((self.skill/"scripts"/(kind+"_check.py")).read_bytes()).hexdigest(),rec["script_sha256"])
             self.assertEqual(len(rec["source_archive_sha256"]),64)
@@ -138,7 +138,7 @@ class AuditQA(unittest.TestCase):
         d=self.invoke([{"path":str(p)},{"path":f},{"path":str(self.references/"demo-handoff.pptx")}])
         self.assertEqual(d["counts"],{"blocked":1,"review":1,"clear":1})
     def test_09_unknown_format(self):
-        p=self.wd/"draft.pdf"
+        p=self.wd/"draft.doc"
         p.write_text("not opened")
         r=self.invoke([{"path":str(p)}])["items"][0]
         self.assertEqual(r["status"],"blocked")
@@ -179,6 +179,57 @@ class AuditQA(unittest.TestCase):
     def test_22_synthetic_package_with_manifest(self):
         r=self.invoke([{"path":str(self.references/"demo-delivery.zip"),"required":str(self.references/"required.txt")}])
         self.assertTrue(any("资质/证照.txt：缺件" in row for row in r["items"][0]["details"]))
+
+
+    def test_28_six_real_inputs(self):
+        p=subprocess.run([sys.executable,"-IB",self.entry,"--full-demo","--out",self.out],capture_output=True,check=True)
+        items=json.loads(self.out.read_bytes())["items"]
+        self.assertEqual(json.loads(p.stdout),dict(clear=0,blocked=0,review=6))
+        self.assertEqual({x["kind"] for x in items},{"docx","pdf","csv","pptx","xlsx","zip"})
+        self.assertTrue(all(x["action"] for x in items))
+        self.assertNotIn("SYNTHETIC_HIDDEN_PRIVATE",str(items))
+    def test_29_excel(self):
+        r=self.invoke([{"path":str(self.references/"demo.xlsx")}])["items"][0]
+        self.assertEqual(r["status"],"review")
+        for value in ("S003","C4","隐藏列","隐藏工作表"):self.assertIn(value,str(r["details"]))
+    def test_30_pdf(self):
+        r=self.invoke([{"path":str(self.references/"demo.pdf")}])["items"][0]
+        self.assertEqual(r["status"],"review")
+        for v in ("第 1 页","附件","疑似图像页"):self.assertIn(v,str(r))
+    def test_31_word(self):
+        text=self.invoke([{"path":str(self.references/"demo.docx")}],as_html=True)
+        self.assertIn("第 2 段含修订",text)
+        self.assertIn("第 3 段含隐藏",text)
+        self.assertNotIn("SYNTHETIC_HIDDEN_PRIVATE",text)
+    def test_32_damaged_word_and_excel(self):
+        files=[self.csv_file("broken","wrong."+s) for s in ("docx","xlsx")]
+        self.assertEqual(self.invoke([{"path":x} for x in files])["counts"]["blocked"],2)
+    def test_33_direct_names(self):
+        paths=[self.references/("demo."+s) for s in ("xlsx","pdf","docx")]
+        subprocess.run([sys.executable,"-IB",self.entry,"--files",*paths,"--out",self.out],check=True,capture_output=True)
+        self.assertEqual(json.loads(self.out.read_bytes())["counts"]["review"],3)
+    def test_34_missing_pdf_dependency(self):
+        # -S applies only to this interpreter, so run in an isolated virtual environment.
+        import venv
+        venv.EnvBuilder(with_pip=False).create(self.wd/"isolated")
+        py=self.wd/"isolated"/("Scripts/python.exe" if sys.platform=="win32" else "bin/python")
+        subprocess.run([py,"-IB",self.entry,"--full-demo","--out",self.out],check=True,capture_output=True)
+        data=json.loads(self.out.read_bytes())
+        self.assertEqual(data["counts"],dict(review=5,blocked=1,clear=0))
+        self.assertIn("pypdf",str(data))
+    def test_35_upstreams(self):
+        manifest=json.loads((QA/"components.json").read_bytes())
+        for kind in ("xlsx","pdf","pptx"):
+            r=manifest[kind]
+            pkg=REPO/"skills"/r["name"]/(r["name"]+"-"+r["version"]+".zip")
+            self.assertEqual(hashlib.sha256(pkg.read_bytes()).hexdigest(),r["source_archive_sha256"])
+            with zipfile.ZipFile(pkg) as z:
+                script=next(n for n in z.namelist() if n.endswith(".py"))
+                self.assertEqual(z.read(script),(self.skill/"scripts"/(kind+"_check.py")).read_bytes())
+    def test_36_csv_risk_locations(self):
+        r=self.invoke([{"path":str(self.references/"demo-import.csv")}])
+        self.assertIn("前导零可能丢失",str(r))
+        self.assertIn("示例行 2–3",str(r))
 
 
 if __name__=="__main__":

@@ -1,42 +1,37 @@
-# 办公文件交付验收官 · 1.0.1
+# 文件发出前查漏件和隐藏信息 · 1.1.0
 
-**Expert · [下载同目录 ZIP：office-handoff-auditor-1.0.1.zip](office-handoff-auditor-1.0.1.zip)**
+[下载专家包](office-handoff-auditor-1.1.0.zip) · [查看合成样例](../../tools/qa/office-handoff-auditor/文件外发检查.html)
 
-**解决什么：** 在一份本地报告里复核已点名的 ZIP、CSV/TSV、PPTX 文件。分别显示未完成、需复核和规则范围内无提醒。
+## 解决什么
 
-**适用／不适用：** 适合办公文件交付前抽查；不支持 PDF、Word、XLSX 或压缩包内层，也不核定合法性、版式或恶意软件。
+发给客户前，批量查压缩包缺件、表格隐藏行、文档修订、演示备注和附件，按文件列出位置和处理建议。一份本地 HTML 或 JSON，列出未查完、需复核和范围内无提醒的文件及建议。
+
+## 适用／不适用
+
+选定的 1–12 个本地文件，支持 DOCX、XLSX、PPTX、PDF、ZIP 和 CSV/TSV。可附必交清单。只读，不改文件，不代发。ZIP 不递归，Word 仅查常规正文结构和批注部件，不核实正文敏感信息或版式，不保证脱敏。
 
 ## 导入与启用
 
-1. 下载上面这个 **专家 ZIP**。打开 WorkBuddy 的「专家·技能·连接器 → 专家 → 我的专家」。如果你的版本提供本地专家导入/安装入口，用它选择 ZIP；不要传到「添加技能」，也不要用提审代替导入。若没有本地导入入口，保留 ZIP，先按下方本地验收走。
-2. 在空白测试工作区新建任务，从专家入口选择并召唤「办公文件交付验收官」，再粘贴示例。若不确定官方入口或权限，请先看[专家中心说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Expert-Center)和[专家包规范](https://open.workbuddy.cn/docs/expert)。
+在 WorkBuddy 专家页按版本核对并启用。如需离线验证，在可信目录解压后进入 `office-handoff-auditor`。使用 Python 3.10+。仅 PDF 检查需要 pypdf 7.4.2，未安装时其他文件仍可处理。输出需指定新文件路径。
 
 ## 直接复制的合成示例
 
-**需要准备：** 最多 12 个明确指定的本地文件；ZIP 可附必交清单，CSV 可指定文本列。演示用包内组合样例。
+> 用内置样例演示发给客户前要检查什么，给我一份带位置的清单。
 
-```text
-召唤「办公文件交付验收官」，运行内置模拟 ZIP、CSV、PPTX，实际输出本地 HTML。列出待核问题和位置，不读其它目录，不修改或发送。
-```
-
-**预期结果：** 3 个文件需复核，0 个未完成，0 个范围内无提醒：ZIP 证照缺件、CSV 第 6 行列宽错位、PPTX 第 2 页隐藏且含批注和备注。
+合成演示共 6 份需复核。检查 ZIP 缺证照、CSV 第 6 行、PPT 第 2 页、Excel 第 3 张表深度隐藏、PDF 第 1 页批注、Word 第 2 段修订和第 3 段隐藏。未安装 PDF 依赖时应有 1 项未完成和 5 项需复核。
 
 ## 本地验收
 
-进入**本仓库根目录**（应看见 `index.json` 与 `tools/`），使用本机 Python **3.9+**，无需安装第三方库。Windows 可把 `python3` 换成 `py -3`。只有单个下载的 ZIP 时，先[下载完整仓库](https://github.com/Carlosxiaoqing/workbuddy-experts/archive/refs/heads/main.zip)或克隆，再运行：
-
-```bash
-python3 -I -B tools/qa/office-handoff-auditor/verify_auditor.py
+```sh
+python -IB skills/office-handoff-core/scripts/audit.py --full-demo --out "/已有目录/文件外发检查.html"
 ```
 
-应看到 `Ran 27 tests` 与 `OK`。脚本解压仓库中对应的实际 ZIP 到临时目录，用合成数据调用。见[自测脚本](../../tools/qa/office-handoff-auditor/verify_auditor.py) / [完整验收指南](../../tools/qa/office-handoff-auditor/README.md) / [预期组合报告](../../tools/qa/office-handoff-auditor/expected.json) / [模块来源](../../tools/qa/office-handoff-auditor/components.json)。
+[完整验收方法](../../tools/qa/office-handoff-auditor/README.md) · 共 36 项。27 项原有回归加 9 项多格式测试，包含隔离环境缺少 PDF 依赖、损坏文件、原件保护、模块来源和位置核对。
 
 ## 验证范围
 
-本版终包：Linux Python 3.12 和 3.13 分别通过 27 项合成自测。**未实测 WorkBuddy 桌面导入与召唤**；本次从最终 ZIP 运行真实组合专家入口并与 CSV 1.0.1 源包比对脚本指纹，不代表市场审核或发布。
+本地自测通过；WorkBuddy 桌面未测；未提审/未发布。只用合成数据验证脚本，没有验证实际客户文件。
 
 ## 上架资料
 
-[该版本上架资料与原始分类](../../tools/listing/office-handoff-auditor.md)。目录已收录，不等同市场审核或发布。
-
-本版集成 CSV 导入保真检查 1.0.1；ZIP/PPTX 两组件保持 1.0.0。复测含 16 位有效数字小数、合法带符号小数、疑似公式、三个格式混合及 HTML 不回显原始数值；不是在线或桌面端验收。
+[展示信息及示例](../../tools/listing/office-handoff-auditor.md) · [按版本核对状态](../../index.json)
