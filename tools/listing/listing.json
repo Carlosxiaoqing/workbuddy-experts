@@ -684,13 +684,13 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版审核中",
       "sha256": "e6e0bd7cdc64d39ba752f49f24640b643101f6b7ddae598ef2f650b01811f4d5",
       "marketplace_categories": [
         "项目质量",
@@ -704,7 +704,13 @@
         "时间戳回听",
         "SRT字幕",
         "项目延期影响"
-      ]
+      ],
+      "desktop_zip_demo": "passed",
+      "desktop_native_summon": "not_run",
+      "marketplace_id": "oe_d6988acc493da585",
+      "submitted_on": "2026-12-26",
+      "account": "enterprise",
+      "pricing": "free"
     },
     {
       "slug": "pdf-handoff-preflight",
@@ -1180,13 +1186,13 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版已发布",
       "sha256": "cecb030501988573bbeecb5398c8283ed6fe5ac4dd7ad0f8a733738aacb209d0",
       "marketplace_categories": [
         "教育学习",
@@ -1203,7 +1209,13 @@
         "错题重练",
         "课堂答题",
         "教案转课件"
-      ]
+      ],
+      "desktop_zip_demo": "passed",
+      "desktop_native_summon": "not_run",
+      "marketplace_id": "oe_d08d91776563516c",
+      "submitted_on": "2026-12-26",
+      "account": "enterprise",
+      "pricing": "free"
     },
     {
       "slug": "pptx-text-restyle",
@@ -1429,14 +1441,20 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "26b4c07a218e6049f8c60e92039ee43afff59fbecb3ca6a1297eba4337635b4e"
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版已发布",
+      "sha256": "26b4c07a218e6049f8c60e92039ee43afff59fbecb3ca6a1297eba4337635b4e",
+      "desktop_zip_demo": "passed",
+      "desktop_native_summon": "not_run",
+      "marketplace_id": "os_70b623fcddede5a4",
+      "submitted_on": "2026-12-26",
+      "account": "enterprise",
+      "pricing": "free"
     },
     {
       "slug": "rewrite-in-my-voice",
@@ -1546,14 +1564,20 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
-      "sha256": "94f09ccfc3b339aec0f6248ec21041680f18938b94e16ba4b5833480667be900"
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版审核中",
+      "sha256": "94f09ccfc3b339aec0f6248ec21041680f18938b94e16ba4b5833480667be900",
+      "desktop_zip_demo": "passed",
+      "desktop_native_summon": "not_run",
+      "marketplace_id": "os_f16acb8d868e2ee2",
+      "submitted_on": "2026-12-26",
+      "account": "enterprise",
+      "pricing": "free"
     },
     {
       "slug": "evidence-report",
@@ -1614,14 +1638,20 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
-      "marketplace_published": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
-      "sha256": "5652b90fea3468edee36e768baee7d94a74c800387c4840a415f95916fdd7d70"
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版已发布",
+      "sha256": "5652b90fea3468edee36e768baee7d94a74c800387c4840a415f95916fdd7d70",
+      "desktop_zip_demo": "passed",
+      "desktop_native_summon": "not_run",
+      "marketplace_id": "oe_2fe34c40e321bff5",
+      "submitted_on": "2026-12-26",
+      "account": "enterprise",
+      "pricing": "free"
     }
   ]
 }

@@ -47,3 +47,9 @@ python3 -IB skills/meeting-action-proof/scripts/recording.py deliver --transcrip
 ## 桌面复测
 
 在空工作区启用对应版本，先用内置字幕演示。再提供自己获准处理的录音或 SRT/VTT，检查是否只处理指定来源、保留暂定与撤销、回听选中正确时段、姓名错听时提示复查。状态见 [仓库索引](../../../index.json)。
+
+## WorkBuddy 客户端解包演示 · 2026-12-26
+
+WorkBuddy 客户端运行解包脚本，合成演示通过。原生导入与召唤未验证。合成字幕生成 5 组回听时码和 2 条行动草稿，条件性安排未列入确定待办。
+
+[产物验收](../../candidates/workbuddy/试用验收.md) · [企业版提审记录](../../maintenance/review-20261226.md)

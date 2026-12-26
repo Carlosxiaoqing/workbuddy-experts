@@ -2,6 +2,8 @@
 
 本页汇总已经归档的 Skill 与专家的展示、分类和验收信息。发布状态按账号与版本记录在 [index.json](../../index.json) 的 release 字段。下表记录离线测试。旧版验收记录只反映测试当时的状态。
 
+[五项企业版提审记录](../maintenance/review-20261226.md) · [WorkBuddy 解包演示验收](../candidates/workbuddy/试用验收.md)
+
 | 资产 | 类型 | 本地自测 | 上架资料 |
 |---|---|---|---|
 | 文章改写去AI味 | Skill | 66 项 | [rewrite-chinese.md](rewrite-chinese.md) |

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T17:29:08+08:00",
+  "updated_at": "2026-12-26T19:29:34+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -546,7 +546,7 @@
       "size_human": "37.8 KB",
       "sha256": "cecb030501988573bbeecb5398c8283ed6fe5ac4dd7ad0f8a733738aacb209d0",
       "files_count": 14,
-      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "15-Education"
@@ -554,9 +554,13 @@
       "release": {
         "account": "enterprise",
         "version": "1.2.0",
-        "stage": "not_submitted_not_published",
+        "stage": "published",
         "auto_submit": false,
-        "published_version": "1.0.0"
+        "published_version": "1.2.0",
+        "asset_id": "oe_d08d91776563516c",
+        "submitted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "pricing": "free"
       },
       "notes": {
         "guide": "tools/qa/lesson-plan-deck/README.md",
@@ -564,10 +568,19 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "published",
+          "listing_metadata": "backend_verified",
+          "desktop_zip_demo": "passed",
+          "desktop_native_summon": "not_run"
         },
-        "offline_qa": "共通过 63 项本地检查，覆盖教案制课件、从课件出题、从试卷还原原题、混合答案和识别复核。"
+        "offline_qa": "共通过 63 项本地检查，覆盖教案制课件、从课件出题、从试卷还原原题、混合答案和识别复核。",
+        "desktop_zip_demo": {
+          "date": "2026-12-26",
+          "files": 4,
+          "summary": "电子题保留 7、9、12、15 题，学生自练页不含答案。第 15 题未附答案，不计分。",
+          "report": "tools/candidates/workbuddy/试用验收.md"
+        },
+        "submission_record": "tools/maintenance/review-20261226.md"
       }
     },
     {
@@ -620,7 +633,7 @@
       "size_human": "39.8 KB",
       "sha256": "e6e0bd7cdc64d39ba752f49f24640b643101f6b7ddae598ef2f650b01811f4d5",
       "files_count": 20,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -631,17 +644,30 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified",
+          "desktop_zip_demo": "passed",
+          "desktop_native_summon": "not_run"
         },
-        "offline_qa": "共通过 66 项检查，包括原项目依赖 36 项、文字待办 7 项、新增转写与交付 23 项。另用普通话合成录音验证了本地转写和人名待核。"
+        "offline_qa": "共通过 66 项检查，包括原项目依赖 36 项、文字待办 7 项、新增转写与交付 23 项。另用普通话合成录音验证了本地转写和人名待核。",
+        "desktop_zip_demo": {
+          "date": "2026-12-26",
+          "files": 2,
+          "summary": "合成字幕生成 5 组回听时码和 2 条行动草稿，条件性安排未列入确定待办。",
+          "report": "tools/candidates/workbuddy/试用验收.md"
+        },
+        "submission_record": "tools/maintenance/review-20261226.md"
       },
       "release": {
         "account": "enterprise",
         "version": "1.2.1",
-        "stage": "not_submitted_not_published",
+        "stage": "under_review",
         "auto_submit": false,
-        "published_version": "1.1.0"
+        "published_version": "1.1.0",
+        "asset_id": "oe_d6988acc493da585",
+        "submitted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "pricing": "free"
       }
     },
     {
@@ -657,16 +683,21 @@
       "size_human": "57.8 KB",
       "sha256": "5652b90fea3468edee36e768baee7d94a74c800387c4840a415f95916fdd7d70",
       "files_count": 12,
-      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "06-ContentCreative"
       },
       "release": {
-        "account": null,
+        "account": "enterprise",
         "version": "1.0.0",
-        "stage": "not_submitted_not_published",
-        "auto_submit": false
+        "stage": "published",
+        "auto_submit": false,
+        "asset_id": "oe_2fe34c40e321bff5",
+        "submitted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "pricing": "free",
+        "published_version": "1.0.0"
       },
       "notes": {
         "guide": "tools/qa/evidence-report/README.md",
@@ -674,10 +705,19 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "published",
+          "listing_metadata": "backend_verified",
+          "desktop_zip_demo": "passed",
+          "desktop_native_summon": "not_run"
         },
-        "offline_qa": "共通过 38 项本地检查，覆盖原文定位、引文核对、冲突数字和统计范围差异。"
+        "offline_qa": "共通过 38 项本地检查，覆盖原文定位、引文核对、冲突数字和统计范围差异。",
+        "desktop_zip_demo": {
+          "date": "2026-12-26",
+          "files": 2,
+          "summary": "按预置提要生成 Word 和核对网页，各有 10 处跳转，对应 6 条引文。",
+          "report": "tools/candidates/workbuddy/试用验收.md"
+        },
+        "submission_record": "tools/maintenance/review-20261226.md"
       }
     }
   ],
@@ -1377,16 +1417,21 @@
       "size_human": "14.8 KB",
       "sha256": "26b4c07a218e6049f8c60e92039ee43afff59fbecb3ca6a1297eba4337635b4e",
       "files_count": 5,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版已发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
       },
       "release": {
-        "account": null,
+        "account": "enterprise",
         "version": "1.0.1",
-        "stage": "not_submitted_not_published",
-        "auto_submit": false
+        "stage": "published",
+        "auto_submit": false,
+        "asset_id": "os_70b623fcddede5a4",
+        "submitted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "pricing": "free",
+        "published_version": "1.0.1"
       },
       "notes": {
         "guide": "tools/qa/image-pdf-to-excel/README.md",
@@ -1394,10 +1439,19 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "published",
+          "listing_metadata": "backend_verified",
+          "desktop_zip_demo": "passed",
+          "desktop_native_summon": "not_run"
         },
-        "offline_qa": "共通过 29 项检查。包含两页文字 PDF、表头换序、编号保真和错误金额。另用截图及扫描件测试本机识别。"
+        "offline_qa": "共通过 29 项检查。包含两页文字 PDF、表头换序、编号保真和错误金额。另用截图及扫描件测试本机识别。",
+        "desktop_zip_demo": {
+          "date": "2026-12-26",
+          "files": 1,
+          "summary": "逐格转录样例保留货号前导零，B4 标黄待核，合计相差 0.10 元。",
+          "report": "tools/candidates/workbuddy/试用验收.md"
+        },
+        "submission_record": "tools/maintenance/review-20261226.md"
       }
     },
     {
@@ -1413,16 +1467,20 @@
       "size_human": "14.1 KB",
       "sha256": "94f09ccfc3b339aec0f6248ec21041680f18938b94e16ba4b5833480667be900",
       "files_count": 3,
-      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "status": "本地自测及客户端 ZIP 演示通过，WorkBuddy 桌面待验收（原生召唤），企业版审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
       },
       "release": {
-        "account": null,
+        "account": "enterprise",
         "version": "1.0.0",
-        "stage": "not_submitted_not_published",
-        "auto_submit": false
+        "stage": "under_review",
+        "auto_submit": false,
+        "asset_id": "os_f16acb8d868e2ee2",
+        "submitted_on": "2026-12-26",
+        "checked_on": "2026-12-26",
+        "pricing": "free"
       },
       "notes": {
         "guide": "tools/qa/word-template-format/README.md",
@@ -1430,10 +1488,19 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified",
+          "desktop_zip_demo": "passed",
+          "desktop_native_summon": "not_run"
         },
-        "offline_qa": "共通过 41 项本地检查，含套版、原稿保护及跳过复杂内容。已渲染合成原稿、样稿和排版结果。"
+        "offline_qa": "共通过 41 项本地检查，含套版、原稿保护及跳过复杂内容。已渲染合成原稿、样稿和排版结果。",
+        "desktop_zip_demo": {
+          "date": "2026-12-26",
+          "files": 4,
+          "summary": "6 段文字按样稿应用 19、15、12 磅，保留原表格并生成核对清单。",
+          "report": "tools/candidates/workbuddy/试用验收.md"
+        },
+        "submission_record": "tools/maintenance/review-20261226.md"
       }
     }
   ],

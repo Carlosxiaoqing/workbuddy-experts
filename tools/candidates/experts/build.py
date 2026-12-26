@@ -73,6 +73,9 @@ def enterprise(row, files, edits, copy):
     version = row["version"].split(".")
     version[-1] = str(int(version[-1]) + 1)
     version = ".".join(version)
+    # WorkBuddy reserves the rejected release's version on this same market ID.
+    if s == "requirement-companion" and version == "1.4.1":
+        version = "1.4.2"
     old = json.loads(files[".codebuddy-plugin/plugin.json"])
     title, desc, tags = copy[4] if len(copy) == 5 else edits[s]
     en, en_desc, entags, keys = copy[:4]
@@ -169,6 +172,10 @@ def enterprise(row, files, edits, copy):
                         data["description_en"] = en_desc
                     source = write_fm(data, body)
         files[name] = source.encode()
+    if s == "requirement-companion":
+        from requirement_access import limit_web_access
+
+        limit_web_access(files, title, version)
     return files, meta
 
 
@@ -196,7 +203,10 @@ def verify(raw, manifest, validator):
         for path in manifest["skills"]:
             name = path[2:].rsplit("/", 1)[1]
             src = slug + "/" + path[2:] + "/SKILL.md"
-            assert fm(z.read(src).decode())[0]["name"] == name
+            frontmatter, _ = fm(z.read(src).decode())
+            assert frontmatter["name"] == name
+            if slug == "requirement-companion":
+                assert frontmatter["version"] == manifest["version"], src
         for n in z.namelist():
             if n.endswith(".py"):
                 compile(z.read(n), n, "exec")

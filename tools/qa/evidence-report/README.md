@@ -43,3 +43,9 @@ python3 -IB report-test/evidence-report/skills/evidence-core/scripts/report.py d
 - 网页由宿主在获得授权后按可见正文保留短摘录。网址只允许无参数的公开 HTTPS 正文地址，段号对应保存的摘录。脚本本身不抓取网页，也不检查链接是否可访问。保密内容需要脱敏后再提供。
 - 程序重新读取原件并核对内容摘要、唯一连续引文及证据编号。冲突判定仅覆盖提要明确列出的指标、期间、对象、数值和单位，无法证明来源独立或归纳正确。相同数字可能对应不同业务定义，仍需人工复核。
 - 搜索词、标签与快捷提问在[包元数据](src/.codebuddy-plugin/plugin.json)维护，参见 [WorkBuddy 专家文档](https://open.workbuddy.cn/docs/expert)。本地验收不涵盖市场排序、安装量或在线发布。
+
+## WorkBuddy 客户端解包演示 · 2026-12-26
+
+WorkBuddy 客户端运行解包脚本，合成演示通过。原生导入与召唤未验证。按预置提要生成 Word 和核对网页，各有 10 处跳转，对应 6 条引文。
+
+[产物验收](../../candidates/workbuddy/试用验收.md) · [企业版提审记录](../../maintenance/review-20261226.md)

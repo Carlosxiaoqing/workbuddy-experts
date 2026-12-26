@@ -42,3 +42,9 @@ python3 -IB src/scripts/format_docx.py --source "排版演示/模拟原稿.docx"
 
 - 使用 [python-docx](https://github.com/python-openxml/python-docx) 1.2.0（MIT）读取 Word 段落、[样式继承](https://python-docx.readthedocs.io/en/latest/user/styles-using.html)与[分节属性](https://python-docx.readthedocs.io/en/latest/user/sections.html)。使用 [lxml](https://github.com/lxml/lxml) 6.1.1 操作有限的 OOXML 属性和比较标准化结构。两项均作为环境依赖，发行包不含第三方库代码。
 - [docxcompose](https://github.com/4teamwork/docxcompose) 适用于拼接文档，[python-docx-template](https://github.com/elapouya/python-docx-template) 适用于 Jinja 模板变量填充。此处要在不搬移原有正文和引用的情况下套用样稿外观，因此采用原件包内直接修改允许的段落格式并保留其他部件的方式。
+
+## WorkBuddy 客户端解包演示 · 2026-12-26
+
+WorkBuddy 客户端运行解包脚本，合成演示通过。原生导入与召唤未验证。6 段文字按样稿应用 19、15、12 磅，保留原表格并生成核对清单。
+
+[产物验收](../../candidates/workbuddy/试用验收.md) · [企业版提审记录](../../maintenance/review-20261226.md)

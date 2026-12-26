@@ -1,6 +1,8 @@
 # Word自动排版与模板套用 · 1.0.0
 
-本次为本地候选版本，尚未在 WorkBuddy 桌面端导入或提交审核。
+2026-12-26 企业账号免费提交审核，当前版本审核中，尚未公开。平台 ID 为 `os_f16acb8d868e2ee2`。
+
+WorkBuddy 客户端运行解包脚本，合成演示通过。原生导入与召唤未验证。6 段文字按样稿应用 19、15、12 磅，保留原表格并生成核对清单。 [提交记录](../maintenance/review-20261226.md) · [实测验收](../candidates/workbuddy/试用验收.md)
 
 [安装包](../../skills/word-template-format/word-template-format-1.0.0.zip) · [图标](assets/word-template-format.png) · [验收记录](../qa/word-template-format/README.md)
 
@@ -12,7 +14,7 @@
 
 单节文档可调整页边距。保留原稿的表格、图片、页眉页脚和自动编号，不复制样稿内容。复杂段落会跳过，目录与分页请在 Word 或 WPS 中核对。名单逐行填表请使用 Excel批量填Word表单。
 
-适合行政人员、教师、学生、文秘。关键词为Word自动排版、模板套用、统一格式。分类和新版字段待平台核实。
+适合行政人员、教师、学生、文秘。关键词为Word自动排版、模板套用、统一格式。提审服务类目为「工具 → 办公」。
 
 ## 试用提示
 

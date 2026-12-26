@@ -55,7 +55,7 @@ def inventory():
 def render(rows):
     result = ["# WorkBuddy 分账号提交包", "",
               "每个链接只下载一个 ZIP。文件名末尾区分账号，市场展示名称按包内配置。"
-              "这里保留本批构建快照，线上进度单独记录，不从文件名推断是否已发布。",
+              "这里保留本批构建快照。[查看发布进度、原名称和市场 ID](STATUS.md)。",
               "", "[专家复建与验收](../tools/candidates/experts/README.md) · [技能复建与验收](../tools/candidates/skills/README.md) · [核验脚本](../tools/candidates/verify_release.py)", ""]
     for account,label in ACCOUNTS.items():
         subset = [r for r in rows if r["account"] == account]
@@ -68,11 +68,38 @@ def render(rows):
     return "\n".join(result)
 
 
+def verify_status(rows):
+    """Match the upload inventory to one marketplace asset per account and product."""
+    entries = read(OUT / "status.json")["entries"]
+    by_slug = {item["slug"]: item for item in entries}
+    assert len(entries) == len(by_slug) == len(rows)
+    ids = set()
+    for row in rows:
+        record = by_slug[row["slug"]]
+        assert record["account"] == ACCOUNTS[row["account"]]
+        assert record["kind"] == ("专家" if row["kind"] == "expert" else "技能")
+        for key in ("version", "title", "file", "sha256"):
+            assert record[key] == row[key], (row["slug"], key)
+        asset_id = record["asset_id"]
+        if record["action"] in ("更新原记录", "保持原样"):
+            assert asset_id and record["before"] and record["original_id"] == asset_id
+        else:
+            assert not record["original_id"] and not record["before"]
+        if asset_id:
+            assert asset_id.startswith("oe_" if row["kind"] == "expert" else "os_")
+            assert asset_id not in ids, asset_id
+            ids.add(asset_id)
+        else:
+            assert record["stage"].startswith(("待提交", "本次排除"))
+    print(len(ids), "distinct WorkBuddy IDs, original IDs retained on updates")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--write", action="store_true")
     options = p.parse_args()
     rows = inventory()
+    verify_status(rows)
     copy = render(rows)
     if options.write:
         (OUT / "README.md").write_text(copy,encoding="utf-8")

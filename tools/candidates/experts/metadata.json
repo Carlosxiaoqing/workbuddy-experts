@@ -79,7 +79,7 @@
     "kind": "expert",
     "account": "enterprise",
     "slug": "requirement-companion",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "title": "需求梳理与项目任务拆解",
     "description": "把需求文档、零散想法和进度记录整理成待办清单，拆解任务、跟踪进度，列出需确认的问题。",
     "display_name_zh": "需求梳理与项目任务拆解",
@@ -104,9 +104,9 @@
       "帮我把进度更新一下，顺手把工单里该填的那几项填上。"
     ],
     "categoryId": "10-ProjectQuality",
-    "file": "企业版/需求梳理与项目任务拆解-1.4.1-企业版.zip",
-    "sha256": "d857a344d583bd2a1440af7b56d8ff711a14c6193c7eee1c304a0aa764b17433",
-    "size_bytes": 168465,
+    "file": "企业版/需求梳理与项目任务拆解-1.4.2-企业版.zip",
+    "sha256": "47577b5b67432a114dc1759f2f30c951fd070f5634d6302d4a0658ccf759eec6",
+    "size_bytes": 157661,
     "source_sha256": "bb04b1475c7888e9fa6c765ed288e49adf31975e559c87bd93c4f7315710141f",
     "validator": "✅ Expert package is valid!"
   },
