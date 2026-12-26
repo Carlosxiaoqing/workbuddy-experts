@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T08:05:55+08:00",
+  "updated_at": "2026-12-26T08:07:29+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -583,7 +583,7 @@
       "size_human": "60.9 KB",
       "sha256": "a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750",
       "files_count": 21,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -594,15 +594,15 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified"
         },
         "offline_qa": "27 项原有回归加 9 项多格式测试，包含隔离环境缺少 PDF 依赖、损坏文件、原件保护、模块来源和位置核对。"
       },
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "not_submitted_not_published",
+        "stage": "under_review",
         "auto_submit": false,
         "published_version": "1.0.1",
         "checked_on": "2026-12-26"
@@ -621,7 +621,7 @@
       "size_human": "26.2 KB",
       "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563",
       "files_count": 15,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -632,15 +632,15 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "not_submitted_not_published",
-          "listing_metadata": "prepared_backend_unverified"
+          "marketplace": "under_review",
+          "listing_metadata": "backend_verified"
         },
         "offline_qa": "36 项原项目依赖回归加 7 项会议测试，含公式式文本保真、冲突隔离、原文定位、不覆盖、日期和跟进表。"
       },
       "release": {
         "account": "enterprise",
         "version": "1.1.0",
-        "stage": "not_submitted_not_published",
+        "stage": "under_review",
         "auto_submit": false,
         "published_version": "1.0.0",
         "checked_on": "2026-12-26"

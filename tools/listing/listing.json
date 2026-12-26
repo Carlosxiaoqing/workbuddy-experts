@@ -288,7 +288,7 @@
       "sha256": "a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750",
       "qa_guide": "tools/qa/office-handoff-auditor/README.md",
       "icon_path": "tools/listing/assets/office-handoff-auditor.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
       "marketplace_tags": [
         "外发检查",
         "隐藏信息",
@@ -300,12 +300,15 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
-      "desktop_verified": false
+      "desktop_verified": false,
+      "marketplace_categories": [
+        "项目质量"
+      ]
     },
     {
       "slug": "supplier-quote-reviewer",
@@ -669,14 +672,18 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": false
+        "ui_confirmed": true
       },
-      "backoffice_fields_verified": false,
-      "marketplace_submitted": false,
+      "backoffice_fields_verified": true,
+      "marketplace_submitted": true,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
-      "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563"
+      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563",
+      "marketplace_categories": [
+        "项目质量",
+        "运营人力"
+      ]
     },
     {
       "slug": "pdf-handoff-preflight",
