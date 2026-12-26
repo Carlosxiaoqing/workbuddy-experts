@@ -1,0 +1,772 @@
+[
+  {
+    "source_slug": "course-progress-companion",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "course-progress-companion",
+    "version": "0.2.18",
+    "title": "课程进度检查与学习清单",
+    "description": "在已登录的专用浏览器中核对课程清单，按顺序推进课时和媒体播放。遇到登录失效或平台限制时停止。",
+    "display_name_zh": "课程进度检查与学习清单",
+    "description_zh": "在已登录的专用浏览器中核对课程清单，按顺序推进课时和媒体播放。遇到登录失效或平台限制时停止。",
+    "display_name_en": "Course Progress and Checklist",
+    "description_en": "Review a course list in a signed-in browser and advance lessons with media playback. Stop if access expires or site rules intervene.",
+    "tags": [
+      "课程进度",
+      "学习清单",
+      "课程待办"
+    ],
+    "examples": [
+      "先告诉我课程进度助手会使用哪些浏览器权限和依赖，先不要启动。",
+      "说明如何核对课程清单和待确认的章节，暂不操作课程。",
+      "停止课程助手并说明哪些环节仍需本人确认。"
+    ],
+    "keywords": [
+      "课程进度",
+      "学习清单",
+      "课程待办"
+    ],
+    "file": "企业版/课程进度检查与学习清单-0.2.18-企业版.zip",
+    "sha256": "fec9111ef9fa1c78153512debf06558f0074354812e8b26ee65b516d464a348f",
+    "size_bytes": 121030,
+    "source_sha256": "f59e37ef3122323a33719ae15a645f96672c555c1d1f1274289ceb1c3be57a5a",
+    "source_version": "0.2.17",
+    "change": "update",
+    "review_note": "旧版含专用浏览器、课程自动推进与依赖安装功能，仅校验包结构与文案，需单独评估。"
+  },
+  {
+    "source_slug": "eml-evidence-index",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "eml-evidence-index",
+    "version": "1.0.2",
+    "title": "EML邮件查重与附件清点",
+    "description": "导入本地EML邮件，查找重复邮件、回复线索和附件结构，生成方便对照原件的清单。无需连接邮箱。",
+    "display_name_zh": "EML邮件查重与附件清点",
+    "description_zh": "导入本地EML邮件，查找重复邮件、回复线索和附件结构，生成方便对照原件的清单。无需连接邮箱。",
+    "display_name_en": "EML Duplicates and Attachments",
+    "description_en": "Inventory selected local EML files, find byte-identical copies, reply hints and attachment structure without connecting to a mailbox.",
+    "tags": [
+      "邮件查重",
+      "附件清点",
+      "EML整理"
+    ],
+    "examples": [
+      "跑内置合成 EML，给我清点单和需要手动查看的位置，不连接邮箱。",
+      "只清点我点名的这些 EML；标出字节重复、回复线索和附件结构问题，不抄主题或正文。",
+      "清点这些指定的 EML，只有我确认后才额外显示邮件头声称的 UTC 日期。"
+    ],
+    "keywords": [
+      "邮件查重",
+      "附件清点",
+      "EML整理"
+    ],
+    "file": "企业版/EML邮件查重与附件清点-1.0.2-企业版.zip",
+    "sha256": "0560b7bd4d572bdf43521948418b2d28d6d6d9e7d1e7d5485469ceaaf32abcc8",
+    "size_bytes": 13614,
+    "source_sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e",
+    "source_version": "1.0.1",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "subtitle-handoff-preflight",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "subtitle-handoff-preflight",
+    "version": "1.1.1",
+    "title": "字幕时间轴与双语字幕核对",
+    "description": "检查SRT和VTT字幕的时间重叠及阅读速度。两份字幕逐条对应时，可定位时间码偏移。",
+    "display_name_zh": "字幕时间轴与双语字幕核对",
+    "description_zh": "检查SRT和VTT字幕的时间重叠及阅读速度。两份字幕逐条对应时，可定位时间码偏移。",
+    "display_name_en": "Subtitle Timing and Drift Check",
+    "description_en": "Review SRT and WebVTT timing, overlaps and reading speed. Compare cue timing across two confirmed matching tracks.",
+    "tags": [
+      "字幕校对",
+      "时间轴检查",
+      "双语字幕"
+    ],
+    "examples": [
+      "跑内置合成字幕，核对待交付轨和参考轨的时间差，不修改文件。",
+      "只检查指定 SRT，成片长 8000 毫秒，列出倒序、重叠和超长行。",
+      "这两份字幕由同一切分翻译，按条比较开始和结束偏移，不自动修正。"
+    ],
+    "keywords": [
+      "字幕校对",
+      "时间轴检查",
+      "双语字幕"
+    ],
+    "file": "企业版/字幕时间轴与双语字幕核对-1.1.1-企业版.zip",
+    "sha256": "962cde753c0e3efdcaaf2cac8888e2075b9c4e21483a5f4e0759bb4ec496fb60",
+    "size_bytes": 13457,
+    "source_sha256": "157830ebee669d325af7c7f56aaf7f14a1543ba0a0132e1a60250f8cf7d5a1ce",
+    "source_version": "1.1.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "meeting-timezone-preflight",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "meeting-timezone-preflight",
+    "version": "1.0.1",
+    "title": "跨时区会议时间换算与核对",
+    "description": "输入会议日期、时区和各地工作时间，核对当地几点、是否跨天或超出工时，提醒夏令时歧义。",
+    "display_name_zh": "跨时区会议时间换算与核对",
+    "description_zh": "输入会议日期、时区和各地工作时间，核对当地几点、是否跨天或超出工时，提醒夏令时歧义。",
+    "display_name_en": "Meeting Time Zone Converter",
+    "description_en": "Convert meeting times and check local dates, declared working hours and daylight saving ambiguity across time zones.",
+    "tags": [
+      "时差换算",
+      "跨国会议",
+      "夏令时"
+    ],
+    "examples": [
+      "跑内置会议样例，指出哪一地是前一天、哪条公告时间错写，以及夏令时重复或不存在的时刻。",
+      "用我确认的脱敏 JSON 核对各地会议信息，只写本地报告，不查日历或代发邀请。",
+      "这个本地开始时间遇到夏令时回拨。若有两个 UTC 候选就同时列出来，不替我选择。"
+    ],
+    "keywords": [
+      "时差换算",
+      "跨国会议",
+      "夏令时"
+    ],
+    "file": "企业版/跨时区会议时间换算与核对-1.0.1-企业版.zip",
+    "sha256": "dab5ec0d8d6648cf70b02278b78f35d3285040e289bfdd796609df18cc55e175",
+    "size_bytes": 10356,
+    "source_sha256": "ca8bf0ac9debbce3af7463a84d0d195095627ea5d52a22405bb25b608ad45cf3",
+    "source_version": "1.0.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "image-size-batch",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "image-size-batch",
+    "version": "1.0.1",
+    "title": "批量修改图片尺寸",
+    "description": "一次调整多张JPEG和PNG的宽高上限，按比例缩小、校正照片方向，保留透明背景，另存副本。",
+    "display_name_zh": "批量修改图片尺寸",
+    "description_zh": "一次调整多张JPEG和PNG的宽高上限，按比例缩小、校正照片方向，保留透明背景，另存副本。",
+    "display_name_en": "Batch Image Resizing",
+    "description_en": "Shrink JPEG and PNG files to fit a size limit, correct orientation and preserve proportions and transparency in new copies.",
+    "tags": [
+      "图片缩放",
+      "批量改尺寸",
+      "等比缩小"
+    ],
+    "examples": [
+      "跑内置图片示例，宽高都限制在 120 像素，检查竖图方向和透明背景。",
+      "把我指定的三张 JPG 做成最长边不超过 1600 像素的副本，按原比例缩小，保留原件。",
+      "把我选择的 PNG 和 JPG 都缩入 800×600 像素，保持透明背景，另建目录，不覆盖。"
+    ],
+    "keywords": [
+      "图片缩放",
+      "批量改尺寸",
+      "等比缩小"
+    ],
+    "file": "企业版/批量修改图片尺寸-1.0.1-企业版.zip",
+    "sha256": "8580226dd3792fc5ce9cb2b840641c247e0638496c9a130dc2458dc7853bd14b",
+    "size_bytes": 10605,
+    "source_sha256": "5471e58b2f6ea495b1ae02552daccd897dc1a6609c483af8affd93c1ad6ed7e7",
+    "source_version": "1.0.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "excel-merge-review",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "excel-merge-review",
+    "version": "1.0.1",
+    "title": "Excel多表合并查重",
+    "description": "把各门店或部门的Excel和CSV合成一张总表，按订单号标出重复和缺号，保留来源文件和行号。",
+    "display_name_zh": "Excel多表合并查重",
+    "description_zh": "把各门店或部门的Excel和CSV合成一张总表，按订单号标出重复和缺号，保留来源文件和行号。",
+    "display_name_en": "Excel Merge and Duplicate IDs",
+    "description_en": "Combine value-only Excel and CSV exports. Flag blank or repeated order IDs, retaining source files and row numbers.",
+    "tags": [
+      "多表合并",
+      "Excel查重",
+      "缺号检查"
+    ],
+    "examples": [
+      "用两家模拟门店跑一次，给我合并后的 Excel，看看哪几行需要核实。",
+      "把这几份门店日报按列名合并，按订单号查重，保留重复行和原行号。",
+      "合并我上传的报名表，用报名编号找重复和空编号，另列各表缺少的列。"
+    ],
+    "keywords": [
+      "多表合并",
+      "Excel查重",
+      "缺号检查"
+    ],
+    "file": "企业版/Excel多表合并查重-1.0.1-企业版.zip",
+    "sha256": "b98b1328c643c6fdbfcc712310e45001adccfd2e6def8b2db67c7955044ba9fe",
+    "size_bytes": 6191,
+    "source_sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
+    "source_version": "1.0.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "pptx-text-restyle",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "pptx-text-restyle",
+    "version": "1.0.1",
+    "title": "PPT美化与文字改稿",
+    "description": "给已有PPT的文字页统一配色、字号和对齐，按确认的原句改稿，保留备注和复杂页面，另存可编辑副本。",
+    "display_name_zh": "PPT美化与文字改稿",
+    "description_zh": "给已有PPT的文字页统一配色、字号和对齐，按确认的原句改稿，保留备注和复杂页面，另存可编辑副本。",
+    "display_name_en": "PowerPoint Layout and Copy Edits",
+    "description_en": "Restyle simple PowerPoint text slides and apply confirmed edits. Preserve notes and complex pages in an editable copy.",
+    "tags": [
+      "PPT美化",
+      "幻灯片排版",
+      "文案改稿"
+    ],
+    "examples": [
+      "用内置样稿演示旧PPT美化，保留数字和讲者备注。",
+      "把我的PPT第1、3页改成浅色风格，保留文字，另存一份。",
+      "先列出这份PPT里可以精简的标题，我确认后再改稿。"
+    ],
+    "keywords": [
+      "PPT美化",
+      "幻灯片排版",
+      "文案改稿"
+    ],
+    "file": "企业版/PPT美化与文字改稿-1.0.1-企业版.zip",
+    "sha256": "d681bc634248975efb04fdc13521d20d087ea72a5527edba8ad7cd8f9e7e123c",
+    "size_bytes": 7924,
+    "source_sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb",
+    "source_version": "1.0.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "invoice-expense-sheet",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "invoice-expense-sheet",
+    "version": "1.0.1",
+    "title": "发票查重汇总与报销单生成",
+    "description": "批量读取文字版PDF发票，按票号查重，生成Excel报销单和明细表，金额冲突或缺失的发票单列待核。",
+    "display_name_zh": "发票查重汇总与报销单生成",
+    "description_zh": "批量读取文字版PDF发票，按票号查重，生成Excel报销单和明细表，金额冲突或缺失的发票单列待核。",
+    "display_name_en": "Invoice Check and Expense Sheet",
+    "description_en": "Read text PDF invoices, check duplicate numbers and export an Excel expense sheet with conflicts and missing amounts flagged.",
+    "tags": [
+      "发票查重",
+      "发票汇总",
+      "报销单"
+    ],
+    "examples": [
+      "用内置的七份模拟发票生成一份报销单，解释哪些没计入。",
+      "把这些电子发票汇总到 Excel，按费用类别列金额，重复票只算一次。",
+      "核对这批发票，找出同号金额不同和缺少金额的文件，不提交报销。"
+    ],
+    "keywords": [
+      "发票查重",
+      "发票汇总",
+      "报销单"
+    ],
+    "file": "企业版/发票查重汇总与报销单生成-1.0.1-企业版.zip",
+    "sha256": "0d36dc0508ef5921024728bff6e505e4d37a04ba57ed821935da374da4c9dc33",
+    "size_bytes": 18411,
+    "source_sha256": "e653eac13df627aec6a518d848ddffe85f822dbae1f75d65eca33c192f092199",
+    "source_version": "1.0.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "rename-plan-preflight",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "rename-plan-preflight",
+    "version": "1.1.1",
+    "title": "文件查重、批量改名与分类",
+    "description": "预览重复文件和新名称，确认后按类型复制到新目录。保留原件和重复副本，可按对照表恢复原名。",
+    "display_name_zh": "文件查重、批量改名与分类",
+    "description_zh": "预览重复文件和新名称，确认后按类型复制到新目录。保留原件和重复副本，可按对照表恢复原名。",
+    "display_name_en": "Find, Rename and Sort Files",
+    "description_en": "Preview duplicate files and renamed copies, then group copies by file type on approval. Keep all originals and a name map.",
+    "tags": [
+      "文件查重",
+      "批量重命名",
+      "文件整理"
+    ],
+    "examples": [
+      "演示四个文件怎么查重、改名和分类，给我看对照表。",
+      "先检查我选的文件哪些内容相同，按类型分类，预览改成项目名加序号的效果。",
+      "我已确认这份整理方案，按预览另存副本，保留全部原文件。"
+    ],
+    "keywords": [
+      "文件查重",
+      "批量重命名",
+      "文件整理"
+    ],
+    "file": "企业版/文件查重、批量改名与分类-1.1.1-企业版.zip",
+    "sha256": "21267fa00cd516f51b8748d3bcefa4accd67ee3ea74f3fb997a4f021cd67cfd3",
+    "size_bytes": 18935,
+    "source_sha256": "0488f0d708ef04ab2474291bdc70d9dfca70b450c808ef5c43f2297559f8d938",
+    "source_version": "1.1.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "word-template-confirmed",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "word-template-confirmed",
+    "version": "1.1.1",
+    "title": "Excel批量填Word表单",
+    "description": "上传Excel名单和带占位符的Word模板，每行生成一份可编辑文档。同名不覆盖，缺少信息的行单列。",
+    "display_name_zh": "Excel批量填Word表单",
+    "description_zh": "上传Excel名单和带占位符的Word模板，每行生成一份可编辑文档。同名不覆盖，缺少信息的行单列。",
+    "display_name_en": "Excel to Word Mail Merge",
+    "description_en": "Fill a Word template for each complete row of an Excel roster. Keep file names distinct and list missing values.",
+    "tags": [
+      "邮件合并",
+      "批量填表",
+      "名单套打"
+    ],
+    "examples": [
+      "用内置名单和培训通知模板批量生成 Word，看看哪些行缺资料。",
+      "按这份 Excel 名单填写 Word 表单，每人一份。文件名用行号和姓名，重名也保留。",
+      "检查模板占位符和名单列名是否匹配，缺少必填信息的行先列出来。"
+    ],
+    "keywords": [
+      "邮件合并",
+      "批量填表",
+      "名单套打"
+    ],
+    "file": "企业版/Excel批量填Word表单-1.1.1-企业版.zip",
+    "sha256": "d968f9de79a6867a841648c94a8cfb8f27c8f52737cae434d5e57c7ed969f3c2",
+    "size_bytes": 22032,
+    "source_sha256": "a8019c235f16cb2c71e9bfcc737a6561bb9fc7eaa5ac7300a41b73ff23759db2",
+    "source_version": "1.1.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "rewrite-chinese",
+    "kind": "skill",
+    "account": "enterprise",
+    "slug": "rewrite-chinese",
+    "version": "3.0.1",
+    "title": "文章改写去AI味",
+    "description": "上传文章草稿，可附同类旧稿。去套话、保留原意和个人文风，比较多版改写，单独核对关键事实。",
+    "display_name_zh": "文章改写去AI味",
+    "description_zh": "上传文章草稿，可附同类旧稿。去套话、保留原意和个人文风，比较多版改写，单独核对关键事实。",
+    "display_name_en": "Chinese Rewrite in Your Voice",
+    "description_en": "Rewrite Chinese drafts using optional writing samples, compare versions and check the original meaning and key facts.",
+    "tags": [
+      "文章改写",
+      "去AI味",
+      "个人文风"
+    ],
+    "examples": [
+      "开启我的周报档案。这是你给的初稿和我亲改的定稿，学一下我怎么改。",
+      "沿用我的周报档案，改这篇新稿，只给正文。",
+      "给我看看你学到了什么。以后写周报别再照搬我偶尔开的玩笑。"
+    ],
+    "keywords": [
+      "文章改写",
+      "去AI味",
+      "个人文风"
+    ],
+    "file": "企业版/文章改写去AI味-3.0.1-企业版.zip",
+    "sha256": "c1ca5eb69be3567e5d156b21afce67ea16e3a13129b5f13d6bc2e50b7cd2eaeb",
+    "size_bytes": 35613,
+    "source_sha256": "b12f9c4c79d3ff6cfd0f748fdaff456e6d70268232db0484631683426245ad1d",
+    "source_version": "3.0.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "rewrite-in-my-voice",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "rewrite-in-my-voice",
+    "version": "3.0.1",
+    "title": "按我的口吻改写去AI味",
+    "description": "参考你的旧稿和亲自修改的句子，按你的口吻改写随笔、文章和工作汇报，去掉套话，复核原意。",
+    "display_name_zh": "按我的口吻改写去AI味",
+    "description_zh": "参考你的旧稿和亲自修改的句子，按你的口吻改写随笔、文章和工作汇报，去掉套话，复核原意。",
+    "display_name_en": "Rewrite Chinese in My Voice",
+    "description_en": "Use my own samples and edits to revise essays and work reports in my voice. Remove stock phrases and check the original meaning.",
+    "tags": [
+      "按我的口吻",
+      "随笔润色",
+      "去AI味"
+    ],
+    "examples": [
+      "这是两篇我写的旧稿。帮我把下面这篇文章改得像我写的，去掉套话。",
+      "这段随笔结尾太像在讲道理。帮我改自然些，别删掉我当时的感受。",
+      "开启我的周报档案。对照初稿和我亲自改过的定稿，记住我怎么写周报。"
+    ],
+    "keywords": [
+      "按我的口吻",
+      "随笔润色",
+      "去AI味"
+    ],
+    "file": "个人版/按我的口吻改写去AI味-3.0.1-个人版.zip",
+    "sha256": "ab34e5a5a56fb24b4346070d8ace11cab75906bcaab8c238be934be134aac32b",
+    "size_bytes": 35785,
+    "source_sha256": "d70f14cfa33fd5a6ae08ac86af564a1e2650f45f50bc8d90a327f2266127d28e",
+    "source_version": "3.0.0",
+    "change": "update",
+    "review_note": ""
+  },
+  {
+    "source_slug": "eml-evidence-index",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "email-reply-map",
+    "version": "1.0.0",
+    "title": "邮件回复关系图与附件索引",
+    "description": "按本地EML邮件头整理原邮件与回复链，标出重复副本和附件数量，生成不含正文的可打印关系图。",
+    "display_name_zh": "邮件回复关系图与附件索引",
+    "description_zh": "按本地EML邮件头整理原邮件与回复链，标出重复副本和附件数量，生成不含正文的可打印关系图。",
+    "display_name_en": "Email Reply Map",
+    "description_en": "Map reply trails, attachment counts and duplicates across local EML exports without showing message bodies.",
+    "tags": [
+      "回复关系图",
+      "邮件追溯",
+      "EML附件"
+    ],
+    "examples": [
+      "展示这几封邮件谁回复了谁，标出有附件的邮件编号。",
+      "用模拟材料演示邮件回复关系图与附件索引，让我检查打印效果。",
+      "用我指定的文件做邮件回复关系图与附件索引，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "回复关系图",
+      "邮件追溯",
+      "EML附件"
+    ],
+    "file": "个人版/邮件回复关系图与附件索引-1.0.0-个人版.zip",
+    "sha256": "09cdf28000a48d65c1da703af37811f019f47265c474e4f25cdb766767c10911",
+    "size_bytes": 16189,
+    "source_sha256": "a8f1923a9aa3aeff18ceb624178ff3347bc8f5a5cd246a644e94303ad31ca51e",
+    "source_version": "1.0.1",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "meeting-timezone-preflight",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "meeting-slot-ranker",
+    "version": "1.0.0",
+    "title": "跨时区会议时段推荐",
+    "description": "比较多个跨国会议候选时间，按各地超出工时的分钟数排序，给出当地时间对照表和夏令时待核项。",
+    "display_name_zh": "跨时区会议时段推荐",
+    "description_zh": "比较多个跨国会议候选时间，按各地超出工时的分钟数排序，给出当地时间对照表和夏令时待核项。",
+    "display_name_en": "Rank Meeting Times Across Zones",
+    "description_en": "Rank meeting slots by minutes outside declared local work hours. Show local times and unresolved daylight saving cases.",
+    "tags": [
+      "跨时区排期",
+      "时差换算",
+      "会议时间推荐"
+    ],
+    "examples": [
+      "比较三场候选会议，哪一场让团队加班最少？",
+      "用模拟材料演示跨时区会议时段推荐，让我检查打印效果。",
+      "用我指定的文件做跨时区会议时段推荐，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "跨时区排期",
+      "时差换算",
+      "会议时间推荐"
+    ],
+    "file": "个人版/跨时区会议时段推荐-1.0.0-个人版.zip",
+    "sha256": "b344364d4fe0c307112ec031ec42056abfd6fdfc9bc314f58ab9448be06e883b",
+    "size_bytes": 13642,
+    "source_sha256": "ca8bf0ac9debbce3af7463a84d0d195095627ea5d52a22405bb25b608ad45cf3",
+    "source_version": "1.0.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "image-size-batch",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "photo-proof-sheets",
+    "version": "1.0.0",
+    "title": "照片选片与缩略图打印",
+    "description": "把多张JPG和PNG制作成可打印的缩略图选片表，按顺序编号，附原始尺寸、留用勾选和备注栏。",
+    "display_name_zh": "照片选片与缩略图打印",
+    "description_zh": "把多张JPG和PNG制作成可打印的缩略图选片表，按顺序编号，附原始尺寸、留用勾选和备注栏。",
+    "display_name_en": "Photo Proof Sheets",
+    "description_en": "Build a printable contact sheet with numbered thumbnails, display dimensions, checkboxes and review notes.",
+    "tags": [
+      "照片选片",
+      "缩略图打印",
+      "图片索引"
+    ],
+    "examples": [
+      "把活动照片做成选片表，让我用编号勾选要留的照片。",
+      "用模拟材料演示照片选片与缩略图打印，让我检查打印效果。",
+      "用我指定的文件做照片选片与缩略图打印，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "照片选片",
+      "缩略图打印",
+      "图片索引"
+    ],
+    "file": "个人版/照片选片与缩略图打印-1.0.0-个人版.zip",
+    "sha256": "0823d3e14188c7e23d509b5b627eb6ae9c966c342d2b2146beb7314c5123313b",
+    "size_bytes": 13053,
+    "source_sha256": "5471e58b2f6ea495b1ae02552daccd897dc1a6609c483af8affd93c1ad6ed7e7",
+    "source_version": "1.0.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "excel-merge-review",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "event-signin-sheets",
+    "version": "1.0.0",
+    "title": "报名名单查重与签到表制作",
+    "description": "合并活动报名Excel和CSV，按报名号隔离重复和缺项，生成带签名栏的签到表和主办人核查页。",
+    "display_name_zh": "报名名单查重与签到表制作",
+    "description_zh": "合并活动报名Excel和CSV，按报名号隔离重复和缺项，生成带签名栏的签到表和主办人核查页。",
+    "display_name_en": "Event Roster and Sign-in Sheets",
+    "description_en": "Build a printable event sign-in sheet from Excel and CSV registrations, separating duplicate IDs and missing values for review.",
+    "tags": [
+      "报名表合并",
+      "报名查重",
+      "签到表"
+    ],
+    "examples": [
+      "把两份报名名单变成签到表，重复人员先单独核实。",
+      "用模拟材料演示报名名单查重与签到表制作，让我检查打印效果。",
+      "用我指定的文件做报名名单查重与签到表制作，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "报名表合并",
+      "报名查重",
+      "签到表"
+    ],
+    "file": "个人版/报名名单查重与签到表制作-1.0.0-个人版.zip",
+    "sha256": "765eb9fb36e62848300a884ecc448ce8794d3267203ce154de30b22134dfbe98",
+    "size_bytes": 8663,
+    "source_sha256": "c138811b715cb8c7a017208538ac5a832953862fcf96a432e3cc6578685bb304",
+    "source_version": "1.0.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "pptx-text-restyle",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "slide-rehearsal-cards",
+    "version": "1.0.0",
+    "title": "PPT演讲提示卡与计时",
+    "description": "从PPT逐页提取讲解提示，按总时长分配每页练习时间，跳过隐藏页，生成带过渡句留白的演讲卡。",
+    "display_name_zh": "PPT演讲提示卡与计时",
+    "description_zh": "从PPT逐页提取讲解提示，按总时长分配每页练习时间，跳过隐藏页，生成带过渡句留白的演讲卡。",
+    "display_name_en": "Timed Speaker Cards for PPT",
+    "description_en": "Turn visible PowerPoint slides into speaker cue cards with time budgets and rehearsal prompts.",
+    "tags": [
+      "演讲计时",
+      "PPT讲稿",
+      "演讲提示卡"
+    ],
+    "examples": [
+      "我只有八分钟，把这份PPT按页排好时间，给我演练卡。",
+      "用模拟材料演示PPT演讲提示卡与计时，让我检查打印效果。",
+      "用我指定的文件做PPT演讲提示卡与计时，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "演讲计时",
+      "PPT讲稿",
+      "演讲提示卡"
+    ],
+    "file": "个人版/PPT演讲提示卡与计时-1.0.0-个人版.zip",
+    "sha256": "06d7da308fb5a0729bbbd474a9fe56eea6fbdd8e276bfa4227ca683821d621c0",
+    "size_bytes": 5497,
+    "source_sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb",
+    "source_version": "1.0.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "invoice-expense-sheet",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "travel-invoice-packet",
+    "version": "1.0.0",
+    "title": "差旅发票归档与贴票清单",
+    "description": "按开票日期和费用类别整理文字版PDF差旅发票，生成每日小计、原票序号和贴票勾选单，分开列待核票。",
+    "display_name_zh": "差旅发票归档与贴票清单",
+    "description_zh": "按开票日期和费用类别整理文字版PDF差旅发票，生成每日小计、原票序号和贴票勾选单，分开列待核票。",
+    "display_name_en": "Travel Expense Filing Checklist",
+    "description_en": "Organize PDF travel invoices by issue date and category with daily totals and document checkboxes.",
+    "tags": [
+      "差旅报销",
+      "贴票清单",
+      "发票归档"
+    ],
+    "examples": [
+      "把出差票据按每天分组，列出贴票顺序和交通住宿小计。",
+      "用模拟材料演示差旅发票归档与贴票清单，让我检查打印效果。",
+      "用我指定的文件做差旅发票归档与贴票清单，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "差旅报销",
+      "贴票清单",
+      "发票归档"
+    ],
+    "file": "个人版/差旅发票归档与贴票清单-1.0.0-个人版.zip",
+    "sha256": "6c6fbf2b72665fc43f4289b601f8bf78ce742cb0fb73a9c938c64b27baaf5993",
+    "size_bytes": 21371,
+    "source_sha256": "e653eac13df627aec6a518d848ddffe85f822dbae1f75d65eca33c192f092199",
+    "source_version": "1.0.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "rename-plan-preflight",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "archive-copy-audit",
+    "version": "1.0.0",
+    "title": "文件备份与归档完整性检查",
+    "description": "比对原件和备份，找出改名后仍一致的副本、同名内容变化、漏备和多余文件，生成归档验收单。",
+    "display_name_zh": "文件备份与归档完整性检查",
+    "description_zh": "比对原件和备份，找出改名后仍一致的副本、同名内容变化、漏备和多余文件，生成归档验收单。",
+    "display_name_en": "Backup Copy Audit",
+    "description_en": "Compare originals with backup copies by content, identifying renamed matches, missing files and unexpected copies.",
+    "tags": [
+      "备份检查",
+      "归档验收",
+      "文件比对"
+    ],
+    "examples": [
+      "这批文件备份后改过名字，帮我核对哪些漏了。",
+      "用模拟材料演示文件备份与归档完整性检查，让我检查打印效果。",
+      "用我指定的文件做文件备份与归档完整性检查，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "备份检查",
+      "归档验收",
+      "文件比对"
+    ],
+    "file": "个人版/文件备份与归档完整性检查-1.0.0-个人版.zip",
+    "sha256": "151bc37cbcbf7accb69df74bfc0eaafcaab6bbdd8c3920786e83db095dd04a84",
+    "size_bytes": 5325,
+    "source_sha256": "0488f0d708ef04ab2474291bdc70d9dfca70b450c808ef5c43f2297559f8d938",
+    "source_version": "1.1.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "word-template-confirmed",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "print-name-badges",
+    "version": "1.0.0",
+    "title": "Excel名单批量制作胸牌",
+    "description": "用Excel或CSV名单排版可裁切的活动胸牌，按姓名和分组生成，标出同名人员和缺项行，支持A4打印。",
+    "display_name_zh": "Excel名单批量制作胸牌",
+    "description_zh": "用Excel或CSV名单排版可裁切的活动胸牌，按姓名和分组生成，标出同名人员和缺项行，支持A4打印。",
+    "display_name_en": "Name Badges from Excel",
+    "description_en": "Make printable name badges from Excel or CSV with group labels, duplicate name markers and missing-field checks.",
+    "tags": [
+      "胸牌制作",
+      "姓名卡",
+      "名单打印"
+    ],
+    "examples": [
+      "把名单排成胸牌，只印姓名和部门，同名的用行号区分。",
+      "用模拟材料演示Excel名单批量制作胸牌，让我检查打印效果。",
+      "用我指定的文件做Excel名单批量制作胸牌，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "胸牌制作",
+      "姓名卡",
+      "名单打印"
+    ],
+    "file": "个人版/Excel名单批量制作胸牌-1.0.0-个人版.zip",
+    "sha256": "bed4fc491af8e84f69e33967d628e80a29261e9c4ed91f1edf021be7d307bc82",
+    "size_bytes": 5519,
+    "source_sha256": "a8019c235f16cb2c71e9bfcc737a6561bb9fc7eaa5ac7300a41b73ff23759db2",
+    "source_version": "1.1.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "word-template-format",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "docx-style-audit",
+    "version": "1.0.0",
+    "title": "Word格式差异检查",
+    "description": "对照Word原稿与单位样稿，列出标题和正文的字体、字号、段距等格式差异，按段号定位，不修改原稿。",
+    "display_name_zh": "Word格式差异检查",
+    "description_zh": "对照Word原稿与单位样稿，列出标题和正文的字体、字号、段距等格式差异，按段号定位，不修改原稿。",
+    "display_name_en": "Word Style Comparison",
+    "description_en": "Audit Word formatting against a sample and list paragraph-level differences in fonts, spacing and alignment without editing.",
+    "tags": [
+      "Word格式检查",
+      "样稿比对",
+      "字体核对"
+    ],
+    "examples": [
+      "交论文前对照学校样稿，指出哪些段的字号和段距不一样。",
+      "用模拟材料演示Word格式差异检查，让我检查打印效果。",
+      "用我指定的文件做Word格式差异检查，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "Word格式检查",
+      "样稿比对",
+      "字体核对"
+    ],
+    "file": "个人版/Word格式差异检查-1.0.0-个人版.zip",
+    "sha256": "c5f86f10a678ee7ec8eea2d07f2bf32d80dc27086164818783202e60ecb55c2f",
+    "size_bytes": 15944,
+    "source_sha256": "94f09ccfc3b339aec0f6248ec21041680f18938b94e16ba4b5833480667be900",
+    "source_version": "1.0.0",
+    "change": "new",
+    "review_note": ""
+  },
+  {
+    "source_slug": "image-pdf-to-excel",
+    "kind": "skill",
+    "account": "personal",
+    "slug": "quote-line-check",
+    "version": "1.0.0",
+    "title": "报价单截图与PDF金额验算",
+    "description": "识别截图和PDF中的规则报价表，逐行复算数量乘单价，列明金额偏差和可疑单元格所在页行。",
+    "display_name_zh": "报价单截图与PDF金额验算",
+    "description_zh": "识别截图和PDF中的规则报价表，逐行复算数量乘单价，列明金额偏差和可疑单元格所在页行。",
+    "display_name_en": "Quote Line Amount Checks",
+    "description_en": "Check quantity times unit price against each line amount in grid quotes from PDF or screenshots. Flag uncertain rows.",
+    "tags": [
+      "报价单验算",
+      "截图表格OCR",
+      "单价核对"
+    ],
+    "examples": [
+      "核查报价单，哪些行的数量乘单价和所列金额对不上？",
+      "用模拟材料演示报价单截图与PDF金额验算，让我检查打印效果。",
+      "用我指定的文件做报价单截图与PDF金额验算，告诉我还有什么要人工复核。"
+    ],
+    "keywords": [
+      "报价单验算",
+      "截图表格OCR",
+      "单价核对"
+    ],
+    "file": "个人版/报价单截图与PDF金额验算-1.0.0-个人版.zip",
+    "sha256": "fc60cda311b5732979e6f691a118c16827c217408417428088e8f79e8217e3c9",
+    "size_bytes": 16864,
+    "source_sha256": "26b4c07a218e6049f8c60e92039ee43afff59fbecb3ca6a1297eba4337635b4e",
+    "source_version": "1.0.1",
+    "change": "new",
+    "review_note": ""
+  }
+]

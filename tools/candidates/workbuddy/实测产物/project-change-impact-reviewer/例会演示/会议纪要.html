@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>会议纪要 · 回听核对</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:1.5rem 4vw 4rem;font:16px/1.6 system-ui,sans-serif;background:#f4f6f3;color:#152f35;overflow-wrap:anywhere}
+header{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+h1{font-size:1.75rem;margin:0}h2{margin:1.5em 0 .45em;font-size:1.15rem}
+small,summary{color:#235f58}small{font-weight:500}summary{cursor:pointer;width:fit-content}blockquote{margin:8px 0;padding-left:12px;border-left:3px solid #96bfb5}
+article,.player{padding:16px 20px;margin-bottom:8px;background:white;border-radius:12px;border:1px solid #d8e2dc}
+p{margin:.45rem 0 .85rem}article p{margin:.25rem 0}.warn{color:#8a4c0d;font-size:.93rem}
+.player{background:#153f44;color:white;position:sticky;top:.3rem}
+audio{display:block;width:100%;height:36px;margin:.6rem 0}input{max-width:100%;font:inherit}
+#status{font-size:.9rem;color:#d8ede5}button{font:13px/1.6 ui-monospace,monospace;border:0;border-radius:6px;color:#124942;background:#e0f0e8;padding:5px 9px;margin:0 12px 5px 0;cursor:pointer}
+button:hover,button:focus-visible,button.active{background:#14655a;color:white}
+@media(max-width:560px){button{display:block}.player{position:static}}
+@media print{.player{display:none}body{padding:0;background:white}article{break-inside:avoid}button{background:white;padding:0}}
+</style>
+<header><h1>会议纪要</h1><span>转写摘录 · 待回听核对</span></header>
+<p>人名、数字和日期可能听错。请核对原话和后续更正。此文件含完整转写，请按原录音的保密范围保存。</p>
+<section class="player">
+<label>选择本机原录音　<input id="pick" type="file" accept="audio/*,video/mp4,video/webm"></label>
+<audio id="player" controls preload="metadata"></audio>
+<div id="status" role="status">选择后点击时码回听。录音仅在本页播放，未嵌入文件。</div>
+</section>
+<main><h2>决定原话 <small>1</small></h2>
+<article><button data-a="0" data-b="3150" aria-label="回听 00:00:00.000 至 00:00:03.150">00:00:00.000 – 00:00:03.150</button><strong>保留原有的报名入口</strong>
+<details><summary>核对原话 · 第 1 段</summary><blockquote>今天决定保留原有的报名入口。</blockquote></details></article>
+<h2>待办草稿 <small>2</small></h2>
+<article><button data-a="4000" data-b="7300" aria-label="回听 00:00:04.000 至 00:00:07.300">00:00:04.000 – 00:00:07.300</button><strong>补齐演示截图</strong>
+<p>负责人候选　方宁　 · 　日期原话　下周三</p>
+<p class="warn">回听确认任务、分工和日期</p>
+<details><summary>核对原话 · 第 2 段</summary><blockquote>方宁负责补齐演示截图，下周三提交。</blockquote></details></article>
+<article><button data-a="10700" data-b="13000" aria-label="回听 00:00:10.700 至 00:00:13.000">00:00:10.700 – 00:00:13.000</button><strong>整理报名问题清单</strong>
+<p>负责人候选　待核实　 · 　日期原话　待核实</p>
+<p class="warn">负责人待核实。截止日待核实。回听确认任务、分工和日期</p>
+<details><summary>核对原话 · 第 4 段</summary><blockquote>还有一件事，请整理报名问题清单。</blockquote></details></article>
+<h2>需澄清 <small>1</small></h2>
+<article><button data-a="8050" data-b="10500" aria-label="回听 00:00:08.050 至 00:00:10.500">00:00:08.050 – 00:00:10.500</button><strong>如果确认有预算，就请小周安排直播。</strong>
+<details><summary>核对原话 · 第 3 段</summary><blockquote>如果确认有预算，就请小周安排直播。</blockquote></details></article>
+<h2>讨论摘记 <small>1</small></h2>
+<article><button data-a="14200" data-b="16800" aria-label="回听 00:00:14.200 至 00:00:16.800">00:00:14.200 – 00:00:16.800</button><strong>讨论了两种分组方式，后续再比较。</strong>
+<details><summary>核对原话 · 第 5 段</summary><blockquote>讨论了两种分组方式，后续再比较。</blockquote></details></article>
+<h2>完整转写</h2><details><summary>展开全部语段</summary>
+<article>1　<button data-a="0" data-b="3150" aria-label="回听 00:00:00.000 至 00:00:03.150">00:00:00.000 – 00:00:03.150</button>今天决定保留原有的报名入口。</article>
+<article>2　<button data-a="4000" data-b="7300" aria-label="回听 00:00:04.000 至 00:00:07.300">00:00:04.000 – 00:00:07.300</button>方宁负责补齐演示截图，下周三提交。</article>
+<article>3　<button data-a="8050" data-b="10500" aria-label="回听 00:00:08.050 至 00:00:10.500">00:00:08.050 – 00:00:10.500</button>如果确认有预算，就请小周安排直播。</article>
+<article>4　<button data-a="10700" data-b="13000" aria-label="回听 00:00:10.700 至 00:00:13.000">00:00:10.700 – 00:00:13.000</button>还有一件事，请整理报名问题清单。</article>
+<article>5　<button data-a="14200" data-b="16800" aria-label="回听 00:00:14.200 至 00:00:16.800">00:00:14.200 – 00:00:16.800</button>讨论了两种分组方式，后续再比较。</article>
+</details></main>
+<script>
+'use strict';
+const player=document.getElementById('player'),pick=document.getElementById('pick'),statusText=document.getElementById('status'),size=0;
+let url=null, stop=null, playing=null;
+function reset(){stop=null;if(playing) playing.classList.remove('active'); playing=null;}
+pick.addEventListener('change',()=>{
+  player.pause(); reset();player.removeAttribute('src');player.load();
+  if(url) URL.revokeObjectURL(url);url=null;
+  const file=pick.files[0];
+  if(!file) return;
+  if(size && file.size!==size){statusText.textContent='文件大小与原录音不符，请重新选择。';return;}
+  url=URL.createObjectURL(file);player.src=url;
+  statusText.textContent='请确认文件与转写对应，点击下方时码就能回听。';
+});
+player.addEventListener('error',()=>{statusText.textContent='浏览器无法播放原文件，可在本地播放器按时码定位。'});
+player.addEventListener('timeupdate',()=>{ if(stop!==null && player.currentTime>=stop){player.pause();reset();}});
+player.addEventListener('ended',reset);
+document.querySelectorAll('button[data-a]').forEach(btn=>btn.addEventListener('click',async()=>{
+  if(!url || player.readyState<1){statusText.textContent='请先选择可播放的本机原录音，等播放器显示时长后再点。';pick.focus();return;}
+  const a=Number(btn.dataset.a)/1000,b=Number(btn.dataset.b)/1000;
+  if(a>=player.duration || b>player.duration+1){statusText.textContent='该时码超出录音时长，请核对是否同一场会议。';return;}
+  player.pause();reset();playing=btn;playing.classList.add('active');player.currentTime=a;stop=b;
+  statusText.textContent='回听 '+btn.textContent;
+  try{await player.play();}catch(err){reset();statusText.textContent='无法自动播放，请按时码在本地播放器中核对。';}
+}));
+</script>
+</html>

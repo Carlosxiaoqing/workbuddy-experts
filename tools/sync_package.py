@@ -149,7 +149,7 @@ def render_table(items):
                 if isinstance(target, str) and target.startswith("tools/") and ".." not in target.split("/") and os.path.isfile(os.path.join(ROOT, target)):
                     link += f" · [{label}]({target})"
         rows.append(
-            f"| {e.get('profession_zh') or e.get('display_name_zh') or e['slug']} | `{e['slug']}` | {e['version']} | "
+            f"| {e.get('display_name_zh') or e.get('profession_zh') or e['slug']} | `{e['slug']}` | {e['version']} | "
             f"{e.get('packaged_at_human', '')} | {e.get('size_human', '')} | "
             f"{e.get('status', '')} | {link} |"
         )
@@ -175,7 +175,7 @@ def render_readme(index):
 
 ## 发布前先看
 
-[选题与合并记录](tools/maintenance/market.md) · [维护清单](tools/maintenance/README.md)
+[分账号提交包](candidates/README.md) · [全库名称与搜索文案](tools/listing/search.md) · [选题与合并记录](tools/maintenance/market.md) · [维护清单](tools/maintenance/README.md)
 
 当前自动发布已暂停。恢复前先核对[选题与发布原则](tools/maintenance/market.md)及用户授权。定时提报只读取 `python3 tools/sync_package.py --queue` 返回的 JSON 数组。空数组应结束本轮。不要遍历全部 ZIP 或根据旧验收文档判断状态。账号、版本与后台仍须在提交前核对，已审核待发布的版本不重复创建。
 

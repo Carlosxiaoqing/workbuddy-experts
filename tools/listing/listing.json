@@ -642,8 +642,8 @@
     {
       "slug": "project-change-impact-reviewer",
       "kind": "expert",
-      "short": "从会议纪要或聊天记录整理负责人和截止日，生成可筛选的待办表，分开标出缺项和冲突，还能查延期影响。",
-      "long": "粘贴或指定 UTF-8 文本纪要或聊天记录，说明判断日期。专家依据原文拟草稿，无需用户手写表格。可筛选的 Excel 清单，含实际进度下拉框、备注和原文核对页。若另给已确认的任务依赖表，还可生成项目变更影响报告。冲突或证据不足的分工不进入已核实字段。进度由人手动更新，日期为生成时快照。原文页含内部信息。不接日历、不发送催办、不猜依赖。",
+      "short": "会议录音转文字，生成带时间戳的会议纪要和Excel待办清单。可导入字幕，回听原话核对分工和期限。",
+      "long": "可从本地录音、视频音轨、SRT 或 VTT 字幕整理会议，已有文字纪要和聊天记录可直接使用。按议题整理决定、讨论、待办草稿和需澄清事项。带时码的材料可在纪要页选回原音频听原话，另存 Excel 跟进表。原有项目延期影响分析保留。不启动录音、不辨认说话人、不代发催办。转写可能听错人名或否定词，需回听后再确认责任人和截止日期。纪要页包含完整转写，分享前应核对权限。",
       "roles": [
         "参会人",
         "团队负责人",
@@ -651,32 +651,32 @@
       ],
       "industry": "日常办公与项目协作",
       "triggers": [
+        "录音转文字",
         "会议纪要",
-        "待办清单",
-        "延期影响"
+        "待办清单"
       ],
       "examples": [
-        "用内置例会纪要生成 Excel 待办表，分开列出今天到期和分工不清的事项。",
-        "把我粘贴的聊天记录整理成待办表，没说清的负责人和日期先留待确认。",
-        "项目要延期，用内置依赖样例演示哪些任务受影响，列出依据。"
+        "用内置会议字幕生成纪要和待办表，区分已决定、需确认和没有明确负责人的事项。",
+        "把我提供的会议录音在本机转写，列出需要回听的原话和时码，人名不确定就留空。",
+        "把我粘贴的例会纪要整理成 Excel，说明还有哪些任务没定人、没定日期。"
       ],
-      "inputs": "粘贴或指定 UTF-8 文本纪要或聊天记录，说明判断日期。专家依据原文拟草稿，无需用户手写表格。",
-      "outputs": "可筛选的 Excel 清单，含实际进度下拉框、备注和原文核对页。若另给已确认的任务依赖表，还可生成项目变更影响报告。",
-      "scope": "冲突或证据不足的分工不进入已核实字段。进度由人手动更新，日期为生成时快照。原文页含内部信息。不接日历、不发送催办、不猜依赖。",
-      "cases": 43,
-      "version": "1.1.0",
+      "inputs": "可从本地录音、视频音轨、SRT 或 VTT 字幕整理会议，已有文字纪要和聊天记录可直接使用。",
+      "outputs": "按议题整理决定、讨论、待办草稿和需澄清事项。带时码的材料可在纪要页选回原音频听原话，另存 Excel 跟进表。原有项目延期影响分析保留。",
+      "scope": "不启动录音、不辨认说话人、不代发催办。转写可能听错人名或否定词，需回听后再确认责任人和截止日期。纪要页包含完整转写，分享前应核对权限。",
+      "cases": 66,
+      "version": "1.2.1",
       "display_name": {
-        "zh": "会议纪要转Excel待办清单",
-        "en": "Meeting Notes to Excel Tasks"
+        "zh": "会议录音转纪要和待办",
+        "en": "Meeting Audio to Minutes and Tasks"
       },
-      "package_display_short_zh": "从会议纪要或聊天记录整理负责人和截止日，生成可筛选的待办表，分开标出缺项和冲突，还能查延期影响。",
-      "package_file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.1.0.zip",
+      "package_display_short_zh": "会议录音转文字，生成带时间戳的会议纪要和Excel待办清单。可导入字幕，回听原话核对分工和期限。",
+      "package_file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.2.1.zip",
       "qa_guide": "tools/qa/project-change-impact-reviewer/README.md",
       "icon_path": "tools/listing/assets/project-change-impact-reviewer.png",
       "marketplace_tags": [
+        "录音转文字",
         "会议纪要",
-        "待办清单",
-        "延期影响"
+        "待办清单"
       ],
       "expert_category_id": "10-ProjectQuality",
       "expert_category_name": "项目质量",
@@ -684,17 +684,26 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": true
+        "ui_confirmed": false
       },
-      "backoffice_fields_verified": true,
-      "marketplace_submitted": true,
-      "marketplace_published": true,
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
-      "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "e6e0bd7cdc64d39ba752f49f24640b643101f6b7ddae598ef2f650b01811f4d5",
       "marketplace_categories": [
         "项目质量",
         "运营人力"
+      ],
+      "keywords": [
+        "会议录音转纪要",
+        "音频转文字",
+        "会议记录",
+        "行动项跟进",
+        "时间戳回听",
+        "SRT字幕",
+        "项目延期影响"
       ]
     },
     {
@@ -1129,58 +1138,71 @@
       "slug": "lesson-plan-deck",
       "kind": "expert",
       "display_name": {
-        "zh": "教案转课件PPT",
-        "en": "Lesson Plan to PowerPoint"
+        "zh": "拍照、试卷和课件转互动答题",
+        "en": "Photo, Paper and Slide Quizzes"
       },
-      "short": "把教案按年级和课时做成可编辑课件，练习与参考答案分开显示，每页附讲者备注，方便备课和课堂讲评。",
-      "long": "指定教案文本、年级、总课时、例题及答案。专家整理为经教师确认的 JSON。可编辑 PPTX，含目标、提问、讲解、练习、逐题讲评、离堂任务及建议时间。适用于一节课的 1–6 个讲解环节和 1–6 道练习。备注含答案，发给学生前请先检查。复杂公式与动画需另行制作。",
-      "inputs": "指定教案文本、年级、总课时、例题及答案。专家整理为经教师确认的 JSON。",
-      "outputs": "可编辑 PPTX，含目标、提问、讲解、练习、逐题讲评、离堂任务及建议时间。",
-      "scope": "适用于一节课的 1–6 个讲解环节和 1–6 道练习。备注含答案，发给学生前请先检查。复杂公式与动画需另行制作。",
+      "short": "拍照或导入PDF、Word、PPT和在线文档，生成互动答题和练习卷，支持错题重练、教案制课件。",
+      "long": "拍下老师发的试卷，或上传 PDF、Word（DOCX）、PPT（PPTX）、电子习题和可读取的在线文档。已有试题就保留题号和选项，只有讲义时可以按知识点出题。生成浏览器可打开的练习网页、可打印的学生卷和教师讲评。需要发给同学时可另做剔除答案的学生互动页。教师版支持客观题判分、简答自评、错题重练。保留教案制作可编辑课件的入口。在线文档需宿主有权读取或由用户提供导出件。拍照和扫描件先核对识别结果，复杂图形、公式和手写题需另核。原卷缺答案的题不自动判分。投屏版可能含答案，只发学生专用文件。生成本地网页，不自动上传或收集全班成绩。",
+      "inputs": "拍下老师发的试卷，或上传 PDF、Word（DOCX）、PPT（PPTX）、电子习题和可读取的在线文档。已有试题就保留题号和选项，只有讲义时可以按知识点出题。",
+      "outputs": "生成浏览器可打开的练习网页、可打印的学生卷和教师讲评。需要发给同学时可另做剔除答案的学生互动页。教师版支持客观题判分、简答自评、错题重练。保留教案制作可编辑课件的入口。",
+      "scope": "在线文档需宿主有权读取或由用户提供导出件。拍照和扫描件先核对识别结果，复杂图形、公式和手写题需另核。原卷缺答案的题不自动判分。投屏版可能含答案，只发学生专用文件。生成本地网页，不自动上传或收集全班成绩。",
       "roles": [
-        "中小学教师",
-        "教研员",
+        "教师",
+        "家长",
+        "学生",
         "培训讲师"
       ],
       "industry": "教育培训",
       "examples": [
-        "用内置的四年级数学教案做一份40分钟课件，练习和答案分开。",
-        "把我给的教案做成可编辑PPT，安排导入、讲解、随堂练习和离堂任务。",
-        "先检查这份教案缺哪些信息，再给我分配每个环节的时间。"
+        "把这份试卷做成互动答题网页，沿用原题号和选项，没给答案的题先不判分。",
+        "识别我拍的题，标出看不清的地方，核对后做成能重练错题的网页和学生卷。",
+        "用内置数学课件演示互动答题，给我一份学生练习卷和一份带页码的教师讲评。"
       ],
       "triggers": [
-        "教案转课件",
-        "课堂练习",
-        "讲者备注"
+        "拍照转答题",
+        "试卷转网页",
+        "错题重练"
       ],
       "marketplace_tags": [
-        "教案转课件",
-        "课堂练习",
-        "讲者备注"
+        "拍照转答题",
+        "试卷转网页",
+        "错题重练"
       ],
       "expert_category_id": "15-Education",
       "expert_category_name": "教育",
-      "cases": 8,
-      "version": "1.0.0",
-      "package_display_short_zh": "把教案按年级和课时做成可编辑课件，练习与参考答案分开显示，每页附讲者备注，方便备课和课堂讲评。",
-      "package_file": "experts/lesson-plan-deck/lesson-plan-deck-1.0.0.zip",
+      "cases": 63,
+      "version": "1.2.0",
+      "package_display_short_zh": "拍照或导入PDF、Word、PPT和在线文档，生成互动答题和练习卷，支持错题重练、教案制课件。",
+      "package_file": "experts/lesson-plan-deck/lesson-plan-deck-1.2.0.zip",
       "qa_guide": "tools/qa/lesson-plan-deck/README.md",
       "icon_path": "tools/listing/assets/lesson-plan-deck.png",
       "suggested_service_category": {
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": true
+        "ui_confirmed": false
       },
-      "backoffice_fields_verified": true,
-      "marketplace_submitted": true,
-      "marketplace_published": true,
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
-      "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c",
+      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "sha256": "cecb030501988573bbeecb5398c8283ed6fe5ac4dd7ad0f8a733738aacb209d0",
       "marketplace_categories": [
         "教育学习",
         "内容创作"
+      ],
+      "keywords": [
+        "拍照识题",
+        "试卷转在线练习",
+        "PDF试卷",
+        "Word试卷",
+        "PPT课件出题",
+        "照片转练习题",
+        "在线文档出题",
+        "错题重练",
+        "课堂答题",
+        "教案转课件"
       ]
     },
     {
@@ -1306,11 +1328,11 @@
         "zh": "文章改写去AI味",
         "en": "Chinese Rewrite in Your Voice"
       },
-      "short": "改写文章、汇报和文案。开启个人写作档案后，从你每次交回的定稿学习，下次按你的口吻改。",
-      "long": "中文草稿，可附同类旧作、本人改稿前后版本或已经确认的风格卡。直接交付成稿，可选本地档案从亲改稿学习，分场合复用或撤销。持久化需本机 Python 及可写目录，保留全文范例需另行开启。重要事实、引用和承诺请对照原文复核。",
-      "inputs": "中文草稿，可附同类旧作、本人改稿前后版本或已经确认的风格卡。",
-      "outputs": "直接交付成稿，可选本地档案从亲改稿学习，分场合复用或撤销。",
-      "scope": "持久化需本机 Python 及可写目录，保留全文范例需另行开启。重要事实、引用和承诺请对照原文复核。",
+      "short": "文章改写去AI味，参考本人旧稿还原口吻，多稿择优，分开检查原意和文风，保留自然的好句。",
+      "long": "中文草稿，可附同类旧稿、亲改前后的版本或风格卡。按旧稿口吻改写，交付可复核的成稿。可选本地档案，支持暂停和撤销写作偏好。多稿独立审读依赖宿主隔离能力。重要事实和引用仍需核对，不保证检测分数。",
+      "inputs": "中文草稿，可附同类旧稿、亲改前后的版本或风格卡。",
+      "outputs": "按旧稿口吻改写，交付可复核的成稿。可选本地档案，支持暂停和撤销写作偏好。",
+      "scope": "多稿独立审读依赖宿主隔离能力。重要事实和引用仍需核对，不保证检测分数。",
       "roles": [
         "写作者",
         "上班族",
@@ -1318,24 +1340,24 @@
       ],
       "industry": "内容创作",
       "triggers": [
+        "个人写作风格",
         "去AI味",
-        "文章改写",
-        "个人口吻"
+        "文章改写"
       ],
       "marketplace_tags": [
+        "个人写作风格",
         "去AI味",
-        "文章改写",
-        "个人口吻"
+        "文章改写"
       ],
       "examples": [
         "开启我的周报档案。这是你给的初稿和我亲改的定稿，学一下我怎么改。",
         "沿用我的周报档案，改这篇新稿，只给正文。",
         "给我看看你学到了什么。以后写周报别再照搬我偶尔开的玩笑。"
       ],
-      "cases": 34,
-      "version": "1.2.0",
-      "package_display_short_zh": "改写文章、汇报和文案。开启个人写作档案后，从你每次交回的定稿学习，下次按你的口吻改。",
-      "package_file": "skills/rewrite-chinese/rewrite-chinese-1.2.0.zip",
+      "cases": 66,
+      "version": "3.0.0",
+      "package_display_short_zh": "文章改写去AI味，参考本人旧稿还原口吻，多稿择优，分开检查原意和文风，保留自然的好句。",
+      "package_file": "skills/rewrite-chinese/rewrite-chinese-3.0.0.zip",
       "qa_guide": "tools/qa/rewrite-chinese/README.md",
       "icon_path": "tools/listing/assets/rewrite-chinese.png",
       "expert_category_id": null,
@@ -1348,14 +1370,258 @@
       },
       "backoffice_fields_verified": true,
       "desktop_verified": false,
-      "sha256": "5ad6f278c6ac18897716f3144176ad04bdcac9e683c5fa6f3895e427af6d2e85",
+      "sha256": "b12f9c4c79d3ff6cfd0f748fdaff456e6d70268232db0484631683426245ad1d",
       "marketplace_published": false,
       "marketplace_submitted": true,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过，WorkBuddy 桌面未测，审核中",
       "marketplace_categories": [
         "内容创作",
         "办公协同"
       ]
+    },
+    {
+      "slug": "image-pdf-to-excel",
+      "kind": "skill",
+      "roles": [
+        "行政人员",
+        "采购人员",
+        "运营人员",
+        "财务助理"
+      ],
+      "industry": "通用办公",
+      "marketplace_categories": [
+        "办公效率",
+        "数据处理"
+      ],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "display_name": {
+        "zh": "图片和PDF表格转Excel",
+        "en": "Image and PDF Tables to Excel"
+      },
+      "version": "1.0.1",
+      "short": "把截图、照片和扫描PDF里的规则表格转成Excel。用OCR识别，跨页合并，保留货号前导零，标黄存疑格并核对合计。",
+      "long": "提供同类报价单、清单或明细表的截图、扫描页或 PDF。按表头合并可提取的跨页表格，生成 Excel。保留文本编号、来源文件和页码。明细、待核对单元格与原表合计分开查看。自动提取适合单行表头、一页一张规则网格表。斜拍、合并格或无框表格可在宿主能读清时逐格转录。金额复算限可识别列名和清楚的合计范围，结果是提取时的快照。标黄不能涵盖所有误读。",
+      "inputs": "提供同类报价单、清单或明细表的截图、扫描页或 PDF。",
+      "outputs": "按表头合并可提取的跨页表格，生成 Excel。保留文本编号、来源文件和页码。明细、待核对单元格与原表合计分开查看。",
+      "scope": "自动提取适合单行表头、一页一张规则网格表。斜拍、合并格或无框表格可在宿主能读清时逐格转录。金额复算限可识别列名和清楚的合计范围，结果是提取时的快照。标黄不能涵盖所有误读。",
+      "cases": 29,
+      "examples": [
+        "用模拟报价单跑一次，告诉我哪格看不清，原表合计有没有对上。",
+        "把这份多页 PDF 报价单转成 Excel，货号前面的零别丢，金额有差异的指出来。",
+        "把这些表格截图合成一张明细表，认不清的格子标黄，保留图片名。"
+      ],
+      "triggers": [
+        "图片转Excel",
+        "PDF转Excel",
+        "表格OCR"
+      ],
+      "marketplace_tags": [
+        "图片转Excel",
+        "PDF转Excel",
+        "表格OCR"
+      ],
+      "package_display_short_zh": "把截图、照片和扫描PDF里的规则表格转成Excel。用OCR识别，跨页合并，保留货号前导零，标黄存疑格并核对合计。",
+      "package_file": "skills/image-pdf-to-excel/image-pdf-to-excel-1.0.1.zip",
+      "qa_guide": "tools/qa/image-pdf-to-excel/README.md",
+      "icon_path": "tools/listing/assets/image-pdf-to-excel.png",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "sha256": "26b4c07a218e6049f8c60e92039ee43afff59fbecb3ca6a1297eba4337635b4e"
+    },
+    {
+      "slug": "rewrite-in-my-voice",
+      "kind": "skill",
+      "display_name": {
+        "zh": "按我的口吻改写去AI味",
+        "en": "Rewrite Chinese in My Voice"
+      },
+      "short": "把文章、随笔和工作汇报改得像你自己写的。参考你的旧稿和亲自修改的句子，去掉套话，核对原意。",
+      "long": "中文草稿，可附同类旧稿、亲改前后的版本或风格卡。按旧稿口吻改写，交付可复核的成稿。可选本地档案，支持暂停和撤销写作偏好。多稿独立审读依赖宿主隔离能力。重要事实和引用仍需核对，不保证检测分数。",
+      "inputs": "中文草稿，可附同类旧稿、亲改前后的版本或风格卡。",
+      "outputs": "按旧稿口吻改写，交付可复核的成稿。可选本地档案，支持暂停和撤销写作偏好。",
+      "scope": "多稿独立审读依赖宿主隔离能力。重要事实和引用仍需核对，不保证检测分数。",
+      "roles": [
+        "写作者",
+        "上班族",
+        "内容运营"
+      ],
+      "industry": "内容创作",
+      "triggers": [
+        "按我的口吻",
+        "随笔润色",
+        "去AI味"
+      ],
+      "marketplace_tags": [
+        "按我的口吻",
+        "随笔润色",
+        "去AI味"
+      ],
+      "examples": [
+        "这是两篇我写的旧稿。帮我把下面这篇文章改得像我写的，去掉套话。",
+        "这段随笔结尾太像在讲道理。帮我改自然些，别删掉我当时的感受。",
+        "开启我的周报档案。对照初稿和我亲自改过的定稿，记住我怎么写周报。"
+      ],
+      "cases": 66,
+      "version": "3.0.0",
+      "package_display_short_zh": "把文章、随笔和工作汇报改得像你自己写的。参考你的旧稿和亲自修改的句子，去掉套话，核对原意。",
+      "package_file": "skills/rewrite-in-my-voice/rewrite-in-my-voice-3.0.0.zip",
+      "qa_guide": "tools/qa/rewrite-chinese/README.md",
+      "icon_path": "tools/listing/assets/rewrite-chinese.png",
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": true
+      },
+      "backoffice_fields_verified": true,
+      "desktop_verified": false,
+      "sha256": "d70f14cfa33fd5a6ae08ac86af564a1e2650f45f50bc8d90a327f2266127d28e",
+      "marketplace_published": false,
+      "marketplace_submitted": true,
+      "status": "个人版，本地自测通过，WorkBuddy 桌面未测，审核中",
+      "marketplace_categories": [
+        "内容创作",
+        "办公协同"
+      ]
+    },
+    {
+      "slug": "word-template-format",
+      "kind": "skill",
+      "roles": [
+        "行政人员",
+        "教师",
+        "学生",
+        "文秘"
+      ],
+      "industry": "通用办公",
+      "marketplace_categories": [
+        "办公效率",
+        "文档处理"
+      ],
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "display_name": {
+        "zh": "Word自动排版与模板套用",
+        "en": "Word Autoformat and Template Matching"
+      },
+      "version": "1.0.0",
+      "short": "把 Word 报告、论文或公文按样稿自动排版，统一标题、字体、行距和页边距，另存可编辑文档和核对清单。",
+      "long": "给一份已有的 Word 原稿和单位 DOCX 样稿，没有样稿也可以使用通用格式。按样稿统一文档标题、一至三级标题和正文的字体、字号、段距、缩进和行距。保留原件，交付可编辑的排版结果和逐项核对清单。单节文档可调整页边距。保留原稿的表格、图片、页眉页脚和自动编号，不复制样稿内容。复杂段落会跳过，目录与分页请在 Word 或 WPS 中核对。名单逐行填表请使用 Excel批量填Word表单。",
+      "inputs": "给一份已有的 Word 原稿和单位 DOCX 样稿，没有样稿也可以使用通用格式。",
+      "outputs": "按样稿统一文档标题、一至三级标题和正文的字体、字号、段距、缩进和行距。保留原件，交付可编辑的排版结果和逐项核对清单。",
+      "scope": "单节文档可调整页边距。保留原稿的表格、图片、页眉页脚和自动编号，不复制样稿内容。复杂段落会跳过，目录与分页请在 Word 或 WPS 中核对。名单逐行填表请使用 Excel批量填Word表单。",
+      "cases": 41,
+      "examples": [
+        "用内置样稿演示 Word 一键排版，给我原稿、套版结果和核对清单。",
+        "把这份报告套用单位模板，统一各级标题、正文字号和行距，保留原稿表格与图片。",
+        "我没有模板，帮我把 Word 论文按通用格式排版，标出要人工复查的地方。"
+      ],
+      "triggers": [
+        "Word自动排版",
+        "模板套用",
+        "统一格式"
+      ],
+      "marketplace_tags": [
+        "Word自动排版",
+        "模板套用",
+        "统一格式"
+      ],
+      "package_display_short_zh": "把 Word 报告、论文或公文按样稿自动排版，统一标题、字体、行距和页边距，另存可编辑文档和核对清单。",
+      "package_file": "skills/word-template-format/word-template-format-1.0.0.zip",
+      "qa_guide": "tools/qa/word-template-format/README.md",
+      "icon_path": "tools/listing/assets/word-template-format.png",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "sha256": "94f09ccfc3b339aec0f6248ec21041680f18938b94e16ba4b5833480667be900"
+    },
+    {
+      "slug": "evidence-report",
+      "kind": "expert",
+      "roles": [
+        "调研人员",
+        "运营人员",
+        "项目经理"
+      ],
+      "industry": "通用办公",
+      "marketplace_categories": [
+        "办公效率",
+        "内容创作"
+      ],
+      "expert_category_id": "06-ContentCreative",
+      "expert_category_name": "内容创作",
+      "keywords": [
+        "多份PDF汇总",
+        "多文档总结",
+        "文档对比",
+        "报告生成",
+        "来源核对",
+        "Word调研报告",
+        "文献整理",
+        "数据冲突"
+      ],
+      "display_name": {
+        "zh": "多文档汇总与调研报告生成",
+        "en": "Multi-Document Research Reports"
+      },
+      "version": "1.0.0",
+      "short": "汇总多份PDF、Word、网页摘录和笔记，生成可编辑的Word调研报告，标明出处、页码和数字分歧。",
+      "long": "提供多份文字型 PDF、Word（DOCX）、网页摘录、访谈笔记或 Markdown。按要回答的问题整合成可编辑的 Word 调研报告和原文核对网页。结论可查回 PDF 页码、Word 段落或笔记行号，分别列出数字冲突与统计范围差异。网页需要经授权的正文或摘录。扫描件须先转录并复核。编号与原句核对只能确认引用存在，结论是否恰当仍要核实，不能替代完整阅读。交付前核对引文分享范围。",
+      "inputs": "提供多份文字型 PDF、Word（DOCX）、网页摘录、访谈笔记或 Markdown。",
+      "outputs": "按要回答的问题整合成可编辑的 Word 调研报告和原文核对网页。结论可查回 PDF 页码、Word 段落或笔记行号，分别列出数字冲突与统计范围差异。",
+      "scope": "网页需要经授权的正文或摘录。扫描件须先转录并复核。编号与原句核对只能确认引用存在，结论是否恰当仍要核实，不能替代完整阅读。交付前核对引文分享范围。",
+      "cases": 38,
+      "examples": [
+        "用自带的三份夜读试点材料演示，给我可编辑的调研报告，指出哪些数字对不上。",
+        "把这些PDF和Word汇总成一份调研报告，每个结论都能查回原文页码或段落。",
+        "对照我提供的网页摘录和笔记，单列口径不同和需要回查的数字。"
+      ],
+      "triggers": [
+        "多文档总结",
+        "引文溯源",
+        "调研报告"
+      ],
+      "marketplace_tags": [
+        "多文档总结",
+        "引文溯源",
+        "调研报告"
+      ],
+      "package_display_short_zh": "汇总多份PDF、Word、网页摘录和笔记，生成可编辑的Word调研报告，标明出处、页码和数字分歧。",
+      "package_file": "experts/evidence-report/evidence-report-1.0.0.zip",
+      "qa_guide": "tools/qa/evidence-report/README.md",
+      "icon_path": "tools/listing/assets/evidence-report.png",
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
+      "desktop_verified": false,
+      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "sha256": "5652b90fea3468edee36e768baee7d94a74c800387c4840a415f95916fdd7d70"
     }
   ]
 }

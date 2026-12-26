@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:04:33+08:00",
+  "updated_at": "2026-12-26T17:29:08+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -536,27 +536,27 @@
     {
       "slug": "lesson-plan-deck",
       "kind": "expert",
-      "display_name_zh": "教案转课件PPT",
-      "profession_zh": "教案转教学课件",
-      "version": "1.0.0",
-      "packaged_at": "2026-12-26T07:45:20+08:00",
-      "packaged_at_human": "2026-12-26 07:45",
-      "file": "experts/lesson-plan-deck/lesson-plan-deck-1.0.0.zip",
-      "size_bytes": 12800,
-      "size_human": "12.5 KB",
-      "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c",
-      "files_count": 8,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
+      "display_name_zh": "拍照、试卷和课件转互动答题",
+      "profession_zh": "拍照、试卷和课件转互动答题",
+      "version": "1.2.0",
+      "packaged_at": "2026-12-26T17:26:23+08:00",
+      "packaged_at_human": "2026-12-26 17:26",
+      "file": "experts/lesson-plan-deck/lesson-plan-deck-1.2.0.zip",
+      "size_bytes": 38701,
+      "size_human": "37.8 KB",
+      "sha256": "cecb030501988573bbeecb5398c8283ed6fe5ac4dd7ad0f8a733738aacb209d0",
+      "files_count": 14,
+      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "15-Education"
       },
       "release": {
         "account": "enterprise",
-        "version": "1.0.0",
-        "stage": "published",
+        "version": "1.2.0",
+        "stage": "not_submitted_not_published",
         "auto_submit": false,
-        "checked_on": "2026-12-26"
+        "published_version": "1.0.0"
       },
       "notes": {
         "guide": "tools/qa/lesson-plan-deck/README.md",
@@ -564,9 +564,10 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "published",
-          "listing_metadata": "backend_verified"
-        }
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "offline_qa": "共通过 63 项本地检查，覆盖教案制课件、从课件出题、从试卷还原原题、混合答案和识别复核。"
       }
     },
     {
@@ -609,17 +610,17 @@
     {
       "slug": "project-change-impact-reviewer",
       "kind": "expert",
-      "display_name_zh": "会议纪要转Excel待办清单",
-      "profession_zh": "会议纪要转Excel待办清单",
-      "version": "1.1.0",
-      "packaged_at": "2026-12-26T08:02:48+08:00",
-      "packaged_at_human": "2026-12-26 08:02",
-      "file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.1.0.zip",
-      "size_bytes": 26848,
-      "size_human": "26.2 KB",
-      "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563",
-      "files_count": 15,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
+      "display_name_zh": "会议录音转纪要和待办",
+      "profession_zh": "会议录音转纪要和待办",
+      "version": "1.2.1",
+      "packaged_at": "2026-12-26T17:16:09+08:00",
+      "packaged_at_human": "2026-12-26 17:16",
+      "file": "experts/project-change-impact-reviewer/project-change-impact-reviewer-1.2.1.zip",
+      "size_bytes": 40770,
+      "size_human": "39.8 KB",
+      "sha256": "e6e0bd7cdc64d39ba752f49f24640b643101f6b7ddae598ef2f650b01811f4d5",
+      "files_count": 20,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
       "platform": {
         "target": "WorkBuddy 开放平台 · 专家",
         "category_id": "10-ProjectQuality"
@@ -630,17 +631,53 @@
         "state": {
           "offline_qa": "passed",
           "workbuddy_desktop_qa": "not_run",
-          "marketplace": "published",
-          "listing_metadata": "backend_verified"
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
         },
-        "offline_qa": "36 项原项目依赖回归加 7 项会议测试，含公式式文本保真、冲突隔离、原文定位、不覆盖、日期和跟进表。"
+        "offline_qa": "共通过 66 项检查，包括原项目依赖 36 项、文字待办 7 项、新增转写与交付 23 项。另用普通话合成录音验证了本地转写和人名待核。"
       },
       "release": {
         "account": "enterprise",
-        "version": "1.1.0",
-        "stage": "published",
+        "version": "1.2.1",
+        "stage": "not_submitted_not_published",
         "auto_submit": false,
-        "checked_on": "2026-12-26"
+        "published_version": "1.1.0"
+      }
+    },
+    {
+      "slug": "evidence-report",
+      "kind": "expert",
+      "display_name_zh": "多文档汇总与调研报告生成",
+      "profession_zh": "多文档汇总与调研报告生成",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-26T17:24:23+08:00",
+      "packaged_at_human": "2026-12-26 17:24",
+      "file": "experts/evidence-report/evidence-report-1.0.0.zip",
+      "size_bytes": 59228,
+      "size_human": "57.8 KB",
+      "sha256": "5652b90fea3468edee36e768baee7d94a74c800387c4840a415f95916fdd7d70",
+      "files_count": 12,
+      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · 专家",
+        "category_id": "06-ContentCreative"
+      },
+      "release": {
+        "account": null,
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false
+      },
+      "notes": {
+        "guide": "tools/qa/evidence-report/README.md",
+        "listing": "tools/listing/evidence-report.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "offline_qa": "共通过 38 项本地检查，覆盖原文定位、引文核对、冲突数字和统计范围差异。"
       }
     }
   ],
@@ -648,7 +685,7 @@
     {
       "slug": "course-progress-companion",
       "kind": "skill",
-      "display_name_zh": "",
+      "display_name_zh": "课程进度助手",
       "profession_zh": "",
       "version": "0.2.17",
       "packaged_at": "2026-12-13T13:55:59+08:00",
@@ -1304,7 +1341,7 @@
       "size_human": "35.0 KB",
       "sha256": "d70f14cfa33fd5a6ae08ac86af564a1e2650f45f50bc8d90a327f2266127d28e",
       "files_count": 11,
-      "status": "个人版，已通过本地自测，桌面未测，审核中",
+      "status": "个人版，本地自测通过，WorkBuddy 桌面未测，审核中",
       "platform": {
         "target": "WorkBuddy 开放平台 · Skill",
         "category_id": ""
@@ -1325,6 +1362,78 @@
           "marketplace": "under_review",
           "listing_metadata": "backend_verified"
         }
+      }
+    },
+    {
+      "slug": "image-pdf-to-excel",
+      "kind": "skill",
+      "display_name_zh": "图片和PDF表格转Excel",
+      "profession_zh": "",
+      "version": "1.0.1",
+      "packaged_at": "2026-12-26T17:16:09+08:00",
+      "packaged_at_human": "2026-12-26 17:16",
+      "file": "skills/image-pdf-to-excel/image-pdf-to-excel-1.0.1.zip",
+      "size_bytes": 15197,
+      "size_human": "14.8 KB",
+      "sha256": "26b4c07a218e6049f8c60e92039ee43afff59fbecb3ca6a1297eba4337635b4e",
+      "files_count": 5,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "release": {
+        "account": null,
+        "version": "1.0.1",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false
+      },
+      "notes": {
+        "guide": "tools/qa/image-pdf-to-excel/README.md",
+        "listing": "tools/listing/image-pdf-to-excel.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "offline_qa": "共通过 29 项检查。包含两页文字 PDF、表头换序、编号保真和错误金额。另用截图及扫描件测试本机识别。"
+      }
+    },
+    {
+      "slug": "word-template-format",
+      "kind": "skill",
+      "display_name_zh": "Word自动排版与模板套用",
+      "profession_zh": "",
+      "version": "1.0.0",
+      "packaged_at": "2026-12-26T17:20:39+08:00",
+      "packaged_at_human": "2026-12-26 17:20",
+      "file": "skills/word-template-format/word-template-format-1.0.0.zip",
+      "size_bytes": 14444,
+      "size_human": "14.1 KB",
+      "sha256": "94f09ccfc3b339aec0f6248ec21041680f18938b94e16ba4b5833480667be900",
+      "files_count": 3,
+      "status": "本地自测通过，WorkBuddy 桌面未测，未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "release": {
+        "account": null,
+        "version": "1.0.0",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false
+      },
+      "notes": {
+        "guide": "tools/qa/word-template-format/README.md",
+        "listing": "tools/listing/word-template-format.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        },
+        "offline_qa": "共通过 41 项本地检查，含套版、原稿保护及跳过复杂内容。已渲染合成原稿、样稿和排版结果。"
       }
     }
   ],

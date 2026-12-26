@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>课堂互动答题</title>
+<style>
+:root{--ink:#123737;--teal:#006a5f;--soft:#d2f2d9;--brick:#a53724;--paper:#faf9f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:500 clamp(17px,1.5vw,28px)/1.5 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{min-height:100vh;background:var(--ink);max-width:69em;margin:auto;padding:2.2vh 3.5vw 3vh}
+header,footer,.row{display:flex;gap:1em;align-items:center;justify-content:space-between}
+header{margin-bottom:2vh;font-weight:700}header span{font-size:.88em;letter-spacing:.08em;color:var(--soft);white-space:nowrap}
+#title{font-size:1.1em}
+progress{display:block;width:100%;height:7px;background:#476665;appearance:none;border:0}
+progress::-webkit-progress-bar{background:#476665}
+progress::-webkit-progress-value{background:#abe8bb}
+progress::-moz-progress-bar{background:#abe8bb}
+article{background:var(--paper);color:var(--ink);padding:clamp(18px,3vw,48px);margin:2.8vh 0;border-radius:20px}
+#kind{color:var(--teal);font-weight:700}
+h1{font-size:clamp(25px,2.7vw,56px);line-height:1.4;margin:.45em 0 .9em;letter-spacing:.01em}
+#options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em}
+#options.long{grid-template-columns:1fr}
+textarea{width:100%;min-height:5em;resize:vertical;background:#fff;border:2px solid #adc6c0;padding:1em;font:inherit;color:var(--ink);border-radius:12px}textarea:focus{outline:3px solid var(--teal)}
+button{cursor:pointer;border:2px solid transparent;border-radius:12px;font:inherit;font-weight:700;background:var(--soft);color:var(--ink);padding:.6em 1.4em}
+button:focus-visible{outline:4px solid #e19527;outline-offset:3px}
+button:disabled{cursor:default}
+button:not(:disabled):hover{box-shadow:0 0 0 3px #5db7a4}
+#options button{display:flex;align-items:center;gap:.85em;padding:.85em;text-align:left;background:white;border-color:#cfdbd8;font-size:1.13em;overflow-wrap:anywhere}
+#options b{display:inline-grid;place-items:center;border-radius:50%;background:#edf3ee;flex:none;width:2.2em;height:2.2em;color:var(--teal)}
+#options button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}
+#options button.correct{color:var(--ink);background:var(--soft);border-color:var(--teal)}
+#options button.wrong{color:var(--brick);background:#ffe7dc;border-color:var(--brick)}
+#options button.correct b{background:var(--teal);color:white}
+#answer{border-top:1px solid #bccecc;margin-top:1em;padding-top:1em}
+#verdict{font-size:1.22em;color:var(--teal)}#verdict.missed{color:var(--brick)}
+#explain{font-size:1.1em;margin:.5em 0}#cite{color:#4e615c;font-size:.9em}
+footer{flex-wrap:wrap}#hint{color:var(--soft);font-size:.88em}#actions{display:flex;gap:.6em;flex-wrap:wrap}
+#actions button:disabled{background:#3a5a59;color:#d3dfdc}
+#actions button.secondary{background:transparent;border-color:#bbdccf;color:#e6ffef}
+[hidden]{display:none!important}
+@media(min-width:900px) and (max-aspect-ratio:3/1){article:has(#answer:not([hidden])){padding-block:1.25vw;margin:1.7vh 0}article:has(#answer:not([hidden])) #options button{padding-block:.6em}article:has(#answer:not([hidden])) h1{margin:.25em 0 .6em}}
+@media(max-width:780px){#options{grid-template-columns:1fr}#actions{width:100%}#actions button{flex:1;padding:.6em}.row{gap:.5em}header span{font-size:.75em}}
+</style>
+</head>
+<body>
+<main>
+<header><div id="title"></div><span>课堂互动　/　教师投屏</span></header>
+<progress id="progress" aria-label="本轮答题进度"></progress>
+<article aria-live="polite">
+<div class="row"><span id="kind"></span><b id="number"></b></div>
+<h1 id="question"></h1>
+<div id="options"></div>
+<section id="answer" hidden>
+<strong id="verdict"></strong><p id="explain"></p><div id="cite"></div>
+</section>
+<noscript>互动答题需要在允许 JavaScript 的浏览器中打开。也可以改用学生练习卷和教师讲评。</noscript>
+</article>
+<footer><div id="hint"></div><div id="actions"></div></footer>
+</main>
+<script type="application/json" id="quiz">{"title": "水的变化", "questions": [{"label": "7", "source": "电子题第 2 段 · 答案见电子题第 4 段", "page": 2, "explain": "冰吸热后融化成液态水。", "prompt": "冰块放在温暖的教室里，慢慢变成了什么？", "quote": "冰块放在温暖的教室里，慢慢变成了什么？", "choices": ["水", "石头", "沙子"], "multi": false, "answer": "A"}, {"label": "9", "source": "电子题第 6 段 · 答案见电子题第 10 段", "page": 6, "explain": "液态水变为水蒸气，衣服会变干，水洼也会变小。", "prompt": "多选。哪些现象与水的蒸发有关？", "quote": "多选。哪些现象与水的蒸发有关？", "choices": ["湿衣服晾干", "水结成冰", "地上的水洼变小"], "multi": true, "answer": "AC"}, {"label": "12", "source": "电子题第 12 段 · 答案见电子题第 13 段", "page": 12, "explain": "水蒸气遇到冷的杯壁，凝结成小水珠。", "prompt": "冷饮杯外壁出现小水珠。请说说水珠来自哪里。", "quote": "冷饮杯外壁出现小水珠。请说说水珠来自哪里。", "answer": "空气中的水蒸气。"}, {"label": "15", "source": "电子题第 15 段", "page": 15, "explain": "", "prompt": "哪种方法能让两杯同样多的水蒸发得更快？", "quote": "哪种方法能让两杯同样多的水蒸发得更快？", "choices": ["将其中一杯倒入宽口盘", "给其中一杯盖上盖子"], "multi": false, "answer": null}]}</script>
+<script>
+"use strict";
+const {title,questions,student=false}=JSON.parse(document.getElementById("quiz").textContent);
+const el=id=>document.getElementById(id);
+const letters="ABCDEFGH", all=questions.map((_,i)=>i);
+let round, i, miss, selected, mode, pending;
+const label=n=>questions[n].label||String(n+1);
+el("title").textContent=document.title=title;
+if(student)document.querySelector("header span").textContent="学生自练　/　不含答案";
+else if(questions.some(q=>q.label))document.querySelector("header span").textContent="原题练习　/　离线答题";
+function button(parent,label,onClick,secondary=false) {
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=label;
+  b.onclick=onClick;
+  if (secondary) b.className="secondary";
+  el(parent).appendChild(b);
+  return b;
+}
+function start(ids) {
+  round=ids.slice(); i=0; miss=[]; pending=[]; ask();
+}
+function ask(){
+  const q=questions[round[i]];
+  mode="asking"; selected="";
+  el("progress").max=round.length; el("progress").value=i;
+  el("number").textContent=(i+1)+" / "+round.length;
+  const kind=!q.choices?"简答":q.multi?"多选":"正确|错误"===q.choices.join("|")?"判断":"单选";
+  el("kind").textContent="第 "+label(round[i])+" 题　·　"+kind+(q.answer?"":"　·　仅练习，不计分");
+  el("question").textContent=q.prompt;
+  el("options").replaceChildren();el("actions").replaceChildren();
+  el("answer").hidden=true;
+  el("options").classList.toggle("long",!!q.choices?.some(x=>x.length>22));
+  if(q.choices){
+    q.choices.forEach((s,k)=>{
+      const b=button("options","",()=>choose(k));
+      const badge=document.createElement("b");badge.textContent=letters[k];
+      b.append(badge,document.createTextNode(s));b.setAttribute("aria-pressed","false");
+    });
+    el("hint").textContent=q.multi?"可选择多项，再点一次取消，按回车确认":"点击或按字母选择，按回车确认";
+    button("actions",q.answer?"确认答案":"记录选择",reveal).disabled=true;
+  }else{
+    el("hint").textContent=q.answer?"先独立作答，讲评后对照要点自评":"先在纸上作答，稍后和老师核对";
+    if(q.label){
+      el("options").classList.add("long");
+      const area=document.createElement("textarea");
+      area.placeholder="在这里写下思路，也可在纸上作答。不填姓名和学号。";
+      area.maxLength=500;
+      area.setAttribute("aria-label","本题作答");
+      el("options").appendChild(area);
+      el("hint").textContent="仅本地显示，离开本题后清空";
+    }
+    button("actions",q.answer?"查看讲评":"完成作答",reveal);
+  }
+  window.scrollTo(0,0);
+}
+function choose(k){
+  if(mode!=="asking" || !el("options").children[k]) return;
+  const letter=letters[k];
+  selected=questions[round[i]].multi
+    ?(selected.includes(letter)?selected.replace(letter,""):[...selected,letter].sort().join(""))
+    :letter;
+  [...el("options").children].forEach((b,n)=>b.setAttribute("aria-pressed",String(selected.includes(letters[n]))));
+  el("actions").firstChild.disabled=!selected;
+}
+function reveal(){
+  const q=questions[round[i]];
+  if(mode!=="asking" || (q.choices && !selected)) return;
+  mode="review";
+  const area=el("options").querySelector("textarea");
+  if(area)area.readOnly=true;
+  el("actions").replaceChildren();
+  el("answer").hidden=false;
+  el("verdict").classList.toggle("missed",Boolean(q.answer && q.choices && selected!==q.answer));
+  el("explain").textContent=q.explain||"";
+  el("cite").textContent=student?"":(q.source||("原课件第 "+q.page+" 页"))+"　「"+q.quote+"」";
+  if(!q.answer){
+    [...el("options").children].forEach(b=>b.disabled=true);
+    el("verdict").textContent=(selected?"已选 "+selected+"。":"")+(student?"自练版不提供答案，本题不计分。":"原卷未附参考答案，本题不计分。");
+    el("hint").textContent="请保留自己的作答，稍后核对";
+    button("actions",i+1===round.length?"查看结果":"下一题",()=>advance(null));
+  }else if(q.choices){
+    const correct=selected===q.answer;
+    [...el("options").children].forEach((b,k)=>{
+      b.disabled=true;
+      if(q.answer.includes(letters[k])) b.className="correct";
+      else if(selected.includes(letters[k])) b.className="wrong";
+    });
+    el("verdict").textContent=correct?"答对了！　"+q.answer:"你选了 "+selected+"，正确选项是 "+q.answer;
+    el("hint").textContent="说说理由，再继续";
+    button("actions",i+1===round.length?"查看结果":"下一题",()=>advance(correct));
+  }else{
+    el("verdict").textContent="参考要点　"+q.answer;
+    el("hint").textContent="根据要点判断，表达不同也可以";
+    button("actions","需要再练",()=>advance(false),true);
+    button("actions","已经掌握",()=>advance(true));
+  }
+  el("actions").scrollIntoView({block:"nearest"});
+}
+function advance(correct){
+  if(mode!=="review")return;
+  if(correct===null) pending.push(label(round[i])+(selected?"（"+selected+"）":""));
+  else if(!correct) miss.push(round[i]);
+  i++;
+  if(i<round.length) return ask();
+  mode="done";
+  el("progress").value=round.length;
+  el("kind").textContent="本轮完成";
+  el("number").textContent="";
+  const graded=round.length-pending.length;
+  el("question").textContent=graded?"已掌握 "+(graded-miss.length)+" / "+graded+" 题":"已练习 "+round.length+" 题，等待核对";
+  if(pending.length) el("number").textContent=pending.length+" 题未计分";
+  el("options").replaceChildren();el("answer").hidden=true;
+  if(pending.length){
+    el("verdict").textContent="待核对的原题";
+    el("verdict").classList.remove("missed");
+    el("explain").textContent=pending.join("、");
+    el("cite").textContent="选择只保留在本轮页面，刷新或重练后清空。";
+    el("answer").hidden=false;
+  }
+  el("hint").textContent=miss.length?"建议重练第 "+miss.map(label).join("、")+" 题":pending.length?"未附答案的题不计入掌握数":"本轮题目全部掌握了！";
+  el("actions").replaceChildren();
+  button("actions","全部重来",()=>start(all),!!miss.length);
+  if(miss.length) button("actions","只练错题",()=>start(miss));
+  window.scrollTo(0,0);
+}
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="TEXTAREA" || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(mode==="asking" && /^[a-hA-H1-8]$/.test(e.key)){
+    e.preventDefault();choose(/^[1-8]$/.test(e.key)?Number(e.key)-1:letters.indexOf(e.key.toUpperCase()));
+  }else if(e.key==="Enter" && mode==="asking"){
+    e.preventDefault();reveal();
+  }else if(e.key==="Enter" && mode==="review" && el("actions").children.length===1){
+    e.preventDefault();el("actions").firstChild.click();
+  }
+});
+start(all);
+</script>
+
+<script>
+(function(){
+ const out={scenario:new URLSearchParams(location.search).get('s')||'teacher', steps:[]};
+ const el=id=>document.getElementById(id);
+ const snap=(tag)=>out.steps.push({tag, kind:el('kind').textContent, number:el('number').textContent, question:el('question').textContent, options:[...el('options').children].map(b=>b.textContent), pressed:[...el('options').children].map(b=>b.getAttribute('aria-pressed')), classes:[...el('options').children].map(b=>b.className), disabled:[...el('options').children].map(b=>b.disabled), verdict:el('verdict').textContent, missedClass:el('verdict').className, explain:el('explain').textContent, cite:el('cite').textContent, hint:el('hint').textContent, actions:[...el('actions').children].map(b=>b.textContent), answerHidden:el('answer').hidden});
+ const opt=k=>el('options').children[k].click();
+ const act=(t)=>{const b=[...el('actions').children].find(x=>x.textContent.includes(t)); if(!b) throw new Error('no action '+t+' in '+[...el('actions').children].map(x=>x.textContent)); b.click();};
+ const quiz=JSON.parse(el('quiz').textContent);
+ out.quiz_keys=Object.keys(quiz); out.question_keys=quiz.questions.map(q=>Object.keys(q));
+ try{
+ const s=out.scenario;
+   snap('q1');
+   opt(0); snap('q7_selected'); act('确认答案'); snap('q7_reveal'); act('下一题');
+   opt(0); opt(2); snap('q9_selected'); act('确认答案'); snap('q9_reveal'); act('下一题');
+   snap('q12_ask'); act('查看讲评'); snap('q12_reveal'); act('已经掌握');
+   snap('q15_ask');
+   opt(s==='teacherB'?1:0); snap('q15_selected'); act('记录选择'); snap('q15_reveal'); act('查看结果'); snap('final');
+ }catch(e){out.error=String(e);}
+ const pre=document.createElement('pre'); pre.id='TEST_RESULT'; pre.textContent=JSON.stringify(out); document.body.appendChild(pre);
+})();
+</script>
+
+</body>
+</html>

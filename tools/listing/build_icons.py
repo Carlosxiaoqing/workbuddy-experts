@@ -11,6 +11,9 @@ COLORS={
  "lesson-plan-deck":((22,54,72),(35,137,107),"slides"),
  "pptx-text-restyle":((46,31,71),(132,78,144),"slides"),
  "excel-merge-review":((12,52,63),(27,135,113),"csv"),
+ "image-pdf-to-excel":((22,43,77),(14,131,123),"scan_table"),
+ "evidence-report":((21,44,66),(17,122,131),"evidence"),
+ "word-template-format":((32,49,100),(48,102,188),"typeset"),
  "rename-plan-preflight":((32,48,85),(100,125,188),"rename"),
  "pptx-handoff-check":((77,41,61),(180,112,116),"slides"),
  "meeting-action-proof":((40,66,61),(84,155,132),"meeting"),
@@ -94,6 +97,46 @@ def write(key,bg,mid,mode):
         for y in (170,189,208,227):
             xy(247,y,267,y+10,3,mid)
         xy(247,267,269,302,5,ink);check(352,350)
+    elif mode=="evidence":
+        xy(148,103,385,373,25,mid)
+        xy(112,132,350,400,25,paper)
+        for y,w in ((176,126),(215,168),(253,105),(294,156),(333,92)):
+            xy(149,y,149+w,y+12,6,mid)
+        line(345,328,408,396,17,spark)
+        point(310,293,74,bg);point(310,293,61,pale)
+        for x in (277,313):
+            xy(x,265,x+27,295,5,mid)
+            line(x+21,286,x+7,315,6,mid)
+    elif mode=="typeset":
+        xy(124,102,388,410,26,paper)
+        xy(155,141,357,220,12,mid)
+        for x in (191,240,289):
+            line(x,170,x+31,170,5,paper);line(x+15,170,x+15,196,5,paper)
+        for y,w in ((255,167),(285,116),(315,119),(345,91)):
+            xy(159,y,159+w,y+10,5,mid)
+        xy(302,270,359,399,9,spark)
+        for y in range(290,390,18):
+            line(303,y,325 if y%36==2 else 315,y,3,ink)
+    elif mode=="scan_table":
+        # A grid inside a crop frame with a single highlighted cell to review.
+        for x,dx in ((90,1),(422,-1)):
+            for y,dy in ((110,1),(402,-1)):
+                line(x,y,x+dx*52,y,9,spark)
+                line(x,y,x,y+dy*52,9,spark)
+        xy(121,144,391,368,16,paper)
+        xy(121,144,391,198,14,mid)
+        xy(121,181,391,198,0,mid)
+        xy(278,257,385,305,3,spark)
+        for y in (253,309):
+            line(127,y,384,y,3,mid)
+        for x in (188,273):
+            line(x,199,x,362,3,mid)
+        for x in (142,210,297):
+            xy(x,166,x+31,176,5,paper)
+        for y in (222,278,334):
+            xy(141,y,166,y+7,3,ink)
+            xy(206,y,254,y+7,3,ink)
+            xy(297,y,366,y+7,3,ink)
     elif mode=="csv":
         xy(113,134,385,374,23,ink);xy(102,123,376,360,21,paper)
         xy(102,123,376,181,19,pale)

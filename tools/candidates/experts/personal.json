@@ -1,0 +1,92 @@
+{
+ "requirement-companion": [
+   "daily-dependency-plan", "项目任务依赖与今日计划", "Daily Task Dependency Plan",
+   "把项目待办、前置关系和预计耗时排成今日计划，按可用时间选任务，标出阻塞、循环依赖和剩余工时。",
+   "Turn tasks, dependencies and effort estimates into a time-limited daily plan. Flag missing or cyclic prerequisites.",
+   ["任务排期","前置依赖","每日计划"],["Task scheduling","Dependencies","Daily plan"],
+   ["项目待办","任务优先级","今日清单","计划排期","依赖梳理","工时估算"],
+   ["按三小时可用时间演示任务排期，告诉我先做哪一件。","我今天有90分钟。按这些任务的前置条件和预计用时，排出能做的工作。","核对这份项目待办有没有循环依赖，把做不了的原因列在旁边。"],
+   ["Plan a three-hour sample day and show the first task.","Fit my tasks into 90 minutes while respecting their prerequisites.","Check my tasks for cyclic prerequisites and explain blockers."],
+   "先把用户的已确认任务整理为任务数组。每条含 id、name、minutes（正整数）、after（前置 id 数组）、done（布尔值）。使用 budget 表示本日可用分钟数，数组先后表示用户优先顺序。不可自行推断任务已完成。排程优先安排当前就绪的任务，前置任务排入后才能安排后续。识别缺失依赖和环后须先核实。结果只是假定按计划完成的顺序，不自动调整项目日期。","今日任务计划.html"
+ ],
+ "supplier-quote-reviewer": [
+   "purchase-tier-calculator", "采购阶梯价与起订量试算", "Purchase Tier Calculator",
+   "按需求数量、供应商阶梯单价、整箱规格和运费试算采购方案，比较起订量、多买成本和实际到货总价。",
+   "Compare supplier tiers, carton sizes and shipping under multiple demand scenarios. Show required purchases and surplus.",
+   ["阶梯报价","采购试算","起订量"],["Tiered pricing","Procurement","Minimum order"],
+   ["采购比价","整箱采购","运费核算","阶梯价格","批量采购","报价单"],
+   ["演示买80件或120件时，两家整箱报价谁更省。","按我的报价单比较按箱采购和跨阶梯购买，算上运费和多买件数。","按这三个需求数量分别试算，列出多买反而便宜的情形。"],
+   ["Compare two suppliers for 80 and 120 units.","Compare full-carton purchases with higher price tiers, including shipping and surplus.","Show which quantities could cost less when ordering more units."],
+   "先确认同规格、同计量单位、同税费口径、人民币，且所有阶梯均为全量单价，不支持累进价。demand 是多个正整数需求量，quotes 为供应商数组。每项含 vendor、minimum（最小起订件数）、pack（每箱件数）、shipping（固定运费的金额字符串）、tiers（从 1 件开始的 [门槛件数,含税单价字符串] 数组）。只比较真实采购开支，不预设多余库存的价值。未确认的交期、库存或可否超购须单列。只试算，不下单。","采购试算.csv"
+ ],
+ "markdown-link-handoff":[
+   "markdown-knowledge-map","Markdown文档关系图","Markdown Knowledge Map",
+   "把多份Markdown笔记生成可点击的关系图，找出孤立文档、引用最多的页面和每篇笔记的反向链接。",
+   "Map links across selected Markdown notes. Explore incoming references, isolated notes and popular pages offline.",
+   ["笔记整理","反向链接","关系图"],["Knowledge map","Backlinks","Graph"],
+   ["知识库整理","Markdown引用","笔记关系图","文档导航","双向链接"],
+   ["用示例笔记演示反向链接，帮我找出没人引用的资料。","从这些Markdown资料生成可点击的关系图，标出孤立笔记。","按被引用次数排列我选的文档，让我知道哪些值得优先更新。"],
+   ["Map the sample notes and find unreferenced documents.","Create a clickable map of my Markdown notes and flag isolated pages.","Rank these documents by incoming references to guide my updates."],
+   "将用户指定的 Markdown 文件以 files 数组传入，每项是本地绝对路径，仅读取所选文件。按文档文件名构图，只计算独立行文中常见的行内相对 Markdown 链接，忽略外链、图片、代码块、引用式链接和未选文件。文件名相同需先在副本中区分。关系图展示选定集合内的直接关系，零引用不代表可删除。","笔记关系图.html"
+ ],
+ "duplex-scan-assembler":[
+   "folded-booklet-pdf","PDF小册子双面拼版","Folded PDF Booklet",
+   "把按阅读顺序排列的PDF重排成双面打印小册子，一张纸放四页，补齐空白页，附折页和装订对照表。",
+   "Impose a reading-order PDF onto double-sided A4 sheets for a folded booklet. Pad blank pages and include a print map.",
+   ["小册子","双面打印","PDF拼版"],["Booklet","Duplex print","PDF imposition"],
+   ["PDF打印","骑马订","A4拼版","折页打印","手册排版"],
+   ["用六页示范资料生成两张纸的小册子，附正反面页码。","将我的讲义做成A4横向双面打印的小册子，保留原PDF。","做一本左侧装订的活动手册，列出补了几页空白及打印设置。"],
+   ["Impose a six-page sample onto two sheets with side-by-side page numbers.","Format my handout for duplex A4 booklet printing without changing the original.","Prepare a left-bound booklet and report padding and printing options."],
+   "需要本机 pypdf 7.4.2 或更新兼容版。pdf 是用户指定的本地 PDF 绝对路径，输入须已按阅读顺序排好。仅处理可信、未加密、无交互内容、未旋转、裁切框与页面相同的普通文档。生成 A4 横版、左侧装订、从外到内套叠的拼版。附拼版页码 CSV。请用户先试印一张，双面短边翻转，禁用打印机内置小册子及多合一功能。需要右装订、出血、爬移补偿或分册时停止并说明。","小册子拼版.pdf"
+ ],
+ "csv-list-reconciliation":[
+   "installment-payment-check","订单分笔收款与欠款核对","Installment Reconciliation",
+   "把订单应收和多笔到账、退款记录按订单号归集，算清未收、已结和多收金额，生成逐单核销明细表。",
+   "Group multiple payments and refunds per order. Show outstanding balances, overpayments and unmatched records in a CSV ledger.",
+   ["分笔收款","应收账款","核销明细"],["Split payments","Receivables","Ledger"],
+   ["订单对账","欠款清单","收款流水","退款核对","分次付款","应收余额"],
+   ["演示分两次收款后又退款的订单，列出尚未收到的金额。","把订单应收和收款流水按编号核销，找出未结清和多收的订单。","这份收款记录里有退款，按原订单归集，单列没有订单的流水。"],
+   ["Show a split payment followed by a refund and the remaining balance.","Reconcile my receivables and payments. Flag unpaid and overpaid orders.","Group refunds by order and separate orphan transactions."],
+   "仅处理人民币同一统计截止日、已入账的流水。orders 数组每项含 id（原订单号字符串）和 due（正数金额字符串）。payments 数组每项含 id（唯一流水号字符串）、order（订单号字符串）、amount（到账为正、退款为负的金额字符串）。保留前导零。缺币种、负号不明或作废状态不明时先核实。结果是复核草表，不自动记账或催收。","核销明细.csv"
+ ],
+ "decision-brief-deck":[
+   "store-target-dashboard","门店销售目标进度看板","Store Target Dashboard",
+   "输入门店销售目标、实际销售额和营业天数，生成进度看板，列出各店目标差额和剩余日均所需销售额。",
+   "Compare store sales against targets and elapsed trading days. Calculate remaining daily revenue needed per store.",
+   ["销售目标","经营看板","达成率"],["Sales targets","Dashboard","Attainment"],
+   ["销售进度","门店排名","目标完成率","销售差额","日均销售额"],
+   ["用示例门店演示月度目标看板，看哪家店最需要追赶。","按门店本月目标、已完成销售额和剩余营业日，算每天还需卖多少。","把这几家店的完成率和时间进度放在一起，营业期结束的店单独标明。"],
+   ["Find the stores that lag their targets in the demo.","Calculate daily sales required over each store’s remaining trading days.","Compare target attainment to elapsed trading days and flag closed periods."],
+   "用户确认统一的人民币净销售口径和统计期后，按 stores 数组整理，每项包含 name、target（目标金额字符串）、sales（累计金额字符串）、days（计划营业日正整数）、elapsed（已完成营业日整数，含零）。负销售、统计期不同、缺目标时暂停。按时间匀速参考，不能当作预测或员工绩效结论。","销售进度.html"
+ ],
+ "office-handoff-auditor":[
+   "handoff-receipt-check","文件交付清单与收件核验","File Handoff Receipts",
+   "交付前生成文件清单和校验值，收件后逐一核对内容，找出缺失、变动和多出的文件，保留双份原件。",
+   "Create a file manifest before delivery. Verify a received copy later and identify missing, changed or unexpected files.",
+   ["交付清单","收件核验","文件校验"],["Manifest","Receipt","Integrity check"],
+   ["文件对比","收件检查","附件清点","文件指纹","交付验收"],
+   ["演示一批文件在传输后少了一份、改了一份，帮我核对。","按选中的文件生成交付清单和校验值，不复制源文件。","根据发件人给的清单核对我收到的这几份文件，标出变动和缺失。"],
+   ["Run a demo with missing and changed documents.","Create a delivery manifest without copying my files.","Compare these received files with the sender’s manifest and flag differences."],
+   "只处理用户点名的本地文件绝对路径 files 数组，禁止自动扫目录。可选字段 manifest 为已核实来源的清单 JSON 绝对路径。首次不传时生成交付清单和校验说明。收件时传入原清单，按文件名和 SHA-256 比较，不输出绝对路径。不同目录同名文件需用户先分批。清单包含文件名和校验值，转发前确认可披露范围。此核验不能证明发件人身份。","收件核对.csv"
+ ],
+ "project-change-impact-reviewer":[
+   "meeting-calendar-export","会议待办转日历提醒","Meeting Calendar Reminders",
+   "从会议纪要中整理本人已确认的任务和截止日，生成可导入日历的全天提醒文件，未定日期单独列出。",
+   "Turn confirmed meeting actions into an all-day reminder calendar. List unresolved dates separately for follow-up.",
+   ["日历导入","待办提醒","会议跟进"],["Calendar","Reminders","Follow-up"],
+   ["会议纪要","日程安排","截止日期","ICS日历","行动清单"],
+   ["用模拟会议记录演示，把我的到期事项做成日历文件。","把我确认负责的三件事按截止日期生成日历提醒，别发通知。","先从这份纪要核对我的待办，日期没定的留在待确认表。"],
+   ["Create a calendar from sample meeting actions.","Export three confirmed deadlines as reminders without sending notifications.","Check my assignments in these notes and keep unresolved dates out of the calendar."],
+   "只根据用户提供的文字纪要或转写稿整理任务。每项先让用户确认本人负责、标题及当地截止日期。tasks 数组每项有 id、title、date（YYYY-MM-DD，未明确时空字符串）、confirmed（布尔值）。禁止自行确定相对日期或把讨论当承诺。生成全天 ICS 和待核 CSV，提醒设置为全天事件开始前 15 小时，即前一天上午 9 点，具体表现取决于接收日历。不操作实际日历、不导入或发送邀请。重复导入可能重复提醒。","本人提醒.ics"
+ ],
+ "evidence-report":[
+   "citation-study-cards","文献摘录转复习卡片","Source-Based Study Cards",
+   "把文献段落、读书笔记和带页码的摘录做成可翻面复习卡，查看原文出处，标出没记住的内容单独重练。",
+   "Create study cards from excerpts and source locations. Reveal answers, inspect citations and retry missed cards offline.",
+   ["读书笔记","复习卡片","背诵练习"],["Notes","Study cards","Recall"],
+   ["文献整理","记忆卡片","翻面练习","引文复习","读书卡片"],
+   ["用示例资料做复习卡，先显示问题，翻面后再看原句和出处。","把这些带页码的读书摘录按一张卡一个知识点整理，做成离线复习网页。","根据论文笔记做文献复习卡，支持只练没记住的内容。"],
+   ["Create sample flashcards with hidden answers and citations.","Turn these page-numbered excerpts into offline study cards, one fact at a time.","Let me retry missed study cards from these paper notes."],
+   "按用户给出的文献原文、章节或笔记整理 cards 数组。每项含 question（自行拟问）、quote（逐字原句）、source（来源名）、location（页码或原段号）。答案直接使用原句，不编造结论。每条先回查对应原文，不能定位的片段单列待核。网页保存在本机，题目和答案都在网页文件里，仅用于本人复习。刷新后清空进度。","复习卡片.html"
+ ]
+}

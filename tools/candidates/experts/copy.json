@@ -1,0 +1,208 @@
+{
+  "enterprise": {
+    "xhs-tool-promoter": [
+      "Product Notes and Cover Design",
+      "Create original promotional notes, headlines and covers from product documentation and genuine screenshots. Review before publishing.",
+      [
+        "Product notes",
+        "Tool promotion",
+        "Cover design"
+      ],
+      [
+        "工具推广",
+        "小工具文案",
+        "种草笔记",
+        "封面设计",
+        "产品卖点"
+      ],
+      [
+        "工具推广笔记与封面制作",
+        "根据工具说明、技能包和真实截图，提炼可核实的产品卖点，生成推广笔记、标题和封面，发布前由你确认。",
+        [
+          "推广笔记",
+          "产品推广",
+          "封面制作"
+        ]
+      ]
+    ],
+    "ashare-daily-recap": [
+      "A-Share Market and Sector Recap",
+      "Review published A-share daily and weekly summaries. Check data dates, market sentiment, daily limit streaks and sector trends.",
+      [
+        "Market recap",
+        "Sector analysis",
+        "Limit-up streaks"
+      ],
+      [
+        "A股复盘",
+        "交易日回顾",
+        "市场情绪",
+        "板块强弱",
+        "周报解读"
+      ]
+    ],
+    "requirement-companion": [
+      "Project Task Planning",
+      "Turn requirements and progress notes into a task list, identify blockers and flag details to confirm.",
+      [
+        "Requirements",
+        "Task breakdown",
+        "Project progress"
+      ],
+      [
+        "项目待办",
+        "需求拆解",
+        "进度跟踪",
+        "任务清单",
+        "项目计划"
+      ]
+    ],
+    "xhs-review-planner": [
+      "Creator Note Planning and Review",
+      "Review published notes and account metrics. Identify promising themes, plan new posts and draft an original follow-up.",
+      [
+        "Account analysis",
+        "Content planning",
+        "Topic ideas"
+      ],
+      [
+        "笔记复盘",
+        "账号分析",
+        "笔记选题",
+        "内容运营",
+        "原创笔记"
+      ],
+      [
+        "种草笔记选题与账号复盘",
+        "用已有笔记和账号数据复盘内容表现，找出值得继续写的主题，给出下一篇选题和原创笔记草稿。",
+        [
+          "账号分析",
+          "内容运营",
+          "笔记选题"
+        ]
+      ]
+    ],
+    "supplier-quote-reviewer": [
+      "Supplier Quote Comparison",
+      "Compare supplier quotations or revisions on a consistent tax and delivery basis. Flag changes, missing items and incompatible terms.",
+      [
+        "Supplier comparison",
+        "Quote checks",
+        "Purchase costs"
+      ],
+      [
+        "供应商报价",
+        "采购比价",
+        "报价复核",
+        "含税到货价",
+        "报价版本对比"
+      ]
+    ],
+    "douyin-account-recut-coach": [
+      "Douyin Video Review and Editing",
+      "Review a verified Douyin account snapshot. Explain video performance, propose specific edits and suggest a follow-up test.",
+      [
+        "Douyin metrics",
+        "Video review",
+        "Editing advice"
+      ],
+      [
+        "短视频剪辑",
+        "视频复盘",
+        "账号数据",
+        "开头优化",
+        "剪辑建议"
+      ],
+      [
+        "抖音数据复盘与剪辑建议",
+        "用已确认的抖音账号数据和作品记录，逐条核对视频表现，给出下一条短视频的改剪建议和复测方法。",
+        [
+          "抖音运营",
+          "短视频复盘",
+          "视频剪辑建议"
+        ]
+      ]
+    ],
+    "markdown-link-handoff": [
+      "Markdown Link and Image Check",
+      "Check local Markdown links, image paths and heading anchors. Report broken or unverified references by section.",
+      [
+        "Link checks",
+        "Missing images",
+        "Heading anchors"
+      ],
+      [
+        "Markdown链接",
+        "图片路径",
+        "本地链接检查",
+        "失效链接",
+        "标题锚点"
+      ]
+    ],
+    "duplex-scan-assembler": [
+      "Duplex PDF Scan Merge",
+      "Interleave separate front and back PDF scans in reading order. Keep blank pages and originals and provide a source page map.",
+      [
+        "Scan merging",
+        "Page sorting",
+        "PDF assembly"
+      ],
+      [
+        "扫描PDF合并",
+        "双面扫描",
+        "正反面合并",
+        "PDF页码排序",
+        "扫描件装订"
+      ]
+    ],
+    "csv-list-reconciliation": [
+      "Order and List Reconciliation",
+      "Compare two CSV files by ID. Trace missing orders, duplicates and amount differences to rows in each source.",
+      [
+        "Order reconciliation",
+        "List comparison",
+        "Missing orders"
+      ],
+      [
+        "CSV对账",
+        "两表核对",
+        "漏单查询",
+        "金额差异",
+        "重复订单"
+      ]
+    ],
+    "decision-brief-deck": [
+      "Business and Project Slides",
+      "Build editable PowerPoint charts from two periods of store sales, flag declines or turn a project brief into review slides.",
+      [
+        "Business analysis",
+        "Store sales",
+        "PowerPoint"
+      ],
+      [
+        "经营复盘PPT",
+        "项目评审",
+        "销售分析",
+        "门店对比",
+        "可编辑图表"
+      ]
+    ],
+    "office-handoff-auditor": [
+      "File Check Before Sharing",
+      "Locate missing ZIP items, hidden spreadsheet rows, document revisions, slide notes and PDF attachments. Get a checklist of findings.",
+      [
+        "Sharing checks",
+        "Hidden content",
+        "Missing files"
+      ],
+      [
+        "附件漏发",
+        "隐藏工作表",
+        "Word修订",
+        "PPT备注",
+        "PDF附件",
+        "压缩包核对"
+      ]
+    ]
+  }
+}

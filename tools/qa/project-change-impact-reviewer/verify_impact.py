@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 SLUG="project-change-impact-reviewer"
 ROOT=Path(__file__).resolve().parents[3]
-ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.1.0.zip")
+ZIP=ROOT/"experts"/SLUG/(SLUG+"-1.2.1.zip")
 SK="skills/change-impact-core/"
 
 
@@ -36,7 +36,9 @@ class Shipping(unittest.TestCase):
                       "README.md",SK+"SKILL.md",SK+"scripts/check_impact.py",SK+"references/schema.md",SK+"references/demo-plan.json")}
             expected.update(SLUG+"/skills/meeting-action-proof/"+p for p in (
                 "SKILL.md","scripts/check.py","scripts/board.py","references/demo.csv",
-                "references/fields.md","references/demo.md","references/requirements.txt"))
+                "references/fields.md","references/demo.md","references/requirements.txt",
+                "scripts/recording.py","references/recording.md","references/sample.srt",
+                "references/sample.json","references/review.html"))
             if z.testzip() is not None or set(z.namelist())!=expected or len(z.namelist())!=len(expected):raise AssertionError("Wrong archive content")
             for f in z.infolist():
                 p=PurePosixPath(f.filename)
@@ -345,6 +347,181 @@ class Shipping(unittest.TestCase):
         self.tracker("--notes",r/"demo.md","--draft",r/"demo.csv","--as-of","2026-02-30",fail=True)
         self.assertFalse((self.d/"跟进 表.xlsx").exists())
 
+
+    def audio(self, *args, fail=False, env=None):
+        script=self.pkg/"skills/meeting-action-proof/scripts/recording.py"
+        p=subprocess.run([sys.executable,"-IB",script,*args], capture_output=True,
+                         cwd=self.d,timeout=20,text=True,env=env)
+        self.assertNotIn("Traceback",p.stderr)
+        self.assertEqual(p.returncode,2 if fail else 0,p.stderr)
+        if fail:
+            self.assertFalse(self.out.exists())
+            return p.stderr
+        return json.loads(p.stdout)
+
+    def ingest(self,text=None,ext=".srt",fail=False):
+        src=self.d/("会 议"+ext)
+        src.write_text(text or "1\n00:00:01,560 --> 00:00:04,240\n方宁负责测试，周五之前。", encoding="utf-8")
+        dst=self.d/"转写.json"
+        self.audio("prepare","--source",src,"--out",dst,fail=fail)
+        self.assertEqual(dst.is_file(), not fail)
+        return dst
+
+    def review(self,t,draft,*extra,fail=False):
+        return self.audio("deliver","--transcript",t,"--draft",self.data(draft),
+                          "--output-dir",self.out,*extra,fail=fail)
+
+    def report(self):
+        return (self.out/"会议纪要.html").read_text(encoding="utf-8")
+
+    def tasks(self):
+        from openpyxl import load_workbook
+        return load_workbook(self.out/"待办核对.xlsx").worksheets
+
+    def test_44_recording_demo(self):
+        result=self.audio("deliver","--demo","--output-dir",self.out)
+        self.assertEqual(result,{"groups":{"决定":1,"讨论":1,"行动":2,"待确认":1},"xlsx":True})
+        self.assertEqual({p.name for p in self.out.iterdir()},{"会议纪要.html","待办核对.xlsx"})
+        act,proof=self.tasks()
+        self.assertEqual(act.max_row,5)
+        self.assertEqual(act.auto_filter.ref,"A3:K5")
+        self.assertEqual([act[c+"4"].value for c in "CDEFJK"],
+                         ["待确认","待确认","待人工核对","未确认","方宁","下周三"])
+        self.assertEqual(act["J5"].value,"待核实")
+        self.assertEqual(proof["B4"].value,"2")
+        self.assertIn(act["I4"].value,self.report())
+        self.assertNotIn("直播",str(list(act.values)))
+
+    def test_45_multiline_srt(self):
+        path=self.ingest("\ufeff12\r\n00:00:01,090 --> 00:00:05,700\r\n小组开会\r\n讨论测试。")
+        self.assertEqual(json.loads(path.read_bytes())["segments"],
+            [{"id":1,"start":"00:00:01.090","end":"00:00:05.700","text":"小组开会 讨论测试。"}])
+
+    def test_46_webvtt_and_no_actions(self):
+        path=self.ingest("WEBVTT\n\nNOTE internal\n\nx1\n00:02.003 --> 00:04.500 align:start\n讨论上月进展。",".vtt")
+        self.assertEqual(json.loads(path.read_bytes())["segments"][0]["start"],"00:00:02.003")
+        result=self.review(path,[dict(kind="讨论",at=1,text="讨论上月进展")])
+        self.assertFalse(result["xlsx"])
+        self.assertNotIn("internal",self.report())
+        self.assertFalse((self.out/"待办核对.xlsx").exists())
+
+    def test_47_missing_time_rejected(self):
+        self.ingest("只有文字没有时间",fail=True)
+
+    def test_48_end_before_start(self):
+        self.ingest("00:00:02,100 --> 00:00:01,010\n错误时间",fail=True)
+
+    def test_49_reverse_order(self):
+        self.ingest("00:00:02,100 --> 00:00:04,010\n先\n\n00:00:01,900 --> 00:00:03,010\n后",fail=True)
+
+    def test_50_missing_cue_separator(self):
+        self.ingest("00:00:01,200 --> 00:00:03,010\n先\n00:00:03,030 --> 00:00:04,080\n后",fail=True)
+
+    def test_51_time_limit(self):
+        self.ingest("04:00:01,200 --> 04:00:03,010\n超长",fail=True)
+
+    def test_52_source_must_be_local_regular_file(self):
+        src=self.d/"symlink.srt"
+        try:
+            src.symlink_to(self.pkg/"skills/meeting-action-proof/references/sample.srt")
+        except (OSError,NotImplementedError):
+            self.skipTest("No symlinks")
+        self.audio("prepare","--source",src,"--out",self.d/"x.json",fail=True)
+
+    def test_53_bad_audio_model(self):
+        src=self.d/"短录音.m4a";src.write_bytes(b"sample")
+        msg=self.audio("prepare","--source",src,"--out",self.d/"x.json",fail=True)
+        self.assertIn("模型",msg)
+        self.assertFalse((self.d/"x.json").exists())
+
+    def test_54_no_local_executables(self):
+        src=self.d/"短录音.wav";src.write_bytes(b"sample")
+        model=self.d/"model.bin";model.write_bytes(b"synthetic")
+        msg=self.audio("prepare","--source",src,"--model",model,"--out",self.d/"x.json",fail=True,
+                       env=dict(os.environ,PATH=str(self.d)))
+        self.assertIn("whisper-cli",msg)
+
+    def test_55_cannot_overwrite_transcript(self):
+        t=self.ingest()
+        keep=t.read_bytes()
+        self.audio("prepare","--source",self.d/"会 议.srt","--out",t,fail=True)
+        self.assertEqual(t.read_bytes(),keep)
+
+    def test_56_draft_must_be_grounded(self):
+        t=self.ingest()
+        for k,v in [("text","交接班"),("owner","小李"),("due","2026-01-01"),("at",2),("until",0)]:
+            item=dict(kind="行动",at=1,text="测试")
+            item[k]=v
+            self.review(t,[item],fail=True)
+
+    def test_57_questions_and_negation_held(self):
+        t=self.ingest("00:00:00,000 --> 00:00:04,000\n如果允许，谁来负责测试？")
+        result=self.review(t,[dict(at=1,kind="行动",text="负责测试")])
+        self.assertEqual(result,{"groups":{"待确认":1},"xlsx":False})
+        self.assertIn("如果允许",self.report())
+
+    def test_58_no_assumed_decisions(self):
+        result=self.review(self.ingest(),[dict(at=1,kind="决定",text="测试")])
+        self.assertEqual(result["groups"],{"待确认":1})
+
+    def test_59_cross_cue_action(self):
+        t=self.ingest("00:00:00,000 --> 00:00:02,000\n由方宁负责\n\n00:00:02,100 --> 00:00:06,020\n提交报告，周五前交付。")
+        self.review(t,[dict(at=1,until=2,kind="行动",text="提交报告",owner="方宁",due="周五前")])
+        a,b=self.tasks()
+        self.assertEqual(a["I4"].value,"00:00:00.000 – 00:00:06.020")
+        self.assertEqual(b["B4"].value,"1、2")
+        self.assertEqual(b["G4"].value,"由方宁负责 提交报告，周五前交付。")
+        self.assertIn('data-a="0" data-b="6020"',self.report())
+
+    def test_60_escape_script_and_formula(self):
+        t=self.ingest("00:00:00,000 --> 00:00:03,000\n=1+1 <script>alert(1)</script>")
+        self.review(t,[dict(at=1,kind="行动",text="=1+1")])
+        a,b=self.tasks()
+        self.assertEqual((a["B4"].value,a["B4"].data_type),("=1+1","s"))
+        self.assertEqual(b["G4"].data_type,"s")
+        report=self.report()
+        self.assertNotIn("<script>alert",report)
+        self.assertIn("&lt;script&gt;alert(1)",report)
+        self.assertIn("media-src blob:",report)
+
+    def test_61_duplicate_action(self):
+        t=self.ingest()
+        item=dict(at=1,kind="行动",text="测试")
+        self.review(t,[item,item])
+        a,b=self.tasks()
+        for row in (4,5):
+            self.assertEqual(a[f"C{row}"].value,"待确认")
+            self.assertIn("重复",b[f"F{row}"].value)
+
+    def test_62_no_overwrite_folder(self):
+        d=self.d/"已有";d.mkdir();f=d/"会议纪要.html";f.write_bytes(b"safe")
+        self.audio("deliver","--demo","--output-dir",d,fail=True)
+        self.assertEqual(f.read_bytes(),b"safe")
+        self.assertEqual(len(list(d.iterdir())),1)
+
+    def test_63_html_only(self):
+        r=self.review(self.ingest(),[dict(at=1,kind="行动",text="测试")],"--html-only")
+        self.assertFalse(r["xlsx"])
+        self.assertIn("待办草稿",self.report())
+        self.assertFalse((self.out/"待办核对.xlsx").exists())
+
+    def test_64_corrupt_transcript(self):
+        t=self.ingest()
+        d=json.loads(t.read_bytes())
+        for k,v in [("id",999),("end","<b>"),("start","00:00:04,250"),("text","\u0000")]:
+            copy=json.loads(json.dumps(d))
+            copy["segments"][0][k]=v
+            self.review(self.data(copy),[dict(at=1,kind="行动",text="测试")],fail=True)
+
+    def test_65_no_external_samples_mixed(self):
+        self.audio("deliver","--demo","--transcript",self.ingest(),"--output-dir",self.out,fail=True)
+
+    def test_66_grounded_no_inferred_date(self):
+        self.review(self.ingest(),[dict(at=1,kind="行动",text="测试",owner="方宁",due="周五之前")])
+        a,b=self.tasks()
+        self.assertEqual(a["D4"].value,"待确认")
+        self.assertEqual(a["K4"].value,"周五之前")
+        self.assertIn("回听",b["F4"].value)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

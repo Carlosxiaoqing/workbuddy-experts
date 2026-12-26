@@ -1,37 +1,35 @@
-# 会议纪要转Excel待办清单 · 1.1.0
+# 会议录音转纪要和待办 · 1.2.1
 
-[下载专家包](project-change-impact-reviewer-1.1.0.zip) · [查看合成样例](../../tools/qa/project-change-impact-reviewer/会议待办.xlsx)
+[下载 project-change-impact-reviewer-1.2.1.zip](project-change-impact-reviewer-1.2.1.zip) · [合成样例](../../tools/qa/project-change-impact-reviewer/会议待办.xlsx)
 
 ## 解决什么
 
-从会议纪要或聊天记录整理负责人和截止日，生成可筛选的待办表，分开标出缺项和冲突，还能查延期影响。可筛选的 Excel 清单，含实际进度下拉框、备注和原文核对页。若另给已确认的任务依赖表，还可生成项目变更影响报告。
+会议录音转文字，生成带时间戳的会议纪要和Excel待办清单。可导入字幕，回听原话核对分工和期限。
 
 ## 适用／不适用
 
-粘贴或指定 UTF-8 文本纪要或聊天记录，说明判断日期。专家依据原文拟草稿，无需用户手写表格。冲突或证据不足的分工不进入已核实字段。进度由人手动更新，日期为生成时快照。原文页含内部信息。不接日历、不发送催办、不猜依赖。
+可从本地录音、视频音轨、SRT 或 VTT 字幕整理会议，已有文字纪要和聊天记录可直接使用。按议题整理决定、讨论、待办草稿和需澄清事项。带时码的材料可在纪要页选回原音频听原话，另存 Excel 跟进表。原有项目延期影响分析保留。
+
+不启动录音、不辨认说话人、不代发催办。转写可能听错人名或否定词，需回听后再确认责任人和截止日期。纪要页包含完整转写，分享前应核对权限。
 
 ## 导入与启用
 
-在 WorkBuddy 专家页按版本核对并启用。如需离线验证，在可信目录解压后进入 `project-change-impact-reviewer`。使用 Python 3.10+。生成 Excel 另需 openpyxl 3.1.5，无此依赖可先生成 HTML 核对页。输出需指定新文件路径。
+在 WorkBuddy 中核对名称和版本。如需本地验收，将 ZIP 解压到新目录，进入 `project-change-impact-reviewer/`，按包内说明运行。字幕配合 HTML 输出只需 Python 3.10+。Excel 需要 openpyxl 3.1.5。音频转写另需本地 ffmpeg、whisper-cli 和事先准备的 whisper.cpp 多语种模型。包内不带模型。进入 `skills/meeting-action-proof/` 后可用 `python3 -IB scripts/recording.py deliver --demo --output-dir 例会演示` 试用，缺少 openpyxl 时加 `--html-only`。
 
 ## 直接复制的合成示例
 
-> 用内置例会纪要生成 Excel 待办表，分开列出今天到期和分工不清的事项。
+> 用内置会议字幕生成纪要和待办表，区分已决定、需确认和没有明确负责人的事项。
 
-模拟日期 2026-12-15。共 7 项，4 项待核，截止日已过、今日到期、未到期各 1 项。实际进度全部未确认。核对原文行和引用，测试进度下拉，另跑原项目依赖样例。
+字幕示例有 5 段原话，分成 1 个决定、2 项行动草稿、1 个待确认问题、1 段讨论。另有文字纪要和依赖关系示例。
 
 ## 本地验收
 
-```sh
-python -IB skills/meeting-action-proof/scripts/board.py --demo --out "/已有目录/会议待办.xlsx"
-```
-
-[完整验收方法](../../tools/qa/project-change-impact-reviewer/README.md) · 共 43 项。36 项原项目依赖回归加 7 项会议测试，含公式式文本保真、冲突隔离、原文定位、不覆盖、日期和跟进表。
+共通过 66 项检查，包括原项目依赖 36 项、文字待办 7 项、新增转写与交付 23 项。另用普通话合成录音验证了本地转写和人名待核。详见[测试步骤与预期结果](../../tools/qa/project-change-impact-reviewer/README.md)。
 
 ## 验证范围
 
-本地自测通过；WorkBuddy 桌面未测；已发布。只用合成数据验证脚本，没有验证实际客户文件。
+本次为本地候选版本，尚未在 WorkBuddy 桌面端导入或提交审核。上次记录的线上版本为 1.1.0。合成样例不代表真实材料的识别准确率。
 
 ## 上架资料
 
-[展示信息及示例](../../tools/listing/project-change-impact-reviewer.md) · [按版本核对状态](../../index.json)
+[简介、示例和图标](../../tools/listing/project-change-impact-reviewer.md) · [版本状态](../../index.json)

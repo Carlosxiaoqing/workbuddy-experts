@@ -8,16 +8,21 @@
 | 两份系统导出的 CSV | 对同一个订单号找漏单、重单、金额差异 | [订单与名单对账](../../experts/csv-list-reconciliation/README.md) |
 | 多家供应商或两轮报价 | 统一报价口径，查本轮变动 | [供应商报价复核官](../../experts/supplier-quote-reviewer/README.md) |
 | 发给客户前的文件包 | 查漏件、隐藏内容、修订和批注 | [文件发出前查漏件和隐藏信息](../../experts/office-handoff-auditor/README.md) |
-| 会议纪要或聊天文本 | 获取可筛选待办表，核对分工与日期，按需追查延期影响 | [会议纪要转Excel待办清单](../../experts/project-change-impact-reviewer/README.md) |
+| 授权的会议录音、字幕、文字纪要或聊天 | 整理决定和待办，按时码回听，对照原话核实分工与日期 | [会议录音转纪要和待办](../../experts/project-change-impact-reviewer/README.md) |
 | 门店销售表或项目简报 | 两期经营对比与下滑门店，或带来源的项目评审稿 | [经营与决策汇报](../../experts/decision-brief-deck/README.md) |
-| 教案、年级、课时 | 生成练习与答案分离的可编辑课件 | [教案转课件](../../experts/lesson-plan-deck/README.md) |
+| 拍照、电子试卷、PDF、Word、PPT、在线文档或教案 | 原题转网页、根据材料出题、学生自练、教师讲评、错题重练或制作可编辑课件 | [拍照、试卷和课件转互动答题](../../experts/lesson-plan-deck/README.md) |
+| 已有 Word 稿件，可附单位样稿 | 按样稿统一标题和正文，另存可编辑文档和核对清单 | [Word自动排版与模板套用](../../skills/word-template-format/README.md) |
+| 多份 PDF、Word、访谈和网页摘录 | 把结论写成 Word 报告，回查原句并分别列出数字冲突、统计范围差异 | [多文档汇总与调研报告生成](../../experts/evidence-report/README.md) |
+| 报价单截图或 PDF 规则表格 | 转为可编辑 Excel，合并跨页明细，定位存疑格，核对原表合计 | [图片和PDF表格转Excel](../../skills/image-pdf-to-excel/README.md) |
 | 旧 PPTX 文字页 | 重排指定页，按确认过的原句改稿 | [PPT美化与改稿](../../skills/pptx-text-restyle/README.md) |
 | 中文草稿，可附自己过去的文章 | 润色去套话、按本人习惯改稿、核对重要变化 | [文章改写去AI味](../../skills/rewrite-chinese/README.md) |
 | 一批文字版电子发票 | 查重、隔离冲突并生成四页 Excel | [发票查重汇总与报销单生成](../../skills/invoice-expense-sheet/README.md) |
 | 待整理的一批文件 | 查重、预览新名称，确认后按类型复制 | [文件查重、改名与分类整理](../../skills/rename-plan-preflight/README.md) |
 | Excel 名单与 Word 模板 | 逐行生成可编辑文档和缺项清单 | [Excel批量填Word表单](../../skills/word-template-confirmed/README.md) |
 
-WorkBuddy 5.13.2 技能市场按安装量排序时，Excel 表格处理、PPT 演示文稿、Word 文档处理位居前三。专家最热页也有 PPT 制作、数据分析和电商运营。榜单是大类信号。验证具体场景时，先用两份合成门店数据展示交付物，检查用户能否从上传文件走到可编辑结果。外部参考包括 [X 办公技能选用讨论](https://x.com/Morry4AI/status/2124005408377586034) 和 [GitHub 多表合并与来源追踪案例](https://github.com/lucas-cr-dev/excel-batch-tool)。本库合并脚本独立实现。
+上表按仓库候选版说明功能。线上版本另见 [版本清单](../../index.json) 中的 release 和 published_version。调研时分别打开市场专家和技能的详情，记录日期、排序、用户输入、产物及可见的指标原名。安装、使用、试用、购买分别记录，未显示的项目留未知。仅有收费标签或标价时不推算付费人数。
+
+早期选题记录里，WorkBuddy 5.13.2 技能市场安装量前三位是 Excel 表格处理、PPT 演示文稿、Word 文档处理。外部参考包括 [X 办公技能选用讨论](https://x.com/Morry4AI/status/2124005408377586034) 和 [GitHub 多表合并与来源追踪案例](https://github.com/lucas-cr-dev/excel-batch-tool)。本库合并脚本独立实现。
 
 ## 已合并的独立入口
 
@@ -44,11 +49,25 @@ WorkBuddy 5.13.2 技能市场按安装量排序时，Excel 表格处理、PPT �
 
 ## 选题与发布原则
 
-1. 从不同岗位反复遇到的完整任务出发。写明用户带来什么、最终拿走什么。榜单、搜索和同类仓库可供选题，需求仍需用实际使用和回访检验。
+1. 从不同岗位反复遇到的完整任务出发。写明用户带来什么、最终拿走什么。自有账号的运营记录只用于复盘既有产品。市场选题需核查具体同类产品如何被使用，两个大类分别热门不能证明拼在一起有需求。
 2. 先检索现有产品。相同输入、相邻步骤或相同交付物优先合并升级。只有独立且广泛的任务才建新入口，小检查放进主流程。
 3. 名称说清对象、动作和结果。用日常用语，避免内部术语、抽象角色名和功能堆砌。简介第一句就说明能得到什么。
 4. 用最终包跑成功、异常、重复输入和保护原件的测试，附可打开的合成样例。明确依赖、范围和不能处理的输入。旧功能回归通过后推送，随后人工提交。
 5. 分开记录提审、获批、公开和实际运行。替换旧入口时核对接替版本和样例，保留回退路径。曝光、安装和使用分开评估。
+
+## 搜索与说明
+
+[全库名称和简介](../listing/search.md)区分本轮候选包、下版文案和保留记录。新条目同时检查用户常用的文件名、操作和结果词。专家的 3 枚标签和额外关键词与包内配置同步，技能在显示名、简介及触发描述中自然覆盖用途。展开介绍补上格式、缺少答案、依赖和不能处理的情况。没有证据的热门词不加入。
+
+1. 新版本从最后的 ZIP 提取配置。按业务选择测试短语，确保不靠详情页或内部备注补词。运行 `python3 tools/listing/verify_search.py --write` 更新清单并再次无参数校验。脚本仅检查字段和字面覆盖。
+2. 在测试账号检查搜索、分类和详情截断，再看首次试用能否拿到承诺的产物。上线后分别记录搜索可见性、曝光、详情、安装、首次成功和复用，缺少数据时留空。避免依据字面命中推算排名。
+3. 复用现有入口时保留内部 ID。标题更新时保留经过验证的旧能力。已上架和审核中版本的文案另存，发布前按真实版本重新打包与验收。
+
+## 实现与开源选型
+
+- Word 统一排版基于 [python-docx](https://github.com/python-openxml/python-docx) 的[样式接口](https://python-docx.readthedocs.io/en/latest/user/styles-using.html)与 lxml，只改可处理段落的外观和单节文档页边距。[docxtpl](https://github.com/elapouya/python-docx-template)侧重按占位符生成文档，[docxcompose](https://github.com/4teamwork/docxcompose)侧重拼接文档，均未引入套版流程。
+- 调研报告使用 [pypdf](https://github.com/py-pdf/pypdf) 提取文字型 PDF，按[文字提取的限制](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)对图像页要求另行转录。Word 的证据按正文段号和表格位置核对，不推测分页。
+- 安装两项工具的测试依赖后，运行 `python3 -IB tools/qa/test_report_to_word.py`。脚本先由专家生成 Word 调研报告，再交给排版技能，核对文字、引文跳转、表格和其他部件。
 
 ## 定时提报接口
 

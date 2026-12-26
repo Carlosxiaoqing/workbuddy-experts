@@ -1,0 +1,74 @@
+{
+  "name": "evidence-report",
+  "version": "1.0.0",
+  "displayName": {
+    "zh": "多文档汇总与调研报告生成",
+    "en": "Multi-Document Research Reports"
+  },
+  "description": "Summarize multiple PDFs, Word files, notes and authorized web excerpts in a Word research report. Cite exact passages and flag conflicting figures or scope changes.",
+  "author": {
+    "name": "Carlosxiaoqing",
+    "email": "90753963+Carlosxiaoqing@users.noreply.github.com"
+  },
+  "expertType": "agent",
+  "agentName": "evidence-report",
+  "agents": [
+    "./agents/evidence-report.md"
+  ],
+  "skills": [
+    "./skills/evidence-core"
+  ],
+  "profession": {
+    "zh": "多文档汇总与调研报告生成",
+    "en": "Multi-Document Research Reports"
+  },
+  "displayDescription": {
+    "zh": "汇总多份PDF、Word、网页摘录和笔记，生成可编辑的Word调研报告，标明出处、页码和数字分歧。",
+    "en": "Summarize multiple PDFs, Word files, notes and authorized web excerpts in a Word research report. Cite exact passages and flag conflicting figures or scope changes."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "keywords": [
+    "多份PDF汇总",
+    "多文档总结",
+    "文档对比",
+    "报告生成",
+    "来源核对",
+    "Word调研报告",
+    "文献整理",
+    "数据冲突"
+  ],
+  "defaultInitPrompt": {
+    "zh": "用自带的三份夜读试点材料演示，给我可编辑的调研报告，指出哪些数字对不上。",
+    "en": "Run the three-source reading room demo. Show the report and flag discrepancies."
+  },
+  "plugin": "evidence-report",
+  "tags": [
+    {
+      "zh": "多文档总结",
+      "en": "Document synthesis"
+    },
+    {
+      "zh": "引文溯源",
+      "en": "Source checks"
+    },
+    {
+      "zh": "调研报告",
+      "en": "Research reports"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "用自带的三份夜读试点材料演示，给我可编辑的调研报告，指出哪些数字对不上。",
+      "en": "Run the three-source reading room demo. Show the report and flag discrepancies."
+    },
+    {
+      "zh": "把这些PDF和Word汇总成一份调研报告，每个结论都能查回原文页码或段落。",
+      "en": "Combine these PDFs and Word documents into a report with page and paragraph references."
+    },
+    {
+      "zh": "对照我提供的网页摘录和笔记，单列口径不同和需要回查的数字。",
+      "en": "Compare these web excerpts and notes, separating differences in scope from figures that need checking."
+    }
+  ]
+}

@@ -1,0 +1,746 @@
+[
+  {
+    "source_slug": "xhs-tool-promoter",
+    "source_version": "1.5.9",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "xhs-tool-promoter",
+    "version": "1.5.10",
+    "title": "工具推广笔记与封面制作",
+    "description": "根据工具说明、技能包和真实截图，提炼可核实的产品卖点，生成推广笔记、标题和封面，发布前由你确认。",
+    "display_name_zh": "工具推广笔记与封面制作",
+    "description_zh": "根据工具说明、技能包和真实截图，提炼可核实的产品卖点，生成推广笔记、标题和封面，发布前由你确认。",
+    "display_name_en": "Product Notes and Cover Design",
+    "description_en": "Create original promotional notes, headlines and covers from product documentation and genuine screenshots. Review before publishing.",
+    "tags": [
+      "推广笔记",
+      "产品推广",
+      "封面制作"
+    ],
+    "keywords": [
+      "工具推广",
+      "小工具文案",
+      "种草笔记",
+      "封面设计",
+      "产品卖点"
+    ],
+    "examples": [
+      "用这份工具说明和截图写一篇推广笔记，再给一张封面草稿，先不要发布。",
+      "从产品手册找三个能核实的卖点，写两版不同的笔记开头。",
+      "我有一项技能要推广，帮我按不同使用人群规划三篇笔记。"
+    ],
+    "categoryId": "05-MarketingGrowth",
+    "file": "企业版/工具推广笔记与封面制作-1.5.10-企业版.zip",
+    "sha256": "e817b33e7b67b82d247abf91b4ef59bef37fa188e361aa19f6d878841e544622",
+    "size_bytes": 99682,
+    "source_sha256": "f105253a8fc3fb1c7af0f8524f1bd4abaca7cd32597e2c6a14c9925173ab6c05",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "ashare-daily-recap",
+    "source_version": "1.2.1",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "ashare-daily-recap",
+    "version": "1.2.2",
+    "title": "A股盘后复盘与板块分析",
+    "description": "读取已有的A股日报、周报和历史快照，梳理涨停梯队、板块表现和市场情绪，标出数据日期。",
+    "display_name_zh": "A股盘后复盘与板块分析",
+    "description_zh": "读取已有的A股日报、周报和历史快照，梳理涨停梯队、板块表现和市场情绪，标出数据日期。",
+    "display_name_en": "A-Share Market and Sector Recap",
+    "description_en": "Review published A-share daily and weekly summaries. Check data dates, market sentiment, daily limit streaks and sector trends.",
+    "tags": [
+      "盘后复盘",
+      "板块分析",
+      "涨停梯队"
+    ],
+    "keywords": [
+      "A股复盘",
+      "交易日回顾",
+      "市场情绪",
+      "板块强弱",
+      "周报解读"
+    ],
+    "examples": [
+      "解读最近一期已发布的A股复盘，先告诉我数据日期，再看板块强弱。",
+      "对照最近几期已有报告，说明涨停梯队和情绪变化。",
+      "有哪些交易日的日报和周报可以查？"
+    ],
+    "categoryId": "08-FinanceInvestment",
+    "file": "企业版/A股盘后复盘与板块分析-1.2.2-企业版.zip",
+    "sha256": "e56aabb937d99d77ebd3c8aa9fed48a8496bd96097f1e6f7d14a0ae1ba534734",
+    "size_bytes": 508999,
+    "source_sha256": "4786c4ead2aa380758f285ff830f19a82dd8c91d4393f42e3f82418baaf43b50",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "requirement-companion",
+    "source_version": "1.4.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "requirement-companion",
+    "version": "1.4.1",
+    "title": "需求梳理与项目任务拆解",
+    "description": "把需求文档、零散想法和进度记录整理成待办清单，拆解任务、跟踪进度，列出需确认的问题。",
+    "display_name_zh": "需求梳理与项目任务拆解",
+    "description_zh": "把需求文档、零散想法和进度记录整理成待办清单，拆解任务、跟踪进度，列出需确认的问题。",
+    "display_name_en": "Project Task Planning",
+    "description_en": "Turn requirements and progress notes into a task list, identify blockers and flag details to confirm.",
+    "tags": [
+      "需求分析",
+      "任务拆解",
+      "项目进度"
+    ],
+    "keywords": [
+      "项目待办",
+      "需求拆解",
+      "进度跟踪",
+      "任务清单",
+      "项目计划"
+    ],
+    "examples": [
+      "我有件事说不太清楚，请带我一步步理清楚，再告诉我先做什么。",
+      "这件事又卡住了，帮我看看卡在谁那里、下一步该找谁。",
+      "帮我把进度更新一下，顺手把工单里该填的那几项填上。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "企业版/需求梳理与项目任务拆解-1.4.1-企业版.zip",
+    "sha256": "d857a344d583bd2a1440af7b56d8ff711a14c6193c7eee1c304a0aa764b17433",
+    "size_bytes": 168465,
+    "source_sha256": "bb04b1475c7888e9fa6c765ed288e49adf31975e559c87bd93c4f7315710141f",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "xhs-review-planner",
+    "source_version": "0.3.3",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "xhs-review-planner",
+    "version": "0.3.4",
+    "title": "种草笔记选题与账号复盘",
+    "description": "用已有笔记和账号数据复盘内容表现，找出值得继续写的主题，给出下一篇选题和原创笔记草稿。",
+    "display_name_zh": "种草笔记选题与账号复盘",
+    "description_zh": "用已有笔记和账号数据复盘内容表现，找出值得继续写的主题，给出下一篇选题和原创笔记草稿。",
+    "display_name_en": "Creator Note Planning and Review",
+    "description_en": "Review published notes and account metrics. Identify promising themes, plan new posts and draft an original follow-up.",
+    "tags": [
+      "账号分析",
+      "内容运营",
+      "笔记选题"
+    ],
+    "keywords": [
+      "笔记复盘",
+      "账号分析",
+      "笔记选题",
+      "内容运营",
+      "原创笔记"
+    ],
+    "examples": [
+      "根据我提供的笔记和表现数据，找出有潜力的主题，写一篇原创草稿。",
+      "对比这两组笔记的选题和数据，说明哪些结论还缺证据。",
+      "沿用上轮复盘记录，核对刚发的三篇内容，调整下一步选题。"
+    ],
+    "categoryId": "05-MarketingGrowth",
+    "file": "企业版/种草笔记选题与账号复盘-0.3.4-企业版.zip",
+    "sha256": "1f7a293e93daa83830d074f875c34a47d9d29604f0019c27e723b7117abc9631",
+    "size_bytes": 81758,
+    "source_sha256": "793dc9963bb81d0078876bc838dbbde9d16c31eed8bb35dfc2810a190547739a",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "supplier-quote-reviewer",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "supplier-quote-reviewer",
+    "version": "1.1.1",
+    "title": "供应商比价与报价单核对",
+    "description": "对比多家供应商或两轮报价单，核对含税到货价和总价，标出涨价、漏报和无法直接比价的项目。",
+    "display_name_zh": "供应商比价与报价单核对",
+    "description_zh": "对比多家供应商或两轮报价单，核对含税到货价和总价，标出涨价、漏报和无法直接比价的项目。",
+    "display_name_en": "Supplier Quote Comparison",
+    "description_en": "Compare supplier quotations or revisions on a consistent tax and delivery basis. Flag changes, missing items and incompatible terms.",
+    "tags": [
+      "供应商比价",
+      "报价单对比",
+      "采购成本"
+    ],
+    "keywords": [
+      "供应商报价",
+      "采购比价",
+      "报价复核",
+      "含税到货价",
+      "报价版本对比"
+    ],
+    "examples": [
+      "复核我附的报价表与规则，先列已能确定的金额，再说明是否具备评选最低供应商的依据。",
+      "把简化报价表按复核规则核对，保留待补录行和有效期不足的报价，不替我下单。",
+      "按我指定的新旧版本核对，旧版报价在新版缺席的物料先暂停比价。"
+    ],
+    "categoryId": "12-IndustryConsultant",
+    "file": "企业版/供应商比价与报价单核对-1.1.1-企业版.zip",
+    "sha256": "0bb7bf019d7305c2df355c18155c2e864f23b5e02fce79737990108d06dc36fe",
+    "size_bytes": 40995,
+    "source_sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "douyin-account-recut-coach",
+    "source_version": "1.0.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "douyin-account-recut-coach",
+    "version": "1.0.1",
+    "title": "抖音数据复盘与剪辑建议",
+    "description": "用已确认的抖音账号数据和作品记录，逐条核对视频表现，给出下一条短视频的改剪建议和复测方法。",
+    "display_name_zh": "抖音数据复盘与剪辑建议",
+    "description_zh": "用已确认的抖音账号数据和作品记录，逐条核对视频表现，给出下一条短视频的改剪建议和复测方法。",
+    "display_name_en": "Douyin Video Review and Editing",
+    "description_en": "Review a verified Douyin account snapshot. Explain video performance, propose specific edits and suggest a follow-up test.",
+    "tags": [
+      "抖音运营",
+      "短视频复盘",
+      "视频剪辑建议"
+    ],
+    "keywords": [
+      "短视频剪辑",
+      "视频复盘",
+      "账号数据",
+      "开头优化",
+      "剪辑建议"
+    ],
+    "examples": [
+      "跑内置合成账号演示，只看本地数据，给我覆盖清单、逐条复盘和一张可复测的剪辑卡。",
+      "用我确认的脱敏后台批次复盘这一个账号；遇到缺数据、口径不一致或分页失败，逐项标记。",
+      "对照这两条同类视频的同发布后窗口，复测我只改开头的实验。"
+    ],
+    "categoryId": "06-ContentCreative",
+    "file": "企业版/抖音数据复盘与剪辑建议-1.0.1-企业版.zip",
+    "sha256": "9ea06bf9f2a12c2b338ca00c8a216ca9b071da245683d104031523b40b4489ed",
+    "size_bytes": 29237,
+    "source_sha256": "b60d7bc788fa111bd2b390e01e663fdaed6d5d7b8ce4e4a193c3442a39901d07",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "markdown-link-handoff",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "markdown-link-handoff",
+    "version": "1.1.1",
+    "title": "Markdown链接与图片检查",
+    "description": "检查Markdown文档里的本地链接、图片和标题跳转，按章节列出失效位置及未检查的范围。",
+    "display_name_zh": "Markdown链接与图片检查",
+    "description_zh": "检查Markdown文档里的本地链接、图片和标题跳转，按章节列出失效位置及未检查的范围。",
+    "display_name_en": "Markdown Link and Image Check",
+    "description_en": "Check local Markdown links, image paths and heading anchors. Report broken or unverified references by section.",
+    "tags": [
+      "链接检查",
+      "图片缺失",
+      "锚点检查"
+    ],
+    "keywords": [
+      "Markdown链接",
+      "图片路径",
+      "本地链接检查",
+      "失效链接",
+      "标题锚点"
+    ],
+    "examples": [
+      "跑自带的合成交付目录，只告诉我哪些行块的路径缺失、写法不一致或没有检查。",
+      "核对刚搬到手册目录的两个 Markdown，只查我点名的文件和本地相对路径，不贴原文。",
+      "核对我指定文档的路径和标题锚点，按小节统计已核、部分检查、未核；默认只生成报告。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "企业版/Markdown链接与图片检查-1.1.1-企业版.zip",
+    "sha256": "ca21b7badbb3451a57954a7fc83c4f2241cceedab811c4daea7062eb289bef03",
+    "size_bytes": 135121,
+    "source_sha256": "4d58d958a05af4caef161201fdeabd17a9976a7cf17cdfd1ae0bccfc3157cac1",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "duplex-scan-assembler",
+    "source_version": "1.0.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "duplex-scan-assembler",
+    "version": "1.0.1",
+    "title": "双面扫描PDF合并与排序",
+    "description": "把分开扫描的正反面PDF按原页顺序合并，保留空白页和原件，生成新旧页码对照表方便核查。",
+    "display_name_zh": "双面扫描PDF合并与排序",
+    "description_zh": "把分开扫描的正反面PDF按原页顺序合并，保留空白页和原件，生成新旧页码对照表方便核查。",
+    "display_name_en": "Duplex PDF Scan Merge",
+    "description_en": "Interleave separate front and back PDF scans in reading order. Keep blank pages and originals and provide a source page map.",
+    "tags": [
+      "扫描件合并",
+      "正反面排序",
+      "PDF装订"
+    ],
+    "keywords": [
+      "扫描PDF合并",
+      "双面扫描",
+      "正反面合并",
+      "PDF页码排序",
+      "扫描件装订"
+    ],
+    "examples": [
+      "用内置的正面和倒序背面样例装订，给我 PDF 和逐页来源，不改原件。",
+      "把我指定的正背面扫描 PDF 按已确认的方向交织装订，检查页数并生成映射。",
+      "如果末张没有扫背面，先核对页数，只有确认后才允许末张单面。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "企业版/双面扫描PDF合并与排序-1.0.1-企业版.zip",
+    "sha256": "72902310ee24deab0b385c3ff7fee18fa8b5daa9008314c677ab6f53bacf8626",
+    "size_bytes": 23560,
+    "source_sha256": "8f8b43377ff9f28649f0bd4fdc55b03be4c50dd78e129a56846f24eebc310d79",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "csv-list-reconciliation",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "csv-list-reconciliation",
+    "version": "1.1.1",
+    "title": "订单对账与名单比对",
+    "description": "上传两份CSV订单或名单，按编号查出缺项、重复项和金额差异，并生成能查回原表行号的对账报告。",
+    "display_name_zh": "订单对账与名单比对",
+    "description_zh": "上传两份CSV订单或名单，按编号查出缺项、重复项和金额差异，并生成能查回原表行号的对账报告。",
+    "display_name_en": "Order and List Reconciliation",
+    "description_en": "Compare two CSV files by ID. Trace missing orders, duplicates and amount differences to rows in each source.",
+    "tags": [
+      "订单对账",
+      "名单比对",
+      "漏单查重"
+    ],
+    "keywords": [
+      "CSV对账",
+      "两表核对",
+      "漏单查询",
+      "金额差异",
+      "重复订单"
+    ],
+    "examples": [
+      "跑自带的两表样例，列出双方独有、重复主键、字段差异和未核实行。",
+      "两份 UTF-8 CSV 都用订单号作唯一键，按同币种金额精确对账，标出漏单、重单和差额所在行。",
+      "按我确认的编码、字段映射和金额容差复核两个版本，生成本地报告。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "企业版/订单对账与名单比对-1.1.1-企业版.zip",
+    "sha256": "88f696d57c38f7221f8105aa91447efab5cfff46ffa9dd3764171dd2b6b2d498",
+    "size_bytes": 14630,
+    "source_sha256": "25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "decision-brief-deck",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "decision-brief-deck",
+    "version": "1.1.1",
+    "title": "经营分析与项目汇报PPT",
+    "description": "用两期门店销售表做经营分析PPT，找出销售下滑门店，生成可编辑图表。也可用项目简报做评审稿。",
+    "display_name_zh": "经营分析与项目汇报PPT",
+    "description_zh": "用两期门店销售表做经营分析PPT，找出销售下滑门店，生成可编辑图表。也可用项目简报做评审稿。",
+    "display_name_en": "Business and Project Slides",
+    "description_en": "Build editable PowerPoint charts from two periods of store sales, flag declines or turn a project brief into review slides.",
+    "tags": [
+      "经营分析",
+      "门店销售",
+      "汇报PPT"
+    ],
+    "keywords": [
+      "经营复盘PPT",
+      "项目评审",
+      "销售分析",
+      "门店对比",
+      "可编辑图表"
+    ],
+    "examples": [
+      "用内置门店样例做一份经营复盘PPT，标出销售下滑的门店。",
+      "把我指定的门店销售表做成两期对比PPT，图表要能改，备注列出原行号。",
+      "用内置评审样例生成决策PPT，把西区缺失数据列为待确认。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "企业版/经营分析与项目汇报PPT-1.1.1-企业版.zip",
+    "sha256": "99a6267f4b6c20367014914294ba2e1953891e9dfe43f1d2afb3420591c54b1c",
+    "size_bytes": 24658,
+    "source_sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "office-handoff-auditor",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "enterprise",
+    "slug": "office-handoff-auditor",
+    "version": "1.1.1",
+    "title": "文件发出前查漏件和隐藏信息",
+    "description": "检查压缩包缺件、Excel隐藏行、Word修订、PPT备注和PDF附件，逐项给出位置和处理建议。",
+    "display_name_zh": "文件发出前查漏件和隐藏信息",
+    "description_zh": "检查压缩包缺件、Excel隐藏行、Word修订、PPT备注和PDF附件，逐项给出位置和处理建议。",
+    "display_name_en": "File Check Before Sharing",
+    "description_en": "Locate missing ZIP items, hidden spreadsheet rows, document revisions, slide notes and PDF attachments. Get a checklist of findings.",
+    "tags": [
+      "文件外发检查",
+      "隐藏信息",
+      "压缩包查漏"
+    ],
+    "keywords": [
+      "附件漏发",
+      "隐藏工作表",
+      "Word修订",
+      "PPT备注",
+      "PDF附件",
+      "压缩包核对"
+    ],
+    "examples": [
+      "用内置样例演示发给客户前要检查什么，给我一份带位置的清单。",
+      "检查我选的 Word、Excel、PPT 和 PDF，列出修订、隐藏内容、备注或附件。",
+      "按我给的清单查压缩包少了什么，再查这份 CSV 的编号会不会丢零。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "企业版/文件发出前查漏件和隐藏信息-1.1.1-企业版.zip",
+    "sha256": "7ae31713c9b79c8ed0a0c46097cfb8557a4081309672f3c77e7f0697c09a4e9e",
+    "size_bytes": 62313,
+    "source_sha256": "a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "requirement-companion",
+    "source_version": "1.4.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "daily-dependency-plan",
+    "version": "1.0.0",
+    "title": "项目任务依赖与今日计划",
+    "description": "把项目待办、前置关系和预计耗时排成今日计划，按可用时间选任务，标出阻塞、循环依赖和剩余工时。",
+    "display_name_zh": "项目任务依赖与今日计划",
+    "description_zh": "把项目待办、前置关系和预计耗时排成今日计划，按可用时间选任务，标出阻塞、循环依赖和剩余工时。",
+    "display_name_en": "Daily Task Dependency Plan",
+    "description_en": "Turn tasks, dependencies and effort estimates into a time-limited daily plan. Flag missing or cyclic prerequisites.",
+    "tags": [
+      "任务排期",
+      "前置依赖",
+      "每日计划"
+    ],
+    "keywords": [
+      "项目待办",
+      "任务优先级",
+      "今日清单",
+      "计划排期",
+      "依赖梳理",
+      "工时估算"
+    ],
+    "examples": [
+      "按三小时可用时间演示任务排期，告诉我先做哪一件。",
+      "我今天有90分钟。按这些任务的前置条件和预计用时，排出能做的工作。",
+      "核对这份项目待办有没有循环依赖，把做不了的原因列在旁边。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/项目任务依赖与今日计划-1.0.0-个人版.zip",
+    "sha256": "0297533ec7976d3a54dfd5b929f6bb47b748865ab4932e08db423b53ce10f0c3",
+    "size_bytes": 24260,
+    "source_sha256": "bb04b1475c7888e9fa6c765ed288e49adf31975e559c87bd93c4f7315710141f",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "supplier-quote-reviewer",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "purchase-tier-calculator",
+    "version": "1.0.0",
+    "title": "采购阶梯价与起订量试算",
+    "description": "按需求数量、供应商阶梯单价、整箱规格和运费试算采购方案，比较起订量、多买成本和实际到货总价。",
+    "display_name_zh": "采购阶梯价与起订量试算",
+    "description_zh": "按需求数量、供应商阶梯单价、整箱规格和运费试算采购方案，比较起订量、多买成本和实际到货总价。",
+    "display_name_en": "Purchase Tier Calculator",
+    "description_en": "Compare supplier tiers, carton sizes and shipping under multiple demand scenarios. Show required purchases and surplus.",
+    "tags": [
+      "阶梯报价",
+      "采购试算",
+      "起订量"
+    ],
+    "keywords": [
+      "采购比价",
+      "整箱采购",
+      "运费核算",
+      "阶梯价格",
+      "批量采购",
+      "报价单"
+    ],
+    "examples": [
+      "演示买80件或120件时，两家整箱报价谁更省。",
+      "按我的报价单比较按箱采购和跨阶梯购买，算上运费和多买件数。",
+      "按这三个需求数量分别试算，列出多买反而便宜的情形。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/采购阶梯价与起订量试算-1.0.0-个人版.zip",
+    "sha256": "48f09ba1f4d3b4bcb32435158f4c347319c008d748f2761df29e2c363085be27",
+    "size_bytes": 18060,
+    "source_sha256": "11dafcb85de2d8296bed02b173010a6464ad30e593b887fe2449a6d3e979b3c2",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "markdown-link-handoff",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "markdown-knowledge-map",
+    "version": "1.0.0",
+    "title": "Markdown文档关系图",
+    "description": "把多份Markdown笔记生成可点击的关系图，找出孤立文档、引用最多的页面和每篇笔记的反向链接。",
+    "display_name_zh": "Markdown文档关系图",
+    "description_zh": "把多份Markdown笔记生成可点击的关系图，找出孤立文档、引用最多的页面和每篇笔记的反向链接。",
+    "display_name_en": "Markdown Knowledge Map",
+    "description_en": "Map links across selected Markdown notes. Explore incoming references, isolated notes and popular pages offline.",
+    "tags": [
+      "笔记整理",
+      "反向链接",
+      "关系图"
+    ],
+    "keywords": [
+      "知识库整理",
+      "Markdown引用",
+      "笔记关系图",
+      "文档导航",
+      "双向链接"
+    ],
+    "examples": [
+      "用示例笔记演示反向链接，帮我找出没人引用的资料。",
+      "从这些Markdown资料生成可点击的关系图，标出孤立笔记。",
+      "按被引用次数排列我选的文档，让我知道哪些值得优先更新。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/Markdown文档关系图-1.0.0-个人版.zip",
+    "sha256": "1c8b8a8f4103cdc73f4cd45d1ffd88ffb8dac28cae94f4d039c02bc33e919029",
+    "size_bytes": 31528,
+    "source_sha256": "4d58d958a05af4caef161201fdeabd17a9976a7cf17cdfd1ae0bccfc3157cac1",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "duplex-scan-assembler",
+    "source_version": "1.0.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "folded-booklet-pdf",
+    "version": "1.0.0",
+    "title": "PDF小册子双面拼版",
+    "description": "把按阅读顺序排列的PDF重排成双面打印小册子，一张纸放四页，补齐空白页，附折页和装订对照表。",
+    "display_name_zh": "PDF小册子双面拼版",
+    "description_zh": "把按阅读顺序排列的PDF重排成双面打印小册子，一张纸放四页，补齐空白页，附折页和装订对照表。",
+    "display_name_en": "Folded PDF Booklet",
+    "description_en": "Impose a reading-order PDF onto double-sided A4 sheets for a folded booklet. Pad blank pages and include a print map.",
+    "tags": [
+      "小册子",
+      "双面打印",
+      "PDF拼版"
+    ],
+    "keywords": [
+      "PDF打印",
+      "骑马订",
+      "A4拼版",
+      "折页打印",
+      "手册排版"
+    ],
+    "examples": [
+      "用六页示范资料生成两张纸的小册子，附正反面页码。",
+      "将我的讲义做成A4横向双面打印的小册子，保留原PDF。",
+      "做一本左侧装订的活动手册，列出补了几页空白及打印设置。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/PDF小册子双面拼版-1.0.0-个人版.zip",
+    "sha256": "db1b5be1679c519792fe587fa19630bc0aa1da6c54a8e1b37d4030c54e432939",
+    "size_bytes": 21590,
+    "source_sha256": "8f8b43377ff9f28649f0bd4fdc55b03be4c50dd78e129a56846f24eebc310d79",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "csv-list-reconciliation",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "installment-payment-check",
+    "version": "1.0.0",
+    "title": "订单分笔收款与欠款核对",
+    "description": "把订单应收和多笔到账、退款记录按订单号归集，算清未收、已结和多收金额，生成逐单核销明细表。",
+    "display_name_zh": "订单分笔收款与欠款核对",
+    "description_zh": "把订单应收和多笔到账、退款记录按订单号归集，算清未收、已结和多收金额，生成逐单核销明细表。",
+    "display_name_en": "Installment Reconciliation",
+    "description_en": "Group multiple payments and refunds per order. Show outstanding balances, overpayments and unmatched records in a CSV ledger.",
+    "tags": [
+      "分笔收款",
+      "应收账款",
+      "核销明细"
+    ],
+    "keywords": [
+      "订单对账",
+      "欠款清单",
+      "收款流水",
+      "退款核对",
+      "分次付款",
+      "应收余额"
+    ],
+    "examples": [
+      "演示分两次收款后又退款的订单，列出尚未收到的金额。",
+      "把订单应收和收款流水按编号核销，找出未结清和多收的订单。",
+      "这份收款记录里有退款，按原订单归集，单列没有订单的流水。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/订单分笔收款与欠款核对-1.0.0-个人版.zip",
+    "sha256": "be59447bdae00ccc9b5a6177a80309487f3c4f8504b6b67f54e5721af0f73e64",
+    "size_bytes": 20971,
+    "source_sha256": "25602980ffc9d58171c30100ed717eb7f0a4a64f9e95186291f72a358852b2f3",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "decision-brief-deck",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "store-target-dashboard",
+    "version": "1.0.0",
+    "title": "门店销售目标进度看板",
+    "description": "输入门店销售目标、实际销售额和营业天数，生成进度看板，列出各店目标差额和剩余日均所需销售额。",
+    "display_name_zh": "门店销售目标进度看板",
+    "description_zh": "输入门店销售目标、实际销售额和营业天数，生成进度看板，列出各店目标差额和剩余日均所需销售额。",
+    "display_name_en": "Store Target Dashboard",
+    "description_en": "Compare store sales against targets and elapsed trading days. Calculate remaining daily revenue needed per store.",
+    "tags": [
+      "销售目标",
+      "经营看板",
+      "达成率"
+    ],
+    "keywords": [
+      "销售进度",
+      "门店排名",
+      "目标完成率",
+      "销售差额",
+      "日均销售额"
+    ],
+    "examples": [
+      "用示例门店演示月度目标看板，看哪家店最需要追赶。",
+      "按门店本月目标、已完成销售额和剩余营业日，算每天还需卖多少。",
+      "把这几家店的完成率和时间进度放在一起，营业期结束的店单独标明。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/门店销售目标进度看板-1.0.0-个人版.zip",
+    "sha256": "ed803deb7b9283b909888e6d06f9b9bfd5aa58f7878992c09c503b506f1541cd",
+    "size_bytes": 18289,
+    "source_sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "office-handoff-auditor",
+    "source_version": "1.1.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "handoff-receipt-check",
+    "version": "1.0.0",
+    "title": "文件交付清单与收件核验",
+    "description": "交付前生成文件清单和校验值，收件后逐一核对内容，找出缺失、变动和多出的文件，保留双份原件。",
+    "display_name_zh": "文件交付清单与收件核验",
+    "description_zh": "交付前生成文件清单和校验值，收件后逐一核对内容，找出缺失、变动和多出的文件，保留双份原件。",
+    "display_name_en": "File Handoff Receipts",
+    "description_en": "Create a file manifest before delivery. Verify a received copy later and identify missing, changed or unexpected files.",
+    "tags": [
+      "交付清单",
+      "收件核验",
+      "文件校验"
+    ],
+    "keywords": [
+      "文件对比",
+      "收件检查",
+      "附件清点",
+      "文件指纹",
+      "交付验收"
+    ],
+    "examples": [
+      "演示一批文件在传输后少了一份、改了一份，帮我核对。",
+      "按选中的文件生成交付清单和校验值，不复制源文件。",
+      "根据发件人给的清单核对我收到的这几份文件，标出变动和缺失。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/文件交付清单与收件核验-1.0.0-个人版.zip",
+    "sha256": "34c7ceb7ab454ce598c83aac610c22e233a895eab4f25fba2649819cd55ceae7",
+    "size_bytes": 20941,
+    "source_sha256": "a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "project-change-impact-reviewer",
+    "source_version": "1.2.1",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "meeting-calendar-export",
+    "version": "1.0.0",
+    "title": "会议待办转日历提醒",
+    "description": "从会议纪要中整理本人已确认的任务和截止日，生成可导入日历的全天提醒文件，未定日期单独列出。",
+    "display_name_zh": "会议待办转日历提醒",
+    "description_zh": "从会议纪要中整理本人已确认的任务和截止日，生成可导入日历的全天提醒文件，未定日期单独列出。",
+    "display_name_en": "Meeting Calendar Reminders",
+    "description_en": "Turn confirmed meeting actions into an all-day reminder calendar. List unresolved dates separately for follow-up.",
+    "tags": [
+      "日历导入",
+      "待办提醒",
+      "会议跟进"
+    ],
+    "keywords": [
+      "会议纪要",
+      "日程安排",
+      "截止日期",
+      "ICS日历",
+      "行动清单"
+    ],
+    "examples": [
+      "用模拟会议记录演示，把我的到期事项做成日历文件。",
+      "把我确认负责的三件事按截止日期生成日历提醒，别发通知。",
+      "先从这份纪要核对我的待办，日期没定的留在待确认表。"
+    ],
+    "categoryId": "10-ProjectQuality",
+    "file": "个人版/会议待办转日历提醒-1.0.0-个人版.zip",
+    "sha256": "3ab0cf0135e90d2bfd0049d0630ab8a647d2c8feab41e765b9f4fa772f30baa6",
+    "size_bytes": 23202,
+    "source_sha256": "e6e0bd7cdc64d39ba752f49f24640b643101f6b7ddae598ef2f650b01811f4d5",
+    "validator": "✅ Expert package is valid!"
+  },
+  {
+    "source_slug": "evidence-report",
+    "source_version": "1.0.0",
+    "kind": "expert",
+    "account": "personal",
+    "slug": "citation-study-cards",
+    "version": "1.0.0",
+    "title": "文献摘录转复习卡片",
+    "description": "把文献段落、读书笔记和带页码的摘录做成可翻面复习卡，查看原文出处，标出没记住的内容单独重练。",
+    "display_name_zh": "文献摘录转复习卡片",
+    "description_zh": "把文献段落、读书笔记和带页码的摘录做成可翻面复习卡，查看原文出处，标出没记住的内容单独重练。",
+    "display_name_en": "Source-Based Study Cards",
+    "description_en": "Create study cards from excerpts and source locations. Reveal answers, inspect citations and retry missed cards offline.",
+    "tags": [
+      "读书笔记",
+      "复习卡片",
+      "背诵练习"
+    ],
+    "keywords": [
+      "文献整理",
+      "记忆卡片",
+      "翻面练习",
+      "引文复习",
+      "读书卡片"
+    ],
+    "examples": [
+      "用示例资料做复习卡，先显示问题，翻面后再看原句和出处。",
+      "把这些带页码的读书摘录按一张卡一个知识点整理，做成离线复习网页。",
+      "根据论文笔记做文献复习卡，支持只练没记住的内容。"
+    ],
+    "categoryId": "06-ContentCreative",
+    "file": "个人版/文献摘录转复习卡片-1.0.0-个人版.zip",
+    "sha256": "5df431a1f6a8c3f085c2f70f807b14c5857d1a6312ca3bffc177a9be2d6e680d",
+    "size_bytes": 22643,
+    "source_sha256": "5652b90fea3468edee36e768baee7d94a74c800387c4840a415f95916fdd7d70",
+    "validator": "✅ Expert package is valid!"
+  }
+]
