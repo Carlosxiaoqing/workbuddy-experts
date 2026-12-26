@@ -12,6 +12,7 @@
 | 门店销售表或项目简报 | 两期经营对比与下滑门店，或带来源的项目评审稿 | [经营与决策汇报](../../experts/decision-brief-deck/README.md) |
 | 教案、年级、课时 | 生成练习与答案分离的可编辑课件 | [教案转课件](../../experts/lesson-plan-deck/README.md) |
 | 旧 PPTX 文字页 | 重排指定页，按确认过的原句改稿 | [PPT美化与改稿](../../skills/pptx-text-restyle/README.md) |
+| 中文草稿，可附自己过去的文章 | 润色去套话、按本人习惯改稿、核对重要变化 | [文章改写去AI味](../../skills/rewrite-chinese/README.md) |
 | 一批文字版电子发票 | 查重、隔离冲突并生成四页 Excel | [发票查重汇总与报销单生成](../../skills/invoice-expense-sheet/README.md) |
 | 待整理的一批文件 | 查重、预览新名称，确认后按类型复制 | [文件查重、改名与分类整理](../../skills/rename-plan-preflight/README.md) |
 | Excel 名单与 Word 模板 | 逐行生成可编辑文档和缺项清单 | [Excel批量填Word表单](../../skills/word-template-confirmed/README.md) |
