@@ -1,5 +1,13 @@
 # 文章改写去AI味 · 验收记录
 
+## 3.0.0 · 独立审稿与三稿盲选
+
+[30 篇逐篇报告](trio/report.md) · [盲读与复算说明](trio/README.md) · [全部模拟材料及原票](trio/evaluation.zip)
+
+GPT-6 Luna 写 30 篇新稿。先选稿再做匿名外评。24 篇原稿至少一票有 AI 味，三稿盲选 23 篇获双零，直接附本人旧稿改写 15 篇获双零。其余 6 篇原稿保持自然。外部审稿对 05 提出原意疑点，另行复核确有感受遗漏，保守计 22/24。该处没有修改外评原票。样本来自九位模拟作者，使用同系列模型独立会话，未测单会话、真实用户或 WorkBuddy 桌面效果。
+
+运行 `python3 -IB tools/qa/rewrite-chinese/verify_voice.py` 检查索引中的当前包。需 Python 3.10+ 和 PyYAML。另见 [3.0.0 复核步骤](trio/README.md)。旧试验仅对应当时版本。
+
 ## 1.2.0 · 个人写作档案
 
 [测试说明与盲校结果](profile/report.md) · [复现步骤](profile/README.md)

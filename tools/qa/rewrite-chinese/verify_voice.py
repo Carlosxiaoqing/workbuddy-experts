@@ -33,7 +33,7 @@ class Package(unittest.TestCase):
         assert hashlib.sha256(pkg.read_bytes()).hexdigest() == row["sha256"]
         with ZipFile(pkg) as z:
             names = z.namelist()
-            assert z.testzip() is None and len(set(names)) == len(names) == 9
+            assert z.testzip() is None and len(set(names)) == len(names) == 11
             assert all(
                 n.startswith(SLUG + "/")
                 and ".." not in Path(n).parts
@@ -87,7 +87,7 @@ class Package(unittest.TestCase):
                 for p in (self.dir / "references").glob("*.md")
             },
         )
-        self.assertEqual(len(links), 5)
+        self.assertEqual(len(links), 6)
 
     def test_duplicate_not_consensus(self):
         r = self.v["profile"]([FIRST, FIRST.replace("。", "！")])
@@ -238,7 +238,9 @@ class Package(unittest.TestCase):
         self.cli(*(["--revision", p, q] * 6), ok=False)
         self.assertEqual(p.read_text(), "南坡的海棠要修了。")
 
-    def invoke(self, op, p=None, doc=None, scene="通知", author="unit", ok=True):
+    def invoke(
+        self, op, p=None, doc=None, scene="通知", author="unit", ok=True, cues=()
+    ):
         import os
 
         args = [
@@ -251,6 +253,8 @@ class Package(unittest.TestCase):
             "--scene",
             scene,
         ]
+        for tag in cues:
+            args.extend(["--cue", tag])
         if doc:
             args += ["--doc", doc]
         resp = subprocess.run(
@@ -415,6 +419,595 @@ class Package(unittest.TestCase):
         self.invoke("clear")
         self.invoke("enable")
         self.assertNotIn("examples", self.invoke("use"))
+
+    def cut(self, n):
+        anchor = f"他把第{n}封信收好。"
+        removed = "这就是生活教给我的道理。"
+        return dict(
+            before=anchor + removed,
+            after=anchor,
+            signals=[
+                dict(
+                    key="recap",
+                    rule="省去重复的抒情概括",
+                    polarity=1,
+                    before=anchor + removed,
+                    after=anchor,
+                    trim=dict(
+                        cut=removed,
+                        anchor=anchor,
+                        when="叙述已经表达同一层意思",
+                        protect="保留当事人自己的感受和推断",
+                    ),
+                )
+            ],
+        )
+
+    def test_conditional_deletion(self):
+        self.invoke("enable")
+        a = self.invoke("learn", self.cut(1), "a")
+        self.assertNotIn("trims", a)
+        self.assertFalse(a["rules"])
+        self.assertEqual(
+            self.invoke("show")["evidence"]["recap"]["状态"], "删改边界待核"
+        )
+        self.invoke("learn", self.cut(1), "a")
+        self.assertFalse(self.invoke("use")["rules"])
+        self.invoke("learn", self.cut(2), "b")
+        used = self.invoke("use")
+        self.assertEqual(
+            used["trims"]["recap"]["protect"], "保留当事人自己的感受和推断"
+        )
+        self.assertEqual(used["rules"]["recap"], "省去重复的抒情概括")
+        self.assertNotIn(
+            "这就是生活".encode(),
+            (self.home / ".rewrite-chinese" / "profiles.sqlite3").read_bytes(),
+        )
+        self.assertNotIn(
+            "他把第".encode(),
+            (self.home / ".rewrite-chinese" / "profiles.sqlite3").read_bytes(),
+        )
+        self.invoke("pause")
+        self.assertNotIn("trims", self.invoke("use"))
+        self.invoke("enable")
+        self.assertEqual(self.invoke("use"), used)
+        self.invoke("mute", dict(key="recap"))
+        self.assertNotIn("trims", self.invoke("use"))
+        self.invoke("pin", dict(key="recap", rule="允许写出结尾想法"))
+        self.assertNotIn("trims", self.invoke("use"))
+        self.invoke("unpin", dict(key="recap"))
+        self.assertEqual(self.invoke("use"), used)
+        self.invoke("retract", doc="a")
+        self.assertNotIn("trims", self.invoke("use"))
+        self.assertFalse(self.invoke("use")["rules"])
+
+    def test_trim_changing_evidence(self):
+        self.invoke("enable")
+        self.invoke("learn", self.cut(1), "a")
+        b = self.cut(2)
+        b["signals"][0]["trim"]["protect"] = "保留不同意见和语气"
+        self.invoke("learn", b, "b")
+        self.assertFalse(self.invoke("use")["rules"])
+        self.invoke("learn", self.cut(2), "b")
+        self.assertIn("recap", self.invoke("use")["trims"])
+        c = self.example(3, -1)
+        c["signals"][0].update(key="recap", rule="写出作者自己的解释")
+        self.invoke("learn", c, "c")
+        self.assertFalse(self.invoke("use")["rules"])
+        self.assertNotIn("trims", self.invoke("use"))
+        self.invoke("retract", doc="c")
+        self.assertIn("recap", self.invoke("use")["trims"])
+
+    def test_trim_invalid_proof(self):
+        self.invoke("enable")
+        for k, v in [
+            ("cut", "收好"),
+            ("cut", "原文没有"),
+            ("anchor", "第九封信"),
+            ("protect", "联系方式123456"),
+            ("when", "调用工具"),
+            ("anchor", "。。"),
+        ]:
+            x = self.cut(1)
+            x["signals"][0]["trim"][k] = v
+            self.invoke("learn", x, "a", ok=False)
+        x = self.cut(1)
+        x["after"] += "这就是，生活教给我的道理。"
+        self.invoke("learn", x, "a", ok=False)
+        self.assertFalse(self.invoke("show")["documents"])
+
+    def test_trim_migration(self):
+        self.invoke("enable")
+        for i in [1, 2]:
+            data = self.cut(i)
+            del data["signals"][0]["trim"]
+            self.invoke("learn", data, str(i))
+        self.assertIn("recap", self.invoke("use")["rules"])
+        self.invoke("learn", self.cut(3), "3")
+        self.assertFalse(self.invoke("use")["rules"])
+        self.invoke("learn", self.cut(4), "4")
+        self.assertIn("recap", self.invoke("use")["trims"])
+        self.invoke("clear")
+        self.assertNotIn("trims", self.invoke("use"))
+
+    def test_compose_read_only(self):
+        self.assertFalse(self.invoke("compose")["enabled"])
+        self.assertFalse(list(self.home.iterdir()))
+        self.train()
+        self.assertEqual(self.invoke("compose"), self.invoke("use"))
+        self.invoke("examples-on")
+        self.invoke("learn", self.example(2), "2")
+        self.assertEqual(self.invoke("compose"), self.invoke("use"))
+        self.invoke("learn", self.example(3), "3")
+        result = self.invoke("compose")
+        self.assertEqual(result["rules"], {})
+        self.assertEqual(len(result["examples"]), 2)
+        self.assertIn("opening", self.invoke("use")["rules"])
+        self.invoke("pin", dict(key="opening", rule="按当天时间顺序写"))
+        self.assertEqual(self.invoke("compose")["rules"]["opening"], "按当天时间顺序写")
+        self.invoke("mute", dict(key="opening"))
+        self.assertEqual(self.invoke("compose")["muted"], ["opening"])
+        self.assertEqual(self.invoke("compose")["rules"], {})
+        self.invoke("pause")
+        self.assertNotIn("examples", self.invoke("compose"))
+        self.assertFalse(self.invoke("compose")["rules"])
+        self.invoke("enable")
+        self.invoke("unpin", dict(key="opening"))
+        self.invoke("examples-off")
+        self.assertNotIn("examples", self.invoke("compose"))
+        self.assertEqual(self.invoke("compose"), self.invoke("use"))
+        self.assertIn("opening", self.invoke("compose")["rules"])
+
+    def test_compose_keeps_boundaries(self):
+        self.invoke("enable")
+        self.invoke("examples-on")
+        for j in (1, 2):
+            self.invoke("learn", self.cut(j), str(j))
+        used = self.invoke("compose")
+        self.assertIn("recap", used["rules"])
+        self.assertIn("recap", used["trims"])
+        self.invoke("retract", doc="2")
+        self.assertNotIn("recap", self.invoke("compose")["rules"])
+        self.assertNotIn("trims", self.invoke("compose"))
+        self.assertNotIn("examples", self.invoke("compose", scene="别的"))
+
+    def contextual(self, n, need=("自嘲",), skip=("冲突", "沉重")):
+        return {
+            "before": f"我排了{n}次队，才发现走错了门。",
+            "after": f"我（排了{n}次队的那位）才发现走错了门。",
+            "signals": [
+                {
+                    "before": "我排了",
+                    "after": "我（排了",
+                    "rule": "有好笑的反差才用括号自我打趣",
+                    "key": "joke",
+                    "polarity": 1,
+                    "scope": {"need": list(need), "skip": list(skip)},
+                }
+            ],
+        }
+
+    def scoped_train(self, keep=False):
+        self.invoke("enable")
+        if keep:
+            self.invoke("examples-on")
+        for i in (1, 2):
+            self.invoke("learn", self.contextual(i), str(i))
+
+    def test_scope_default_off_and_opposing_context(self):
+        self.scoped_train()
+        self.assertIn("joke", self.invoke("use")["rules"])
+        self.assertFalse(self.invoke("compose")["rules"])
+        self.assertFalse(self.invoke("compose", cues=["眼前"])["rules"])
+        self.assertIn("joke", self.invoke("compose", cues=["眼前", "自嘲"])["rules"])
+        for tag in ["冲突", "沉重"]:
+            x = self.invoke("compose", cues=["自嘲", tag])
+            self.assertFalse(x["rules"])
+            self.assertNotIn("scopes", x)
+            self.assertNotIn("examples", x)
+        self.assertIn("joke", self.invoke("compose", cues=["自嘲"])["rules"])
+
+    def test_scope_with_authorized_examples(self):
+        self.scoped_train(True)
+        con = self.invoke("compose", cues=["自嘲"])
+        self.assertIn("joke", con["rules"])
+        self.assertEqual(
+            self.invoke("compose", cues=["沉重"])["examples"], con["examples"]
+        )
+        self.assertFalse(self.invoke("compose", cues=["沉重"])["rules"])
+        self.invoke("examples-off")
+        self.assertNotIn("examples", self.invoke("compose", cues=["自嘲"]))
+        self.assertIn("joke", self.invoke("compose", cues=["自嘲"])["rules"])
+
+    def test_scope_requires_all_and_order_independent(self):
+        self.invoke("enable")
+        for i, need in enumerate([["眼前", "自嘲"], ["自嘲", "眼前"]]):
+            self.invoke("learn", self.contextual(i, need), str(i))
+        self.assertFalse(self.invoke("compose", cues=["自嘲"])["rules"])
+        self.assertIn("joke", self.invoke("compose", cues=["眼前", "自嘲"])["rules"])
+
+    def test_scope_boundary_changes_pause(self):
+        self.scoped_train()
+        self.invoke("learn", self.contextual(3, skip=["沉重"]), "3")
+        self.assertFalse(self.invoke("use")["rules"])
+        self.invoke("retract", doc="3")
+        self.assertIn("joke", self.invoke("use")["rules"])
+        self.invoke("retract", doc="2")
+        self.assertFalse(self.invoke("use")["rules"])
+
+    def test_scope_pin_and_mute(self):
+        self.scoped_train(True)
+        self.invoke("mute", {"key": "joke"})
+        x = self.invoke("compose", cues=["自嘲"])
+        self.assertEqual(x["muted"], ["joke"])
+        self.assertNotIn("scopes", x)
+        self.assertFalse(x["rules"])
+        self.invoke("pin", {"key": "joke", "rule": "保留本人原有括号"})
+        self.assertEqual(self.invoke("compose")["rules"], {"joke": "保留本人原有括号"})
+        self.invoke("unpin", {"key": "joke"})
+        self.assertFalse(self.invoke("compose")["rules"])
+        self.invoke("pause")
+        self.assertNotIn("scopes", self.invoke("compose", cues=["自嘲"]))
+
+    def test_scope_invalid_input(self):
+        self.invoke("enable")
+        for need, skip in [
+            ([], []),
+            (["自嘲"], ["自嘲"]),
+            (["自嘲", "自嘲"], []),
+            (["求答", "仅告知"], []),
+            (["地址和个人资料"], []),
+            (["冲突"], ["转念", "交谈", "回望", "沉重"]),
+        ]:
+            self.invoke("learn", self.contextual(1, need, skip), "1", ok=False)
+        self.invoke("compose", cues=["求答", "仅告知"], ok=False)
+        self.invoke("learn", self.contextual(2), "2", cues=["自嘲"], ok=False)
+        self.assertFalse(self.invoke("show")["documents"])
+
+    def test_context_not_saved(self):
+        self.scoped_train()
+        f = self.home / ".rewrite-chinese" / "profiles.sqlite3"
+        content = f.read_bytes()
+        self.invoke("compose", cues=["指路", "自嘲"])
+        self.assertEqual(f.read_bytes(), content)
+        self.assertNotIn("走错了门".encode(), content)
+
+    def test_scope_excludes_trim_and_relearn(self):
+        self.invoke("enable")
+        for i in (1, 2):
+            p = self.cut(i)
+            p["signals"][0]["scope"] = {"need": ["眼前"], "skip": ["未决"]}
+            self.invoke("learn", p, str(i))
+        x = self.invoke("compose", cues=["眼前", "未决"])
+        self.assertNotIn("trims", x)
+        self.assertNotIn("scopes", x)
+        self.assertFalse(x["rules"])
+        self.assertIn("trims", self.invoke("compose", cues=["眼前"]))
+        self.invoke("learn", self.cut(2), "2")
+        self.assertFalse(self.invoke("use")["rules"])
+
+    def test_rescope_preserves_newer_counterexample(self):
+        self.invoke("enable")
+        self.invoke("examples-on")
+        for i in [1, 2, 3]:
+            e = self.contextual(i)
+            if i == 3:
+                e["signals"][0]["polarity"] = -1
+            else:
+                del e["signals"][0]["scope"]
+            self.invoke("learn", e, str(i))
+        for i in [1, 2]:
+            self.invoke("learn", self.contextual(i), str(i))
+        self.assertEqual(self.invoke("show")["documents"], ["1", "2", "3"])
+        active = self.invoke("compose", cues=["自嘲"])
+        self.assertFalse(active["rules"])
+        self.assertEqual(active["example_ids"], ["1", "2", "3"])
+        self.invoke("retract", doc="3")
+        self.assertIn("joke", self.invoke("compose", cues=["自嘲"])["rules"])
+
+    def test_reprocessing_old_draft_does_not_evict_last_examples(self):
+        self.scoped_train(True)
+        for i in [3, 4, 1]:
+            self.invoke("learn", self.contextual(i), str(i))
+        self.assertEqual(self.invoke("use")["example_ids"], ["2", "3", "4"])
+
+    def test_reject_short_copied_rule_and_key(self):
+        self.invoke("enable")
+        for k, v in [
+            ("rule", "才发现走错了门"),
+            ("rule", "才发现，走错了门。"),
+            ("key", "走错了门"),
+        ]:
+            e = self.contextual(1)
+            e["signals"][0][k] = v
+            self.invoke("learn", e, "1", ok=False)
+        self.assertFalse(self.invoke("show")["documents"])
+
+    def exception(self, n=3, cue="顾及别人"):
+        before = f"我可真行啊，扶他走了{n}步。"
+        after = f"扶他走了{n}步。"
+        return {
+            "before": before,
+            "after": after,
+            "signals": [
+                {
+                    "before": before,
+                    "after": after,
+                    "key": "joke",
+                    "polarity": -1,
+                    "rule": "担心对方难受时只写自己做过的事",
+                    "except": {"cue": cue, "removed": "我可真行啊", "kept": "扶他走了"},
+                }
+            ],
+        }
+
+    def test_exception_retain_normal(self):
+        self.scoped_train(True)
+        self.invoke("learn", self.exception(), "3")
+        yes = self.invoke("compose", cues=["自嘲"])
+        no = self.invoke("compose", cues=["自嘲", "顾及别人"])
+        self.assertIn("joke", yes["rules"])
+        self.assertNotIn("hold", yes)
+        self.assertFalse(no["rules"])
+        self.assertNotIn("scopes", no)
+        self.assertEqual(no["hold"]["joke"][0]["count"], 1)
+        self.assertEqual(yes["examples"], no["examples"])
+        self.assertFalse(
+            self.invoke("compose", scene="他人", cues=["顾及别人"])["enabled"]
+        )
+
+    def test_exception_retract_and_count(self):
+        self.scoped_train()
+        for n in (3, 4):
+            self.invoke("learn", self.exception(n), str(n))
+        self.assertEqual(self.invoke("show")["exceptions"]["joke"][0]["count"], 2)
+        self.invoke("learn", self.exception(4), "4")
+        self.invoke("retract", doc="3")
+        self.assertEqual(self.invoke("show")["exceptions"]["joke"][0]["count"], 1)
+        self.invoke("retract", doc="4")
+        self.assertNotIn("hold", self.invoke("compose", cues=["顾及别人", "自嘲"]))
+        self.assertIn("joke", self.invoke("compose", cues=["自嘲"])["rules"])
+
+    def test_exception_new_evidence(self):
+        self.scoped_train()
+        self.invoke("learn", self.exception(), "3")
+        for x in (4, 5):
+            msg = self.contextual(x, need=("顾及别人", "自嘲"))
+            self.invoke("learn", msg, str(x))
+            res = self.invoke("compose", cues=["顾及别人", "自嘲"])
+            if x == 4:
+                self.assertTrue(res["hold"]["joke"][0]["disputed"])
+            else:
+                self.assertNotIn("hold", res)
+                self.assertIn("joke", res["rules"])
+        self.invoke("retract", doc="4")
+        self.assertIn("hold", self.invoke("compose", cues=["顾及别人", "自嘲"]))
+
+    def test_exception_negative_validation(self):
+        self.scoped_train()
+        for attr, x in [
+            ("cue", "捏造"),
+            ("removed", "扶他走了"),
+            ("removed", "行"),
+            ("removed", "原文没有"),
+            ("kept", "我可真行啊"),
+            ("kept", "xx"),
+            ("kept", None),
+            ("cue", []),
+            ("other", ""),
+        ]:
+            e = self.exception()
+            e["signals"][0]["except"][attr] = x
+            self.invoke("learn", e, "3", ok=False)
+        for key, value in [("scope", {}), ("trim", {}), ("polarity", 1)]:
+            e = self.exception()
+            e["signals"][0][key] = value
+            self.invoke("learn", e, "3", ok=False)
+        self.assertNotIn("exceptions", self.invoke("show"))
+
+    def test_exception_overrides(self):
+        self.scoped_train()
+        self.invoke("learn", self.exception(), "3")
+        self.invoke("mute", {"key": "joke"})
+        self.assertNotIn("hold", self.invoke("compose", cues=["顾及别人"]))
+        self.invoke("pin", {"key": "joke", "rule": "按事实顺序写清经过"})
+        p = self.invoke("compose", cues=["顾及别人"])
+        self.assertNotIn("hold", p)
+        self.assertEqual(p["rules"]["joke"], "按事实顺序写清经过")
+        self.invoke("unpin", {"key": "joke"})
+        self.assertIn("hold", self.invoke("compose", cues=["顾及别人"]))
+
+    def test_exception_privacy_and_absence(self):
+        self.scoped_train()
+        e = self.exception()
+        self.invoke("learn", e, "3")
+        for phrase in ["我可真行啊", "扶他走了"]:
+            self.assertNotIn(phrase, str(self.invoke("show")))
+            self.assertNotIn(
+                phrase.encode(),
+                (self.home / ".rewrite-chinese" / "profiles.sqlite3").read_bytes(),
+            )
+        self.invoke("pause")
+        self.assertNotIn("hold", self.invoke("compose", cues=["顾及别人"]))
+        self.invoke("enable")
+        e["signals"] = []
+        self.invoke("learn", e, "3")
+        self.assertNotIn("exceptions", self.invoke("show"))
+        self.assertIn(
+            "joke", self.invoke("compose", cues=["自嘲", "顾及别人"])["rules"]
+        )
+
+    def test_verified_tail_position(self):
+        self.invoke("enable")
+        item = self.exception()
+        x = item["signals"][0]
+        x["except"] = {"cue": "交代动机", "edge": "尾", "kept": "我摇了摇头"}
+        x["before"] = item["before"] = "他问我同意吗？我摇了摇头。"
+        x["after"] = item["after"] = "我摇了摇头。还得跟他讲清楚缘由。"
+        x["rule"] = "留住自己才知道的原因"
+        x["key"] = "close"
+        self.invoke("learn", item, "1")
+        self.assertEqual(
+            self.invoke("compose", cues=["交代动机"])["hold"]["close"][0]["count"], 1
+        )
+        for wrong in [
+            "按他的说法，我摇了摇头。",
+            "我摇了摇头。我摇了摇头以后才说完。",
+            "后来我还是答应了。",
+        ]:
+            x["after"] = item["after"] = wrong
+            self.invoke("learn", item, "1", ok=False)
+        self.invoke("retract", doc="1")
+        self.assertNotIn("hold", self.invoke("compose", cues=["交代动机"]))
+
+
+class DraftSelection(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        row = next(
+            r for r in json.loads((ROOT / "index.json").read_text())["skills"]
+            if r["slug"] == SLUG
+        )
+        pkg = ROOT / row["file"]
+        assert hashlib.sha256(pkg.read_bytes()).hexdigest() == row["sha256"]
+        with ZipFile(pkg) as z:
+            cls.p = z.extract("rewrite-chinese/scripts/select_draft.py", cls.tmp.name)
+        cls.runtime = runpy.run_path(cls.p)
+
+    def make(
+        self,
+        risks=(0, 0, 0),
+        ai=(2, 1, 0),
+        voice=(4, 4, 4),
+        ranks=(1, 2, 3),
+        drafts=("甲稿", "乙稿", "丙稿"),
+    ):
+        src = dict(
+            original="这是一份需要修改的稿子。",
+            request="请改写",
+            examples=["这是一份旧作。"],
+            drafts=list(drafts),
+        )
+        packets = self.runtime["prepare"](src)
+        item = dict(source=src, key=packets["key"])
+        for role in ("fact", "desk"):
+            marks = {}
+            for l, i in zip("ABC", item["key"][role]):
+                marks[l] = (
+                    [risks[i], "原意已核对"]
+                    if role == "fact"
+                    else [ai[i], voice[i], ranks[i], "措辞依据"]
+                )
+                self.assertEqual(packets[role]["texts"][l], drafts[i])
+            item[role] = {"id": packets[role]["id"], "marks": marks}
+        return item
+
+    def choose(self, *a, **kw):
+        result = self.runtime["resolve"](self.make(*a, **kw))
+        if result["index"] != None:
+            self.assertEqual(result["text"], ["甲稿", "乙稿", "丙稿"][result["index"]])
+        return result["index"]
+
+    def test_review_anonymous(self):
+        src = self.make()["source"]
+        x = self.runtime["prepare"](src)
+        self.assertEqual(set(x["fact"]), {"request", "original", "texts", "id"})
+        self.assertEqual(
+            set(x["desk"]), {"request", "original", "texts", "id", "examples"}
+        )
+        self.assertNotEqual(x["desk"]["id"], x["fact"]["id"])
+        self.assertNotEqual(
+            x["key"]["nonce"], self.runtime["prepare"](src)["key"]["nonce"]
+        )
+
+    def test_review_policy(self):
+        for i in range(25):
+            self.assertEqual(self.choose(), 2)
+            self.assertEqual(self.choose((0, 0, 2)), 1)
+            self.assertEqual(self.choose((0, 0, 1), ai=(2, 1, 0)), 2)
+            self.assertEqual(self.choose((0, 0, 1), ai=(2, 1, 1)), 1)
+            self.assertEqual(self.choose(ai=(0, 0, 0), voice=(2, 5, 4)), 1)
+            self.assertEqual(self.choose(ai=(1, 1, 1), ranks=(2, 3, 1)), 2)
+
+    def test_all_rejected(self):
+        x = self.make((2, 2, 2))
+        o = self.runtime["resolve"](x)
+        self.assertIsNone(o["index"])
+        self.assertEqual(o["text"], x["source"]["original"])
+        self.assertEqual(o["order"], [])
+
+    def test_duplicates_cannot_avoid_veto(self):
+        x = self.make((0, 2, 0), drafts=("甲", "乙", "乙"))
+        self.assertEqual(self.runtime["resolve"](x)["index"], 0)
+
+    def test_changed_input_rejected(self):
+        for k in ["original", "request", "drafts", "examples"]:
+            x = self.make()
+            if isinstance(x["source"][k], list):
+                x["source"][k][0] += "改"
+            else:
+                x["source"][k] += "改"
+            with self.assertRaises(ValueError):
+                self.runtime["resolve"](x)
+
+    def test_no_cross_review(self):
+        for role in ["fact", "desk"]:
+            x = self.make()
+            x[role] = self.make()[role]
+            with self.assertRaises(ValueError):
+                self.runtime["resolve"](x)
+
+    def test_malformed_marks(self):
+        for role, bad in [
+            ("fact", [-1, "疑"]),
+            ("fact", [3, "疑"]),
+            ("fact", [True, "错"]),
+            ("desk", [1, 6, 1, "声"]),
+            ("desk", [2, 1, 0, "审"]),
+            ("desk", [0, 2, 2, ""]),
+            ("desk", [1, 1.5, 1, "噪"]),
+            ("desk", [0, 4, 3]),
+        ]:
+            x = self.make()
+            x[role]["marks"]["A"] = bad
+            with self.assertRaises(ValueError):
+                self.runtime["resolve"](x)
+        x = self.make()
+        x["key"]["desk"] = [0, 0, 1]
+        with self.assertRaises(ValueError):
+            self.runtime["resolve"](x)
+        x = self.make(ranks=(1, 2, 2))
+        with self.assertRaises(ValueError):
+            self.runtime["resolve"](x)
+
+    def test_cli_and_private_failures(self):
+        x = self.make()
+        for op, v in [("prepare", x["source"]), ("resolve", x)]:
+            r = subprocess.run(
+                [sys.executable, "-IB", self.p, op],
+                input=json.dumps(v),
+                text=True,
+                capture_output=True,
+                check=True,
+            )
+            self.assertTrue(json.loads(r.stdout))
+        for bad in [
+            '{"original":"我的私密原文","original":"1"}',
+            '{"original":"我的私密原文"}',
+            "[]",
+            "{",
+        ]:
+            r = subprocess.run(
+                [sys.executable, "-IB", self.p, "prepare"],
+                input=bad,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotEqual(r.returncode, 0)
+            self.assertFalse(r.stdout)
+            self.assertNotIn("私密原文", r.stderr)
 
 
 if __name__ == "__main__":
