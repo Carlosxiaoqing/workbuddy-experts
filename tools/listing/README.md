@@ -4,10 +4,11 @@
 
 | 资产 | 类型 | 本地自测 | 上架资料 |
 |---|---|---|---|
-| 批量改名预检 | Skill | 36 项 × 2 版本 | [rename-plan-preflight.md](rename-plan-preflight.md) |
+| 发票查重汇总与报销单生成 | Skill | 8 项 | [invoice-expense-sheet.md](invoice-expense-sheet.md) |
+| 文件查重、改名与分类整理 | Skill | 47 项 | [rename-plan-preflight.md](rename-plan-preflight.md) |
 | PPT 发出前检查 | Skill | 24 项 × 2 版本 | [pptx-handoff-check.md](pptx-handoff-check.md) |
 | 会议催办前核对 | Skill | 28 项 × 2 版本 | [meeting-action-proof.md](meeting-action-proof.md) |
-| Word 模板证据填充 | Skill | 25 项 × 2 版本 | [word-template-confirmed.md](word-template-confirmed.md) |
+| Excel批量填Word表单 | Skill | 34 项 | [word-template-confirmed.md](word-template-confirmed.md) |
 | CSV 导入保真检查 | Skill | 34 项 × 2 版本 | [csv-import-fidelity.md](csv-import-fidelity.md) |
 | 文件发出前查漏件和隐藏信息 | 专家 | 36 项 | [office-handoff-auditor.md](office-handoff-auditor.md) |
 | 供应商报价复核官 | 专家 | 66 项＋11 指标固定基准 × 2 版本 | [supplier-quote-reviewer.md](supplier-quote-reviewer.md) |

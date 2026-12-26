@@ -1,6 +1,6 @@
 # 文件发出前查漏件和隐藏信息 · 1.1.0
 
-本地自测通过；WorkBuddy 桌面未测；审核中。
+本地自测通过；WorkBuddy 桌面未测；已发布。
 
 [安装包](../../experts/office-handoff-auditor/office-handoff-auditor-1.1.0.zip) · [图标](assets/office-handoff-auditor.png) · [合成输出](../qa/office-handoff-auditor/文件外发检查.html) · [验收](../qa/office-handoff-auditor/README.md)
 

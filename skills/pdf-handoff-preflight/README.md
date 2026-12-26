@@ -1,5 +1,7 @@
 # PDF 发出前检查 · 1.0.0
 
+> 独立入口已下架。请使用 [文件发出前查漏件和隐藏信息](../../experts/office-handoff-auditor/README.md)。此处保留历史验收资料。
+
 **Skill · [下载同目录 ZIP：pdf-handoff-preflight-1.0.0.zip](pdf-handoff-preflight-1.0.0.zip)** · [合成检查报告](../../tools/qa/pdf-handoff-preflight/expected/report.md)
 
 **解决什么：** 合同、报价或项目附件发给别人之前，标记 PDF 的内嵌/关联附件、批注位置、疑似图像页，说明哪些文件或页面没有查全。不抄正文、附件名、链接或批注原文。
@@ -35,7 +37,7 @@ Windows 可用 `py -3 -m venv .pdf-qa-env`，后两行把解释器换成 `.\.pdf
 
 ## 验证范围
 
-Linux Python 3.12.16、`pypdf==7.4.2` 下最终 ZIP 解包后 **42 项**合成测试通过；覆盖附件和批注、第 2 页图像、第 3 页混合、加密/损坏/部分可读、上下限、多个文件和输出隐私。不读取真实文档。**WorkBuddy 桌面和 Windows/macOS 未实测；已发布。** [Adobe 文档清理说明](https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redactable-data.html)另行解释隐藏内容与脱敏操作，本技能不执行这些操作。
+Linux Python 3.12.16、`pypdf==7.4.2` 下最终 ZIP 解包后 **42 项**合成测试通过；覆盖附件和批注、第 2 页图像、第 3 页混合、加密/损坏/部分可读、上下限、多个文件和输出隐私。不读取真实文档。**WorkBuddy 桌面和 Windows/macOS 未实测；已下架。** [Adobe 文档清理说明](https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redactable-data.html)另行解释隐藏内容与脱敏操作，本技能不执行这些操作。
 
 ## 上架资料
 

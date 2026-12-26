@@ -13,9 +13,9 @@ from xml.etree import ElementTree as E
 
 QA=Path(__file__).resolve().parent
 SLUG="word-template-confirmed"
-ZIP=QA.parents[2]/"skills"/SLUG/(SLUG+"-1.0.0.zip")
+ZIP=QA.parents[2]/"skills"/SLUG/(SLUG+"-1.1.0.zip")
 MAKE=runpy.run_path(str(QA/"fixture.py"))["make"]
-SHA="d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2"
+SHA="a8019c235f16cb2c71e9bfcc737a6561bb9fc7eaa5ac7300a41b73ff23759db2"
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
@@ -26,8 +26,8 @@ class TestFill(unittest.TestCase):
         cls.root=Path(cls.tmp.name)
         assert hashlib.sha256(ZIP.read_bytes()).hexdigest()==SHA
         with zipfile.ZipFile(ZIP) as z:
-            assert z.testzip() is None and len(z.namelist())==6
-            assert set(z.namelist())=={SLUG+"/"+u for u in ["SKILL.md","release.json","scripts/fill.py","references/fields.md","references/demo.docx","references/demo_values.json"]}
+            assert z.testzip() is None and len(z.namelist())==10
+            assert set(z.namelist())=={SLUG+"/"+u for u in ["scripts/batch.py","references/roster.xlsx","references/notice.docx","references/requirements.txt","SKILL.md","release.json","scripts/fill.py","references/fields.md","references/demo.docx","references/demo_values.json"]}
             z.extractall(cls.root)
         cls.pkg=cls.root/SLUG
         cls.ctl=cls.pkg/"scripts/fill.py"

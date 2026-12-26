@@ -1,5 +1,7 @@
 # 会议催办前核对 · 1.0.0
 
+> 独立入口已下架。请使用 [会议纪要转Excel待办清单](../../experts/project-change-impact-reviewer/README.md)。此处保留历史验收资料。
+
 **Skill · [下载同目录 ZIP：meeting-action-proof-1.0.0.zip](meeting-action-proof-1.0.0.zip)**
 
 **解决什么：** 催办前逐行核对行动事项是否有纪要原句、明确责任人及截止日，再按指定日期区分到期和待核。日期到了并不代表任务没完成。

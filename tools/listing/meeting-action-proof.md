@@ -1,6 +1,8 @@
 # 会议催办前核对 · WorkBuddy 上架资料
 
-**本地自测通过；WorkBuddy 桌面待验收；已发布。**
+> 独立入口已下架。请使用 [会议纪要转Excel待办清单](../../experts/project-change-impact-reviewer/README.md)。此处保留历史验收资料。
+
+**本地自测通过；WorkBuddy 桌面待验收；已下架。**
 
 | 字段 | 内容 |
 |---|---|

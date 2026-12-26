@@ -6,6 +6,7 @@ from pathlib import Path
 N=512
 BASE=Path(__file__).resolve().parent
 COLORS={
+ "invoice-expense-sheet":((18,56,62),(16,133,113),"quote"),
  "lesson-plan-deck":((22,54,72),(35,137,107),"slides"),
  "pptx-text-restyle":((46,31,71),(132,78,144),"slides"),
  "excel-merge-review":((12,52,63),(27,135,113),"csv"),

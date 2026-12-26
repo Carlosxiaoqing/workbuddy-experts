@@ -1,5 +1,7 @@
 # 同内容重复文件定位 · 1.0.0
 
+> 不单独提报。请使用 [文件查重、改名与分类整理](../../skills/rename-plan-preflight/README.md)。此处保留历史验收资料。
+
 **Skill · [下载同级 ZIP：exact-duplicate-files-1.0.0.zip](exact-duplicate-files-1.0.0.zip)** · [演示报告预览](../../tools/qa/exact-duplicate-files/expected/report.md)
 
 **解决什么：** 找出资料备份、收集和交接中真正内容相同的文件，不把同名、同大小误认为重复，不把同一文件的额外路径当成新的副本。

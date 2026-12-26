@@ -4,40 +4,43 @@
     {
       "slug": "rename-plan-preflight",
       "kind": "skill",
-      "short": "批量改名先查重名、循环和扩展名变化；只生成核对单，不执行改名。",
-      "long": "用原名与新名的 CSV 对照表核对一个目录里的文件名。提前标出多个文件撞同一目标、仅大小写或 Unicode 形式不同、互换与循环、目标已被占用或扩展名变化等问题。只看该目录直接条目的名称和类型，不打开文件正文，不递归扫描。",
+      "short": "先预览文件查重和改名结果，再按类型整理到新目录。保留全部原件和重复副本，可按对照表恢复原名。",
+      "long": "同一目录中用户点名的 1–512 个普通文件，合计最多 2 GiB，可指定编号前缀。本地 HTML 对照表与 plan.json。确认后按扩展名分类生成副本，可按原名再导出。读取选定内容做精确查重，不递归，不跟随链接，不删除重复文件或修改原件。仅复制文件内容，不保留原有时间、扩展属性及硬链接关系。",
       "roles": [
-        "项目助理",
-        "资料管理员",
-        "运营人员"
+        "办公室人员",
+        "项目助理"
       ],
-      "industry": "综合行政、工程资料、内容运营；跨行业通用",
+      "industry": "办公",
       "triggers": [
-        "批量改名前预览",
-        "找出重命名冲突",
-        "检查文件名映射"
+        "文件查重",
+        "批量改名",
+        "分类整理"
       ],
       "examples": [
-        "跑内置样例，告诉我哪两个文件会互相占用名称。",
-        "按提交的原名/新名 CSV 检查这个指定目录。",
-        "定位重名、保留名与扩展名变化，不执行改名。"
+        "演示四个文件怎么查重、改名和分类，给我看对照表。",
+        "先检查我选的文件哪些内容相同，按类型分类，预览改成项目名加序号的效果。",
+        "我已确认这份整理方案，按预览另存副本，保留全部原文件。"
       ],
-      "inputs": "1 个指定本地目录；两列 UTF-8 CSV 清单。",
-      "outputs": "本地 HTML 或 JSON，列出可行候选、需复核、无变化。",
-      "scope": "只看目录名称和类型；不移动、删除、重命名或改内容。",
-      "cases": 36,
-      "version": "1.0.1",
+      "inputs": "同一目录中用户点名的 1–512 个普通文件，合计最多 2 GiB，可指定编号前缀。",
+      "outputs": "本地 HTML 对照表与 plan.json。确认后按扩展名分类生成副本，可按原名再导出。",
+      "scope": "读取选定内容做精确查重，不递归，不跟随链接，不删除重复文件或修改原件。仅复制文件内容，不保留原有时间、扩展属性及硬链接关系。",
+      "cases": 47,
+      "version": "1.1.0",
       "display_name": {
-        "zh": "批量改名预检",
-        "en": "Batch Rename Preflight"
+        "zh": "文件查重、改名与分类整理",
+        "en": "Find Duplicates and Organize Files"
       },
-      "package_display_short_zh": "先看批量改名对照表，查清重名、循环与跨系统文件名冲突，不改动原文件。",
-      "package_file": "skills/rename-plan-preflight/rename-plan-preflight-1.0.1.zip",
-      "sha256": "32cbeeb4d83afaa0374d83e40b5c965ec1bd960df216460cda6abae0c9aa12a6",
+      "package_display_short_zh": "先预览文件查重和改名结果，再按类型整理到新目录。保留全部原件和重复副本，可按对照表恢复原名。",
+      "package_file": "skills/rename-plan-preflight/rename-plan-preflight-1.1.0.zip",
+      "sha256": "0488f0d708ef04ab2474291bdc70d9dfca70b450c808ef5c43f2297559f8d938",
       "qa_guide": "tools/qa/rename-plan-preflight/README.md",
       "icon_path": "tools/listing/assets/rename-plan-preflight.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
-      "marketplace_tags": [],
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "marketplace_tags": [
+        "文件查重",
+        "批量改名",
+        "分类整理"
+      ],
       "expert_category_id": null,
       "expert_category_name": null,
       "suggested_service_category": {
@@ -47,8 +50,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
       "desktop_verified": false
     },
     {
@@ -87,7 +90,7 @@
       "sha256": "f567c6bf2fce676ab26c48ec7e76b608549d8a357c4a28256406da70da3e9c82",
       "qa_guide": "tools/qa/pptx-handoff-check/README.md",
       "icon_path": "tools/listing/assets/pptx-handoff-check.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已下架",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -99,7 +102,7 @@
       },
       "backoffice_fields_verified": false,
       "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_published": false,
       "desktop_verified": false
     },
     {
@@ -137,7 +140,7 @@
       "sha256": "b6e4289f260330e1b4021c61c23bf0a0f6d1c00094ea10f9c9fb691dbcab3604",
       "qa_guide": "tools/qa/meeting-action-proof/README.md",
       "icon_path": "tools/listing/assets/meeting-action-proof.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已下架",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -149,47 +152,50 @@
       },
       "backoffice_fields_verified": false,
       "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_published": false,
       "desktop_verified": false
     },
     {
       "slug": "word-template-confirmed",
       "kind": "skill",
-      "short": "只用已确认字段填充 Word 的显式占位符；保留模板结构并附字段来源。",
-      "long": "先清点普通 DOCX 正文、表格及页眉页脚的双花括号字段，再根据已确认的内容和来源填写到独立副本。字段不齐、配置冲突或模板结构不支持时停下，不改原件、不猜录音信息，也不决定或修改合同实质条款。可保留原有文字样式结构，仍需人工查看成稿排版。",
+      "short": "把Excel名单逐行填入Word模板，每行生成一份可编辑文档。同名不覆盖，缺少信息的行单独列出。",
+      "long": "纯值 XLSX 名单和普通 DOCX 模板，表头对应模板中的 {{姓名}} 等显式占位符，最多 500 行、100 列。按行号生成可编辑 Word 文档，另附 Excel 生成清单，可选将指定列用于文件名。缺项、公式、错误值和不可靠的数字格式列入核对。编号须存为文本。不能猜填普通空格，不代签或发送。",
       "roles": [
-        "行政文员",
-        "采购助理",
-        "合同及交付资料经办"
+        "人事专员",
+        "培训组织者"
       ],
-      "industry": "行政、人事、采购、项目文书；跨行业通用，不属于提供法律服务",
+      "industry": "办公",
       "triggers": [
-        "Word 模板占位符",
-        "用已确认字段填表",
-        "Word 字段来源对照"
+        "批量填表",
+        "Word模板",
+        "Excel名单"
       ],
       "examples": [
-        "先清点我给的 DOCX 中的双花括号字段，不填。",
-        "用内置模拟字段填交接单，给副本和来源清单。",
-        "验收日没确认，不猜日期，不产生成稿。"
+        "用内置名单和培训通知模板批量生成 Word，看看哪些行缺资料。",
+        "按这份 Excel 名单填写 Word 表单，每人一份。文件名用行号和姓名，重名也保留。",
+        "检查模板占位符和名单列名是否匹配，缺少必填信息的行先列出来。"
       ],
-      "inputs": "1 份普通 DOCX；填写时另需已确认字段 JSON。",
-      "outputs": "新的 DOCX 副本与本地 JSON 清单；未满足条件只报告。",
-      "scope": "只改新副本的显式字段；不执行域、不改条款、不签章或发送。",
-      "cases": 25,
+      "inputs": "纯值 XLSX 名单和普通 DOCX 模板，表头对应模板中的 {{姓名}} 等显式占位符，最多 500 行、100 列。",
+      "outputs": "按行号生成可编辑 Word 文档，另附 Excel 生成清单，可选将指定列用于文件名。",
+      "scope": "缺项、公式、错误值和不可靠的数字格式列入核对。编号须存为文本。不能猜填普通空格，不代签或发送。",
+      "cases": 34,
       "interop": "另过独立 python-docx 生成及读取交叉测试",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "display_name": {
-        "zh": "Word 模板证据填充",
-        "en": "Word Template Fill with Evidence"
+        "zh": "Excel批量填Word表单",
+        "en": "Excel Rows to Word Forms"
       },
-      "package_display_short_zh": "对照确认字段填写 Word 的显式占位符，保留原模板和版式结构，不猜缺失值、不改条款。",
-      "package_file": "skills/word-template-confirmed/word-template-confirmed-1.0.0.zip",
-      "sha256": "d4def5866a84314c7a9d28248d834ce5902f929c822a244a853a6506a79b58d2",
+      "package_display_short_zh": "把Excel名单逐行填入Word模板，每行生成一份可编辑文档。同名不覆盖，缺少信息的行单独列出。",
+      "package_file": "skills/word-template-confirmed/word-template-confirmed-1.1.0.zip",
+      "sha256": "a8019c235f16cb2c71e9bfcc737a6561bb9fc7eaa5ac7300a41b73ff23759db2",
       "qa_guide": "tools/qa/word-template-confirmed/README.md",
       "icon_path": "tools/listing/assets/word-template-confirmed.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
-      "marketplace_tags": [],
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "marketplace_tags": [
+        "批量填表",
+        "Word模板",
+        "Excel名单"
+      ],
       "expert_category_id": null,
       "expert_category_name": null,
       "suggested_service_category": {
@@ -199,8 +205,8 @@
         "ui_confirmed": false
       },
       "backoffice_fields_verified": false,
-      "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_submitted": false,
+      "marketplace_published": false,
       "desktop_verified": false
     },
     {
@@ -238,7 +244,7 @@
       "sha256": "8e5fdaa069eb5a12e8c90ffab847862246b07bd3105552f6f1aea883816828d5",
       "qa_guide": "tools/qa/csv-import-fidelity/README.md",
       "icon_path": "tools/listing/assets/csv-import-fidelity.png",
-      "status": "本地自测通过；WorkBuddy 桌面待验收；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面待验收；已下架",
       "marketplace_tags": [],
       "expert_category_id": null,
       "expert_category_name": null,
@@ -250,7 +256,7 @@
       },
       "backoffice_fields_verified": false,
       "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_published": false,
       "desktop_verified": false
     },
     {
@@ -288,7 +294,7 @@
       "sha256": "a8397ef192cde97f0d283e7af2d8e92f116b0847cff3b6283ce5bd0de157f750",
       "qa_guide": "tools/qa/office-handoff-auditor/README.md",
       "icon_path": "tools/listing/assets/office-handoff-auditor.png",
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "marketplace_tags": [
         "外发检查",
         "隐藏信息",
@@ -304,7 +310,7 @@
       },
       "backoffice_fields_verified": true,
       "marketplace_submitted": true,
-      "marketplace_published": false,
+      "marketplace_published": true,
       "desktop_verified": false,
       "marketplace_categories": [
         "项目质量"
@@ -414,9 +420,9 @@
       },
       "backoffice_fields_verified": true,
       "marketplace_submitted": true,
-      "marketplace_published": false,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "8b0681e6445b2da21381a21a914c011a7584edb6c657a67b7eed3f4ae32579fe",
       "marketplace_categories": [
         "项目质量",
@@ -622,9 +628,9 @@
       },
       "backoffice_fields_verified": false,
       "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已下架",
       "sha256": "a95b9217a7ff2254931e021233a8f8b55c7005d482ac26c21564d14de7f6263c"
     },
     {
@@ -676,9 +682,9 @@
       },
       "backoffice_fields_verified": true,
       "marketplace_submitted": true,
-      "marketplace_published": false,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "30f12dca7e4778e096af23ece4bb96c8b57bc3fc9845abb39498d7140980f563",
       "marketplace_categories": [
         "项目质量",
@@ -733,9 +739,9 @@
       },
       "backoffice_fields_verified": false,
       "marketplace_submitted": true,
-      "marketplace_published": true,
+      "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已下架",
       "sha256": "b5746fc143a52f9ab585816603dc7ec13e1665edf13a251e7cd07683743b9180"
     },
     {
@@ -1005,7 +1011,7 @@
       "marketplace_submitted": false,
       "marketplace_published": false,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "status": "本地自测通过；WorkBuddy 桌面未测；暂缓提报",
       "sha256": "36943243a7687cacbe2d374e61ba95e9b2c6df6bddaf4efebbda41fdca1ad782"
     },
     {
@@ -1162,9 +1168,9 @@
       },
       "backoffice_fields_verified": true,
       "marketplace_submitted": true,
-      "marketplace_published": false,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "a6fa969b0284f825a8cb396abb6b4f51842fc2ad3c7dbaea0fbe5959b191008c",
       "marketplace_categories": [
         "教育学习",
@@ -1220,14 +1226,67 @@
       },
       "backoffice_fields_verified": true,
       "marketplace_submitted": true,
-      "marketplace_published": false,
+      "marketplace_published": true,
       "desktop_verified": false,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
+      "status": "本地自测通过；WorkBuddy 桌面未测；已发布",
       "sha256": "bdc3290a8054f22c777089ceedc2c9d1aa8fbef32761299f6806bbcc31b34bfb",
       "marketplace_categories": [
         "办公协同",
         "效率工具"
       ]
+    },
+    {
+      "slug": "invoice-expense-sheet",
+      "kind": "skill",
+      "short": "批量读取带文字的PDF发票，按票号查重，生成Excel报销单和明细表，金额冲突或缺失的票单列待核。",
+      "long": "每批 1–100 份人民币电子发票 PDF，单页单票、含可提取文字和清晰的发票号码、开票日期、价税合计小写标签。可编辑 Excel，包含报销单、逐票明细、重复与冲突、缺项待核四页。扫描、加密、多页或字段不明的文件需人工核实。只按本批票据整理，不验真、不认定可报销、不提交。",
+      "inputs": "每批 1–100 份人民币电子发票 PDF，单页单票、含可提取文字和清晰的发票号码、开票日期、价税合计小写标签。",
+      "outputs": "可编辑 Excel，包含报销单、逐票明细、重复与冲突、缺项待核四页。",
+      "scope": "扫描、加密、多页或字段不明的文件需人工核实。只按本批票据整理，不验真、不认定可报销、不提交。",
+      "examples": [
+        "用内置的七份模拟发票生成一份报销单，解释哪些没计入。",
+        "把这些电子发票汇总到 Excel，按费用类别列金额，重复票只算一次。",
+        "核对这批发票，找出同号金额不同和缺少金额的文件，不提交报销。"
+      ],
+      "triggers": [
+        "发票查重",
+        "费用汇总",
+        "报销单"
+      ],
+      "marketplace_tags": [
+        "发票查重",
+        "费用汇总",
+        "报销单"
+      ],
+      "display_name": {
+        "zh": "发票查重汇总与报销单生成",
+        "en": "Invoice Review and Expense Workbook"
+      },
+      "roles": [
+        "报销申请人",
+        "行政人员"
+      ],
+      "industry": "办公",
+      "cases": 8,
+      "version": "1.0.0",
+      "package_display_short_zh": "批量读取带文字的PDF发票，按票号查重，生成Excel报销单和明细表，金额冲突或缺失的票单列待核。",
+      "package_file": "skills/invoice-expense-sheet/invoice-expense-sheet-1.0.0.zip",
+      "qa_guide": "tools/qa/invoice-expense-sheet/README.md",
+      "icon_path": "tools/listing/assets/invoice-expense-sheet.png",
+      "expert_category_id": null,
+      "expert_category_name": null,
+      "suggested_service_category": {
+        "top": "工具",
+        "subcategory": "办公",
+        "third_level": null,
+        "ui_confirmed": false
+      },
+      "backoffice_fields_verified": false,
+      "desktop_verified": false,
+      "sha256": "e653eac13df627aec6a518d848ddffe85f822dbae1f75d65eca33c192f092199",
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "marketplace_submitted": false,
+      "marketplace_published": false
     }
   ]
 }

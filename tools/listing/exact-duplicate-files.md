@@ -1,5 +1,7 @@
 # 同内容重复文件定位 · WorkBuddy 上架资料
 
+> 不单独提报。请使用 [文件查重、改名与分类整理](../../skills/rename-plan-preflight/README.md)。此处保留历史验收资料。
+
 **本地自测通过；WorkBuddy 桌面未测；未提审/未发布。**
 
 | 字段 | 内容 |

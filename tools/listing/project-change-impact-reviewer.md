@@ -1,6 +1,6 @@
 # 会议纪要转Excel待办清单 · 1.1.0
 
-本地自测通过；WorkBuddy 桌面未测；审核中。
+本地自测通过；WorkBuddy 桌面未测；已发布。
 
 [安装包](../../experts/project-change-impact-reviewer/project-change-impact-reviewer-1.1.0.zip) · [图标](assets/project-change-impact-reviewer.png) · [合成输出](../qa/project-change-impact-reviewer/会议待办.xlsx) · [验收](../qa/project-change-impact-reviewer/README.md)
 

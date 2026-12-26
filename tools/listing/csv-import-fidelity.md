@@ -1,6 +1,8 @@
 # CSV 导入保真检查 · WorkBuddy 上架资料
 
-**本地自测通过；WorkBuddy 桌面待验收；已发布。**
+> 独立入口已下架。请使用 [文件发出前查漏件和隐藏信息](../../experts/office-handoff-auditor/README.md)。此处保留历史验收资料。
+
+**本地自测通过；WorkBuddy 桌面待验收；已下架。**
 
 | 字段 | 内容 |
 |---|---|

@@ -30,7 +30,7 @@ python -IB skills/office-handoff-core/scripts/audit.py --full-demo --out "/已�
 
 ## 验证范围
 
-本地自测通过；WorkBuddy 桌面未测；审核中。只用合成数据验证脚本，没有验证实际客户文件。
+本地自测通过；WorkBuddy 桌面未测；已发布。只用合成数据验证脚本，没有验证实际客户文件。
 
 ## 上架资料
 
