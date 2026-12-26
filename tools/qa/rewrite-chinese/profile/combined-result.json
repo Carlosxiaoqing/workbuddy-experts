@@ -1,0 +1,796 @@
+{
+  "all": {
+    "total": {
+      "plain": 1440.0,
+      "paste": 187.5,
+      "profile": 134.5
+    },
+    "each": {
+      "plain": 48.0,
+      "paste": 6.25,
+      "profile": 4.48
+    },
+    "per100": {
+      "plain": 25.06,
+      "paste": 3.26,
+      "profile": 2.34
+    },
+    "zero": {
+      "plain": 2,
+      "paste": 12,
+      "profile": 16
+    },
+    "med": {
+      "plain": 45.5,
+      "paste": 2.0,
+      "profile": 0.0
+    },
+    "plain": {
+      "saved": 90.66,
+      "wtl": [
+        27,
+        2,
+        1
+      ]
+    },
+    "paste": {
+      "saved": 28.27,
+      "wtl": [
+        15,
+        8,
+        7
+      ]
+    }
+  },
+  "reviewers": [
+    {
+      "total": {
+        "plain": 1507,
+        "paste": 157,
+        "profile": 157
+      },
+      "each": {
+        "plain": 50.23,
+        "paste": 5.23,
+        "profile": 5.23
+      },
+      "per100": {
+        "plain": 26.23,
+        "paste": 2.73,
+        "profile": 2.73
+      },
+      "zero": {
+        "plain": 2,
+        "paste": 13,
+        "profile": 16
+      },
+      "med": {
+        "plain": 52.0,
+        "paste": 2.0,
+        "profile": 0.0
+      },
+      "plain": {
+        "saved": 89.58,
+        "wtl": [
+          27,
+          2,
+          1
+        ]
+      },
+      "paste": {
+        "saved": 0.0,
+        "wtl": [
+          15,
+          8,
+          7
+        ]
+      }
+    },
+    {
+      "total": {
+        "plain": 1373,
+        "paste": 218,
+        "profile": 112
+      },
+      "each": {
+        "plain": 45.77,
+        "paste": 7.27,
+        "profile": 3.73
+      },
+      "per100": {
+        "plain": 23.89,
+        "paste": 3.79,
+        "profile": 1.95
+      },
+      "zero": {
+        "plain": 2,
+        "paste": 13,
+        "profile": 19
+      },
+      "med": {
+        "plain": 45.5,
+        "paste": 2.0,
+        "profile": 0.0
+      },
+      "plain": {
+        "saved": 91.84,
+        "wtl": [
+          26,
+          3,
+          1
+        ]
+      },
+      "paste": {
+        "saved": 48.62,
+        "wtl": [
+          16,
+          10,
+          4
+        ]
+      }
+    }
+  ],
+  "authors": {
+    "A": {
+      "total": {
+        "plain": 114.5,
+        "paste": 66.0,
+        "profile": 0
+      },
+      "each": {
+        "plain": 38.17,
+        "paste": 22.0,
+        "profile": 0
+      },
+      "per100": {
+        "plain": 16.59,
+        "paste": 9.57,
+        "profile": 0.0
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 0,
+        "profile": 3
+      },
+      "med": {
+        "plain": 44.5,
+        "paste": 22,
+        "profile": 0
+      },
+      "plain": {
+        "saved": 100.0,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 100.0,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    "B": {
+      "total": {
+        "plain": 63.0,
+        "paste": 53.0,
+        "profile": 33
+      },
+      "each": {
+        "plain": 21.0,
+        "paste": 17.67,
+        "profile": 11
+      },
+      "per100": {
+        "plain": 12.28,
+        "paste": 10.33,
+        "profile": 6.43
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 0,
+        "profile": 1
+      },
+      "med": {
+        "plain": 23.5,
+        "paste": 17.5,
+        "profile": 15
+      },
+      "plain": {
+        "saved": 47.62,
+        "wtl": [
+          2,
+          0,
+          1
+        ]
+      },
+      "paste": {
+        "saved": 37.74,
+        "wtl": [
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    "C": {
+      "total": {
+        "plain": 208.0,
+        "paste": 0,
+        "profile": 9
+      },
+      "each": {
+        "plain": 69.33,
+        "paste": 0,
+        "profile": 3
+      },
+      "per100": {
+        "plain": 40.39,
+        "paste": 0.0,
+        "profile": 1.75
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 3,
+        "profile": 2
+      },
+      "med": {
+        "plain": 64.5,
+        "paste": 0,
+        "profile": 0
+      },
+      "plain": {
+        "saved": 95.67,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": null,
+        "wtl": [
+          0,
+          2,
+          1
+        ]
+      }
+    },
+    "D": {
+      "total": {
+        "plain": 112,
+        "paste": 11.5,
+        "profile": 4
+      },
+      "each": {
+        "plain": 37.33,
+        "paste": 3.83,
+        "profile": 1.33
+      },
+      "per100": {
+        "plain": 16.42,
+        "paste": 1.69,
+        "profile": 0.59
+      },
+      "zero": {
+        "plain": 1,
+        "paste": 1,
+        "profile": 2
+      },
+      "med": {
+        "plain": 22,
+        "paste": 3.5,
+        "profile": 0
+      },
+      "plain": {
+        "saved": 96.43,
+        "wtl": [
+          2,
+          1,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 65.22,
+        "wtl": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    "E": {
+      "total": {
+        "plain": 227,
+        "paste": 0,
+        "profile": 0
+      },
+      "each": {
+        "plain": 75.67,
+        "paste": 0,
+        "profile": 0
+      },
+      "per100": {
+        "plain": 42.04,
+        "paste": 0.0,
+        "profile": 0.0
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 3,
+        "profile": 3
+      },
+      "med": {
+        "plain": 74,
+        "paste": 0,
+        "profile": 0
+      },
+      "plain": {
+        "saved": 100.0,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": null,
+        "wtl": [
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    "F": {
+      "total": {
+        "plain": 151.5,
+        "paste": 7.5,
+        "profile": 6.5
+      },
+      "each": {
+        "plain": 50.5,
+        "paste": 2.5,
+        "profile": 2.17
+      },
+      "per100": {
+        "plain": 28.37,
+        "paste": 1.4,
+        "profile": 1.22
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 0,
+        "profile": 1
+      },
+      "med": {
+        "plain": 55.5,
+        "paste": 2,
+        "profile": 1
+      },
+      "plain": {
+        "saved": 95.71,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 13.33,
+        "wtl": [
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    "G": {
+      "total": {
+        "plain": 56.5,
+        "paste": 9,
+        "profile": 2.5
+      },
+      "each": {
+        "plain": 18.83,
+        "paste": 3,
+        "profile": 0.83
+      },
+      "per100": {
+        "plain": 11.17,
+        "paste": 1.78,
+        "profile": 0.49
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 1,
+        "profile": 2
+      },
+      "med": {
+        "plain": 9,
+        "paste": 1,
+        "profile": 0
+      },
+      "plain": {
+        "saved": 95.58,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 72.22,
+        "wtl": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    "H": {
+      "total": {
+        "plain": 320.5,
+        "paste": 2,
+        "profile": 53
+      },
+      "each": {
+        "plain": 106.83,
+        "paste": 0.67,
+        "profile": 17.67
+      },
+      "per100": {
+        "plain": 46.93,
+        "paste": 0.29,
+        "profile": 7.76
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 2,
+        "profile": 0
+      },
+      "med": {
+        "plain": 113,
+        "paste": 0,
+        "profile": 3
+      },
+      "plain": {
+        "saved": 83.46,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": -2550.0,
+        "wtl": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    "I": {
+      "total": {
+        "plain": 9.5,
+        "paste": 10,
+        "profile": 3.5
+      },
+      "each": {
+        "plain": 3.17,
+        "paste": 3.33,
+        "profile": 1.17
+      },
+      "per100": {
+        "plain": 1.74,
+        "paste": 1.83,
+        "profile": 0.64
+      },
+      "zero": {
+        "plain": 1,
+        "paste": 1,
+        "profile": 1
+      },
+      "med": {
+        "plain": 4.5,
+        "paste": 5,
+        "profile": 1
+      },
+      "plain": {
+        "saved": 63.16,
+        "wtl": [
+          2,
+          1,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 65.0,
+        "wtl": [
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    "J": {
+      "total": {
+        "plain": 177.5,
+        "paste": 28.5,
+        "profile": 23
+      },
+      "each": {
+        "plain": 59.17,
+        "paste": 9.5,
+        "profile": 7.67
+      },
+      "per100": {
+        "plain": 33.12,
+        "paste": 5.32,
+        "profile": 4.29
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 1,
+        "profile": 1
+      },
+      "med": {
+        "plain": 68.5,
+        "paste": 10,
+        "profile": 3
+      },
+      "plain": {
+        "saved": 87.04,
+        "wtl": [
+          3,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 19.3,
+        "wtl": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "genres": {
+    "个人随笔": {
+      "total": {
+        "plain": 187.0,
+        "paste": 38.5,
+        "profile": 26.5
+      },
+      "each": {
+        "plain": 31.17,
+        "paste": 6.42,
+        "profile": 4.42
+      },
+      "per100": {
+        "plain": 17.27,
+        "paste": 3.55,
+        "profile": 2.45
+      },
+      "zero": {
+        "plain": 1,
+        "paste": 2,
+        "profile": 2
+      },
+      "med": {
+        "plain": 22.25,
+        "paste": 5.0,
+        "profile": 1.75
+      },
+      "plain": {
+        "saved": 85.83,
+        "wtl": [
+          5,
+          1,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 31.17,
+        "wtl": [
+          3,
+          1,
+          2
+        ]
+      }
+    },
+    "公众号文章": {
+      "total": {
+        "plain": 177.5,
+        "paste": 119.0,
+        "profile": 33
+      },
+      "each": {
+        "plain": 29.58,
+        "paste": 19.83,
+        "profile": 5.5
+      },
+      "per100": {
+        "plain": 14.75,
+        "paste": 9.89,
+        "profile": 2.74
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 0,
+        "profile": 4
+      },
+      "med": {
+        "plain": 30.0,
+        "paste": 19.75,
+        "profile": 0.0
+      },
+      "plain": {
+        "saved": 81.41,
+        "wtl": [
+          5,
+          0,
+          1
+        ]
+      },
+      "paste": {
+        "saved": 72.27,
+        "wtl": [
+          5,
+          0,
+          1
+        ]
+      }
+    },
+    "工作汇报": {
+      "total": {
+        "plain": 320.0,
+        "paste": 11.5,
+        "profile": 13
+      },
+      "each": {
+        "plain": 53.33,
+        "paste": 1.92,
+        "profile": 2.17
+      },
+      "per100": {
+        "plain": 26.73,
+        "paste": 0.96,
+        "profile": 1.09
+      },
+      "zero": {
+        "plain": 1,
+        "paste": 4,
+        "profile": 4
+      },
+      "med": {
+        "plain": 55.5,
+        "paste": 0.0,
+        "profile": 0.0
+      },
+      "plain": {
+        "saved": 95.94,
+        "wtl": [
+          5,
+          1,
+          0
+        ]
+      },
+      "paste": {
+        "saved": -13.04,
+        "wtl": [
+          2,
+          3,
+          1
+        ]
+      }
+    },
+    "社交文案": {
+      "total": {
+        "plain": 377.0,
+        "paste": 11,
+        "profile": 55.5
+      },
+      "each": {
+        "plain": 62.83,
+        "paste": 1.83,
+        "profile": 9.25
+      },
+      "per100": {
+        "plain": 31.71,
+        "paste": 0.93,
+        "profile": 4.67
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 3,
+        "profile": 2
+      },
+      "med": {
+        "plain": 64.75,
+        "paste": 0.5,
+        "profile": 1.75
+      },
+      "plain": {
+        "saved": 85.28,
+        "wtl": [
+          6,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": -404.55,
+        "wtl": [
+          3,
+          1,
+          2
+        ]
+      }
+    },
+    "通知邮件": {
+      "total": {
+        "plain": 378.5,
+        "paste": 7.5,
+        "profile": 6.5
+      },
+      "each": {
+        "plain": 63.08,
+        "paste": 1.25,
+        "profile": 1.08
+      },
+      "per100": {
+        "plain": 35.24,
+        "paste": 0.7,
+        "profile": 0.61
+      },
+      "zero": {
+        "plain": 0,
+        "paste": 3,
+        "profile": 4
+      },
+      "med": {
+        "plain": 73.0,
+        "paste": 1.0,
+        "profile": 0.0
+      },
+      "plain": {
+        "saved": 98.28,
+        "wtl": [
+          6,
+          0,
+          0
+        ]
+      },
+      "paste": {
+        "saved": 13.33,
+        "wtl": [
+          2,
+          3,
+          1
+        ]
+      }
+    }
+  },
+  "intervals": {
+    "plain": [
+      83.83,
+      96.78
+    ],
+    "paste": [
+      -131.91,
+      78.72
+    ]
+  },
+  "better": {
+    "plain": 10,
+    "paste": 7
+  }
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "01",
+    "author": "A",
+    "genre": "公众号文章",
+    "length": 177,
+    "scores": {
+      "plain": [
+        51,
+        52
+      ],
+      "paste": [
+        28,
+        17
+      ],
+      "profile": [
+        16,
+        11
+      ]
+    }
+  },
+  {
+    "id": "02",
+    "author": "A",
+    "genre": "公众号文章",
+    "length": 179,
+    "scores": {
+      "plain": [
+        44,
+        19
+      ],
+      "paste": [
+        21,
+        19
+      ],
+      "profile": [
+        5,
+        11
+      ]
+    }
+  },
+  {
+    "id": "03",
+    "author": "A",
+    "genre": "公众号文章",
+    "length": 334,
+    "scores": {
+      "plain": [
+        41,
+        29
+      ],
+      "paste": [
+        11,
+        14
+      ],
+      "profile": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "04",
+    "author": "B",
+    "genre": "公众号文章",
+    "length": 172,
+    "scores": {
+      "plain": [
+        41,
+        23
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        9,
+        13
+      ]
+    }
+  },
+  {
+    "id": "05",
+    "author": "B",
+    "genre": "公众号文章",
+    "length": 167,
+    "scores": {
+      "plain": [
+        30,
+        29
+      ],
+      "paste": [
+        7,
+        29
+      ],
+      "profile": [
+        29,
+        41
+      ]
+    }
+  },
+  {
+    "id": "06",
+    "author": "B",
+    "genre": "公众号文章",
+    "length": 174,
+    "scores": {
+      "plain": [
+        22,
+        23
+      ],
+      "paste": [
+        29,
+        20
+      ],
+      "profile": [
+        37,
+        27
+      ]
+    }
+  },
+  {
+    "id": "07",
+    "author": "C",
+    "genre": "工作汇报",
+    "length": 169,
+    "scores": {
+      "plain": [
+        60,
+        59
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "08",
+    "author": "C",
+    "genre": "工作汇报",
+    "length": 173,
+    "scores": {
+      "plain": [
+        91,
+        88
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        7,
+        8
+      ]
+    }
+  },
+  {
+    "id": "09",
+    "author": "C",
+    "genre": "工作汇报",
+    "length": 173,
+    "scores": {
+      "plain": [
+        53,
+        44
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "10",
+    "author": "D",
+    "genre": "工作汇报",
+    "length": 177,
+    "scores": {
+      "plain": [
+        19,
+        23
+      ],
+      "paste": [
+        2,
+        0
+      ],
+      "profile": [
+        6,
+        46
+      ]
+    }
+  },
+  {
+    "id": "11",
+    "author": "D",
+    "genre": "工作汇报",
+    "length": 180,
+    "scores": {
+      "plain": [
+        0,
+        0
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "12",
+    "author": "D",
+    "genre": "工作汇报",
+    "length": 325,
+    "scores": {
+      "plain": [
+        63,
+        64
+      ],
+      "paste": [
+        7,
+        4
+      ],
+      "profile": [
+        11,
+        6
+      ]
+    }
+  },
+  {
+    "id": "13",
+    "author": "E",
+    "genre": "通知邮件",
+    "length": 174,
+    "scores": {
+      "plain": [
+        79,
+        93
+      ],
+      "paste": [
+        0,
+        6
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "14",
+    "author": "E",
+    "genre": "通知邮件",
+    "length": 185,
+    "scores": {
+      "plain": [
+        61,
+        86
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        18,
+        9
+      ]
+    }
+  },
+  {
+    "id": "15",
+    "author": "E",
+    "genre": "通知邮件",
+    "length": 181,
+    "scores": {
+      "plain": [
+        82,
+        79
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "16",
+    "author": "F",
+    "genre": "通知邮件",
+    "length": 171,
+    "scores": {
+      "plain": [
+        78,
+        79
+      ],
+      "paste": [
+        2,
+        2
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "17",
+    "author": "F",
+    "genre": "通知邮件",
+    "length": 180,
+    "scores": {
+      "plain": [
+        19,
+        19
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "id": "18",
+    "author": "F",
+    "genre": "通知邮件",
+    "length": 183,
+    "scores": {
+      "plain": [
+        55,
+        43
+      ],
+      "paste": [
+        15,
+        4
+      ],
+      "profile": [
+        71,
+        71
+      ]
+    }
+  },
+  {
+    "id": "19",
+    "author": "G",
+    "genre": "社交文案",
+    "length": 170,
+    "scores": {
+      "plain": [
+        52,
+        32
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "20",
+    "author": "G",
+    "genre": "社交文案",
+    "length": 169,
+    "scores": {
+      "plain": [
+        32,
+        27
+      ],
+      "paste": [
+        7,
+        12
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "21",
+    "author": "G",
+    "genre": "社交文案",
+    "length": 167,
+    "scores": {
+      "plain": [
+        9,
+        9
+      ],
+      "paste": [
+        0,
+        2
+      ],
+      "profile": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "id": "22",
+    "author": "H",
+    "genre": "社交文案",
+    "length": 172,
+    "scores": {
+      "plain": [
+        121,
+        121
+      ],
+      "paste": [
+        1,
+        1
+      ],
+      "profile": [
+        60,
+        3
+      ]
+    }
+  },
+  {
+    "id": "23",
+    "author": "H",
+    "genre": "社交文案",
+    "length": 178,
+    "scores": {
+      "plain": [
+        93,
+        87
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        10,
+        3
+      ]
+    }
+  },
+  {
+    "id": "24",
+    "author": "H",
+    "genre": "社交文案",
+    "length": 333,
+    "scores": {
+      "plain": [
+        131,
+        125
+      ],
+      "paste": [
+        13,
+        18
+      ],
+      "profile": [
+        166,
+        163
+      ]
+    }
+  },
+  {
+    "id": "25",
+    "author": "I",
+    "genre": "个人随笔",
+    "length": 182,
+    "scores": {
+      "plain": [
+        1,
+        3
+      ],
+      "paste": [
+        7,
+        5
+      ],
+      "profile": [
+        2,
+        0
+      ]
+    }
+  },
+  {
+    "id": "26",
+    "author": "I",
+    "genre": "个人随笔",
+    "length": 172,
+    "scores": {
+      "plain": [
+        0,
+        0
+      ],
+      "paste": [
+        7,
+        6
+      ],
+      "profile": [
+        1,
+        6
+      ]
+    }
+  },
+  {
+    "id": "27",
+    "author": "I",
+    "genre": "个人随笔",
+    "length": 193,
+    "scores": {
+      "plain": [
+        6,
+        4
+      ],
+      "paste": [
+        0,
+        0
+      ],
+      "profile": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "28",
+    "author": "J",
+    "genre": "个人随笔",
+    "length": 178,
+    "scores": {
+      "plain": [
+        70,
+        74
+      ],
+      "paste": [
+        21,
+        20
+      ],
+      "profile": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "id": "29",
+    "author": "J",
+    "genre": "个人随笔",
+    "length": 181,
+    "scores": {
+      "plain": [
+        66,
+        65
+      ],
+      "paste": [
+        29,
+        23
+      ],
+      "profile": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "30",
+    "author": "J",
+    "genre": "个人随笔",
+    "length": 177,
+    "scores": {
+      "plain": [
+        43,
+        40
+      ],
+      "paste": [
+        11,
+        0
+      ],
+      "profile": [
+        2,
+        6
+      ]
+    }
+  }
+]

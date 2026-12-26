@@ -1306,11 +1306,11 @@
         "zh": "文章改写去AI味",
         "en": "Chinese Rewrite in Your Voice"
       },
-      "short": "贴入草稿，删掉空话和重复，理顺段落。可参考你以前的文章，按你的口吻改写，保留原意并提供修改对照。",
-      "long": "中文草稿，可附本人旧作、用途或已确认的风格卡。直接交付成稿，可按需列出改动或整理成可复用的口吻说明。不判断作者身份，不保证检测结果。重要事实、引用和承诺请对照原文复核。",
-      "inputs": "中文草稿，可附本人旧作、用途或已确认的风格卡。",
-      "outputs": "直接交付成稿，可按需列出改动或整理成可复用的口吻说明。",
-      "scope": "不判断作者身份，不保证检测结果。重要事实、引用和承诺请对照原文复核。",
+      "short": "改写文章、汇报和文案。开启个人写作档案后，从你每次交回的定稿学习，下次按你的口吻改。",
+      "long": "中文草稿，可附同类旧作、本人改稿前后版本或已经确认的风格卡。直接交付成稿，可选本地档案从亲改稿学习，分场合复用或撤销。持久化需本机 Python 及可写目录，保留全文范例需另行开启。重要事实、引用和承诺请对照原文复核。",
+      "inputs": "中文草稿，可附同类旧作、本人改稿前后版本或已经确认的风格卡。",
+      "outputs": "直接交付成稿，可选本地档案从亲改稿学习，分场合复用或撤销。",
+      "scope": "持久化需本机 Python 及可写目录，保留全文范例需另行开启。重要事实、引用和承诺请对照原文复核。",
       "roles": [
         "写作者",
         "上班族",
@@ -1328,14 +1328,14 @@
         "个人口吻"
       ],
       "examples": [
-        "用内置示例演示，同一份草稿按两种个人口吻改写，给我看区别。",
-        "前两篇是我以前的文章，最后一篇是草稿。参考我的口吻改最后一篇，只给成稿。",
-        "把这份汇报里的套话改掉，保留数据和没确定的事项，列出关键改动。"
+        "开启我的周报档案。这是你给的初稿和我亲改的定稿，学一下我怎么改。",
+        "沿用我的周报档案，改这篇新稿，只给正文。",
+        "给我看看你学到了什么。以后写周报别再照搬我偶尔开的玩笑。"
       ],
-      "cases": 19,
-      "version": "1.0.3",
-      "package_display_short_zh": "贴入草稿，删掉空话和重复，理顺段落。可参考你以前的文章，按你的口吻改写，保留原意并提供修改对照。",
-      "package_file": "skills/rewrite-chinese/rewrite-chinese-1.0.3.zip",
+      "cases": 34,
+      "version": "1.2.0",
+      "package_display_short_zh": "改写文章、汇报和文案。开启个人写作档案后，从你每次交回的定稿学习，下次按你的口吻改。",
+      "package_file": "skills/rewrite-chinese/rewrite-chinese-1.2.0.zip",
       "qa_guide": "tools/qa/rewrite-chinese/README.md",
       "icon_path": "tools/listing/assets/rewrite-chinese.png",
       "expert_category_id": null,
@@ -1344,18 +1344,14 @@
         "top": "工具",
         "subcategory": "办公",
         "third_level": null,
-        "ui_confirmed": true
+        "ui_confirmed": false
       },
-      "backoffice_fields_verified": true,
+      "backoffice_fields_verified": false,
       "desktop_verified": false,
-      "sha256": "f7b1f079a66aef7229eb1f4ed97ad0f795f88e6bc07bf5788334d7d7c107f3f6",
+      "sha256": "5ad6f278c6ac18897716f3144176ad04bdcac9e683c5fa6f3895e427af6d2e85",
       "marketplace_published": false,
-      "marketplace_submitted": true,
-      "status": "本地自测通过；WorkBuddy 桌面未测；审核中",
-      "marketplace_categories": [
-        "内容创作",
-        "办公协同"
-      ]
+      "marketplace_submitted": false,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布"
     }
   ]
 }

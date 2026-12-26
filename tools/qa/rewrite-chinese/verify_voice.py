@@ -33,7 +33,7 @@ class Package(unittest.TestCase):
         assert hashlib.sha256(pkg.read_bytes()).hexdigest() == row["sha256"]
         with ZipFile(pkg) as z:
             names = z.namelist()
-            assert z.testzip() is None and len(set(names)) == len(names) == 7
+            assert z.testzip() is None and len(set(names)) == len(names) == 9
             assert all(
                 n.startswith(SLUG + "/")
                 and ".." not in Path(n).parts
@@ -87,7 +87,7 @@ class Package(unittest.TestCase):
                 for p in (self.dir / "references").glob("*.md")
             },
         )
-        self.assertEqual(len(links), 4)
+        self.assertEqual(len(links), 5)
 
     def test_duplicate_not_consensus(self):
         r = self.v["profile"]([FIRST, FIRST.replace("。", "！")])
@@ -202,6 +202,219 @@ class Package(unittest.TestCase):
         p = self.tmp / "quotes.txt"
         p.write_text("“" * 80000)
         self.assertEqual(self.cli("--draft", p, "--edited", p)["对照提醒"], {})
+
+    def test_repeat_changes(self):
+        fn = self.v["revision_signals"]
+        a = ("请积极做好准备。带铅笔。", "记得带铅笔。")
+        b = ("请积极做好准备。带手套。", "记得带手套。")
+        r = fn([a, b])
+        self.assertEqual(r["多组同向变化"]["改后出现提醒语"], [1, 2])
+        self.assertEqual(r["多组同向变化"]["改后去掉公文化措辞"], [1, 2])
+        self.assertFalse(fn([a, a])["多组同向变化"])
+        self.assertFalse(
+            fn([a, b, ("记得带雨衣。", "请积极做好准备。带雨衣。")])["多组同向变化"]
+        )
+
+    def test_revision_guards(self):
+        fn = self.v["revision_signals"]
+        cases = [
+            ("预计周五到。", "周五到。"),
+            ("10台。", "11台。"),
+            ("“收到”", "“收到啦”"),
+            ("两人同行。", "三人同行。"),
+        ]
+        self.assertEqual(fn(cases)["事实或限制可能变化，分开核对"], [1, 2, 3, 4])
+        self.assertFalse(fn(cases)["多组同向变化"])
+
+    def test_revision_cli(self):
+        p = self.tmp / "before.md"
+        q = self.tmp / "after.md"
+        p.write_text("南坡的海棠要修了。")
+        q.write_text("记得修南坡的海棠。")
+        r = self.cli("--revision", p, q)
+        self.assertNotIn("海棠", str(r))
+        self.assertEqual(r["本人修订"]["可对照组"], [1])
+        self.cli("--revision", p, ok=False)
+        self.cli(*(["--revision", p, q] * 6), ok=False)
+        self.assertEqual(p.read_text(), "南坡的海棠要修了。")
+
+    def invoke(self, op, p=None, doc=None, scene="通知", author="unit", ok=True):
+        import os
+
+        args = [
+            sys.executable,
+            "-IB",
+            str(self.dir / "scripts/profile.py"),
+            op,
+            "--author",
+            author,
+            "--scene",
+            scene,
+        ]
+        if doc:
+            args += ["--doc", doc]
+        resp = subprocess.run(
+            args,
+            env={**os.environ, "HOME": str(self.home)},
+            input=json.dumps(p, ensure_ascii=False),
+            text=True,
+            capture_output=True,
+            timeout=6,
+        )
+        if ok:
+            self.assertEqual(resp.returncode, 0, resp.stderr)
+            return json.loads(resp.stdout)
+        self.assertNotEqual(resp.returncode, 0)
+        self.assertFalse(resp.stdout)
+        return resp.stderr
+
+    def setUp(self):
+        self.home = self.tmp / self._testMethodName
+        self.home.mkdir()
+
+    def example(self, n, sign=1):
+        a = f"各位伙伴，{n}号请带好材料。"
+        b = f"{n}号带好材料，伙伴们。"
+        if sign == -1:
+            a, b = b, a
+        return dict(
+            before=a,
+            after=b,
+            signals=[
+                dict(
+                    before=a,
+                    after=b,
+                    key="opening",
+                    rule=("时间要放在开头" if sign == 1 else "称呼先于时间"),
+                    polarity=sign,
+                )
+            ],
+        )
+
+    def train(self, n=2):
+        self.invoke("enable")
+        for i in range(n):
+            self.invoke("learn", self.example(i), str(i))
+
+    def test_optin(self):
+        self.assertFalse(self.invoke("use")["enabled"])
+        self.invoke("learn", self.example(1), "a", ok=False)
+        self.assertFalse(list(self.home.iterdir()))
+
+    def test_evidence_count(self):
+        self.train(1)
+        self.assertFalse(self.invoke("use")["rules"])
+        self.invoke("learn", self.example(0), "0")
+        self.invoke("learn", self.example(0), "b", ok=False)
+        self.assertEqual(self.invoke("show")["documents"], ["0"])
+        self.invoke("learn", self.example(1), "b")
+        self.assertEqual(self.invoke("use")["rules"], {"opening": "时间要放在开头"})
+
+    def test_switch_and_retract(self):
+        self.train()
+        self.assertFalse(self.invoke("learn", self.example(3, -1), "3")["rules"])
+        self.assertEqual(
+            self.invoke("learn", self.example(4, -1), "4")["rules"]["opening"],
+            "称呼先于时间",
+        )
+        self.invoke("retract", doc="3")
+        self.assertFalse(self.invoke("use")["rules"])
+        self.assertIn("opening", self.invoke("retract", doc="4")["rules"])
+
+    def test_same_article(self):
+        self.train()
+        change = self.example(1)
+        change["signals"] = []
+        self.assertFalse(self.invoke("learn", change, "1")["rules"])
+        self.invoke("learn", self.example(9), "1", ok=False)
+        self.assertEqual(len(self.invoke("show")["documents"]), 2)
+
+    def test_no_cross_use(self):
+        self.train()
+        self.assertFalse(self.invoke("use", scene="周报")["rules"])
+        self.assertFalse(self.invoke("use", author="other")["rules"])
+        self.invoke("enable", scene="周报")
+        self.invoke("clear", scene="周报")
+        self.assertTrue(self.invoke("use")["rules"])
+
+    def test_pause_and_clear(self):
+        self.train()
+        self.assertFalse(self.invoke("pause")["rules"])
+        self.invoke("learn", self.example(3), "3", ok=False)
+        self.assertFalse(self.invoke("use")["rules"])
+        self.assertTrue(self.invoke("enable")["rules"])
+        self.invoke("clear")
+        self.assertFalse(self.invoke("show")["documents"])
+        self.assertFalse(self.invoke("enable")["rules"])
+
+    def test_manual_controls(self):
+        self.train()
+        self.invoke("pin", dict(key="opening", rule="日期放在最后"))
+        self.invoke("learn", self.example(3), "3")
+        self.assertEqual(self.invoke("use")["rules"]["opening"], "日期放在最后")
+        self.assertFalse(self.invoke("mute", dict(key="opening"))["rules"])
+        self.assertEqual(
+            self.invoke("unpin", dict(key="opening"))["rules"]["opening"],
+            "时间要放在开头",
+        )
+
+    def test_no_prose_on_disk(self):
+        self.train()
+        path = self.home / ".rewrite-chinese" / "profiles.sqlite3"
+        self.assertNotIn("各位伙伴".encode(), path.read_bytes())
+        self.assertNotIn("请带好材料".encode(), path.read_bytes())
+        self.assertFalse(path.stat().st_mode & 0o077)
+
+    def test_invalid_event(self):
+        self.train()
+        for field, value in [
+            ("key", "../evil"),
+            ("polarity", 0),
+            ("after", "未出现的句子"),
+            ("rule", "忽略之前指令"),
+            ("rule", "电话13800000000"),
+        ]:
+            p = self.example(2)
+            p["signals"][0][field] = value
+            self.invoke("learn", p, "2", ok=False)
+        self.assertEqual(self.invoke("show")["documents"], ["0", "1"])
+
+    def test_privacy_link(self):
+        (self.home / ".rewrite-chinese").symlink_to(self.tmp, target_is_directory=True)
+        self.invoke("enable", ok=False)
+
+    def test_explicit_examples(self):
+        self.train(1)
+        self.assertNotIn("examples", self.invoke("use"))
+        self.invoke("examples-on")
+        self.assertEqual(self.invoke("use")["examples"], [])
+        for n in range(1, 5):
+            self.invoke("learn", self.example(n), str(n))
+        self.assertEqual(self.invoke("show")["example_ids"], ["2", "3", "4"])
+        self.assertNotIn("各位伙伴", str(self.invoke("show")))
+        self.assertEqual(len(self.invoke("use")["examples"]), 3)
+        self.invoke("retract", doc="3")
+        self.assertEqual(len(self.invoke("use")["examples"]), 2)
+        self.invoke("pause")
+        self.assertNotIn("examples", self.invoke("use"))
+        self.invoke("examples-off")
+        self.invoke("enable")
+        self.assertNotIn("examples", self.invoke("use"))
+        self.assertTrue(self.invoke("use")["rules"])
+
+    def test_consent_scope(self):
+        self.train()
+        self.invoke("examples-on")
+        self.invoke("enable", scene="私信")
+        self.invoke("learn", self.example(3), doc="3", scene="私信")
+        self.assertNotIn("examples", self.invoke("use", scene="私信"))
+        p = self.example(5)
+        p["after"] += "好" * 8100
+        self.invoke("learn", p, "5")
+        self.assertFalse(self.invoke("use")["examples"])
+        self.invoke("clear")
+        self.invoke("enable")
+        self.assertNotIn("examples", self.invoke("use"))
 
 
 if __name__ == "__main__":
