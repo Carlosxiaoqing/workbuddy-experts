@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T10:13:54+08:00",
+  "updated_at": "2026-12-26T11:16:08+08:00",
   "repo_purpose": "WorkBuddy 专家包版本库。每个专家只保留最新版本 ZIP，历史版本从 git 提交记录追溯。",
   "conventions": {
     "latest_only": true,
@@ -1246,6 +1246,42 @@
         "stage": "under_review",
         "auto_submit": false,
         "published_version": "1.0.0",
+        "checked_on": "2026-12-26"
+      }
+    },
+    {
+      "slug": "rewrite-chinese",
+      "kind": "skill",
+      "display_name_zh": "文章改写去AI味",
+      "profession_zh": "",
+      "version": "1.0.3",
+      "packaged_at": "2026-12-26T11:09:40+08:00",
+      "packaged_at_human": "2026-12-26 11:09",
+      "file": "skills/rewrite-chinese/rewrite-chinese-1.0.3.zip",
+      "size_bytes": 12989,
+      "size_human": "12.7 KB",
+      "sha256": "f7b1f079a66aef7229eb1f4ed97ad0f795f88e6bc07bf5788334d7d7c107f3f6",
+      "files_count": 7,
+      "status": "本地自测通过；WorkBuddy 桌面未测；未提审/未发布",
+      "platform": {
+        "target": "WorkBuddy 开放平台 · Skill",
+        "category_id": ""
+      },
+      "notes": {
+        "guide": "tools/qa/rewrite-chinese/README.md",
+        "listing": "tools/listing/rewrite-chinese.md",
+        "state": {
+          "offline_qa": "passed",
+          "workbuddy_desktop_qa": "not_run",
+          "marketplace": "not_submitted_not_published",
+          "listing_metadata": "prepared_backend_unverified"
+        }
+      },
+      "release": {
+        "account": "enterprise",
+        "version": "1.0.3",
+        "stage": "not_submitted_not_published",
+        "auto_submit": false,
         "checked_on": "2026-12-26"
       }
     }

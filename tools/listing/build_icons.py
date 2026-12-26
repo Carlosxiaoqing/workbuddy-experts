@@ -6,6 +6,7 @@ from pathlib import Path
 N=512
 BASE=Path(__file__).resolve().parent
 COLORS={
+ "rewrite-chinese":((21,37,69),(26,118,124),"pen"),
  "invoice-expense-sheet":((18,56,62),(16,133,113),"quote"),
  "lesson-plan-deck":((22,54,72),(35,137,107),"slides"),
  "pptx-text-restyle":((46,31,71),(132,78,144),"slides"),
@@ -43,7 +44,20 @@ def write(key,bg,mid,mode):
         line(cx-21,cy+1,cx-5,cy+16,7,ink);line(cx-5,cy+16,cx+24,cy-18,7,ink)
     for a,b,r in ((102,124,6),(400,104,8),(408,414,6)):
         point(a,b,r,spark)
-    if mode=="quote":
+    if mode=="pen":
+        xy(117,105,368,410,32,ink)
+        xy(105,93,356,398,32,paper)
+        for y,w in ((150,157),(196,116),(242,78)):
+            xy(150,y,150+w,y+15,7,mid)
+        line(146,340,169,318,7,mid)
+        line(169,318,176,339,7,mid)
+        line(176,339,207,322,7,mid)
+        line(264,313,394,151,36,bg)
+        line(264,313,394,151,27,spark)
+        line(244,341,261,320,11,ink)
+        line(340,171,394,215,6,bg)
+        line(295,274,345,211,4,paper)
+    elif mode=="quote":
         xy(136,124,370,380,26,ink);xy(126,112,360,369,24,paper)
         for y,w in ((164,125),(208,95),(251,105)):
             xy(155,y,155+w,y+12,6,mid)

@@ -4,6 +4,7 @@
 
 | 资产 | 类型 | 本地自测 | 上架资料 |
 |---|---|---|---|
+| 文章改写去AI味 | Skill | 19 项及 30 篇模拟稿 | [rewrite-chinese.md](rewrite-chinese.md) |
 | 发票查重汇总与报销单生成 | Skill | 8 项 | [invoice-expense-sheet.md](invoice-expense-sheet.md) |
 | 文件查重、改名与分类整理 | Skill | 47 项 | [rename-plan-preflight.md](rename-plan-preflight.md) |
 | PPT 发出前检查 | Skill | 24 项 × 2 版本 | [pptx-handoff-check.md](pptx-handoff-check.md) |
